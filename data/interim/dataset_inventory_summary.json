@@ -1,0 +1,46 @@
+{
+  "rows": 1978,
+  "columns": 641,
+  "description_sources": {
+    "Census topical": 340,
+    "Definition not verified": 177,
+    "Provided variable directory (short label)": 100,
+    "Census screener": 24
+  },
+  "domains": {
+    "Fiziksel sağlık ve işlevsellik": 149,
+    "Sağlık hizmetlerine erişim": 91,
+    "Aile ve hane koşulları": 83,
+    "Demografi ve hane": 72,
+    "Okul ve topluluk": 61,
+    "Duygusal ve zihinsel sağlık": 28,
+    "Ham soru kodları: K2Q": 20,
+    "Ulusal performans ölçüleri": 17,
+    "Sağlık sigortası": 15,
+    "Ham soru kodları: K6Q": 13,
+    "Mahalle ve güvenlik": 12,
+    "Ham soru kodları: SC_K2Q": 12,
+    "Ham soru kodları: K4Q": 11,
+    "Bütüncül risk endeksi": 11,
+    "Ham soru kodları: K5Q": 9,
+    "Ulusal sonuç ölçüleri": 7,
+    "Kimlik, tasarım ve meta veri": 5,
+    "Ham soru kodları: K3Q": 5,
+    "Ham soru kodları: K8Q": 5,
+    "Ham soru kodları: K10Q": 4,
+    "Ham soru kodları: K12Q": 3,
+    "Ham soru kodları: K7Q": 3,
+    "Ham soru kodları: K11Q": 2,
+    "Hedef değişken": 1,
+    "Ham soru kodları: C4Q": 1,
+    "Standartlaştırılmış ölçüler": 1
+  },
+  "target_counts": {
+    "0": 1064,
+    "1": 914
+  },
+  "age_groups": {
+    "0_to_5": 542,
+    "6_to_17": 1436
+  }
+}

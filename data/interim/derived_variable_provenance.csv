@@ -1,0 +1,422 @@
+﻿original_position,variable,status,domain,short_description,source_variables_or_observed_equal_column,evidence,source_reference
+391,age3_23,removed_exact_duplicate,,,FORMTYPE,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+392,age5_23,retained,Demografi ve hane,U.S. children in 5 age groups,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+393,sex_23,removed_exact_duplicate,,,SC_SEX,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+394,hispanic_23,removed_exact_duplicate,,,SC_HISPANIC_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+395,race4_23,retained,Demografi ve hane,Race and ethnicity distribution of child,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+396,raceASIA_23,retained,Demografi ve hane,,,not verified; short description is not a derivation formula,
+397,race7_23,retained,Demografi ve hane,Race and ethnicity distribution of child,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+398,PrntNativity_23,retained,Demografi ve hane,Parental nativity,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+399,HHLanguage_23,retained,Demografi ve hane,Primary household language,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+400,hisplang_23,retained,Demografi ve hane,Primary household language for,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+401,famstruct5_23,retained,Demografi ve hane,Family structure of child's household,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+402,povlev4_23,retained,Demografi ve hane,Percent of poverty level,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+403,povSCHIP_23,retained,Demografi ve hane,Percent of poverty level (SCHIP),,not verified; short description is not a derivation formula,Provided variable directory (short label)
+404,AdultEduc_23,removed_exact_duplicate,,,HIGRADE_TVIS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+405,BornUSA_23,removed_exact_duplicate,,,BORNUSA,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+406,FamCount_23,retained,Demografi ve hane,Number of family members,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+407,MilitarySt_23,retained,Demografi ve hane,Military status of adult(s) in household,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+408,ChHlthSt_23,retained,Fiziksel sağlık ve işlevsellik,Indicator 1.1: Health status,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+409,TeethCond_23,retained,Fiziksel sağlık ve işlevsellik,"Indicator 1.2: Condition of teeth, age",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+410,OralProb_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+411,toothache_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+412,gumbleed_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+413,cavities_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+414,BrstEver_23,removed_exact_duplicate,,,K6Q40,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+415,ExBrstFd_23,retained,Fiziksel sağlık ve işlevsellik,"Indicator 1.3a: Exclusively breastfed,",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+416,ExBrstfed6mto2y_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+417,fruit_23,removed_exact_duplicate,,,FRUIT,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+418,SugarDrink_23,removed_exact_duplicate,,,SUGARDRINK,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+419,vegetables_23,removed_exact_duplicate,,,VEGETABLES,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+420,BMI4_6to17_23,removed_exact_duplicate,,,BMICLASS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+421,BMI3_6to17_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+422,ToldOverweight_23,removed_exact_duplicate,,,OVERWEIGHT,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+423,MealSkip_23,removed_exact_duplicate,,,ENGAGE_FAST,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+424,LowInterest_23,removed_exact_duplicate,,,ENGAGE_INTEREST,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+425,PickyEat_23,removed_exact_duplicate,,,ENGAGE_PICKY,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+426,binge_23,removed_exact_duplicate,,,ENGAGE_BINGE,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+427,purge_23,removed_exact_duplicate,,,ENGAGE_PURG,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+428,DietPills_23,removed_exact_duplicate,,,ENGAGE_PILLS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+429,OverExercise_23,removed_exact_duplicate,,,ENGAGE_EXERCISE,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+430,FearToEat_23,removed_exact_duplicate,,,ENGAGE_NOEAT,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+431,PrntCncrn_23,removed_exact_duplicate,,,ENGAGECONCERN,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+432,BodyImage_23,removed_exact_duplicate,,,BODYIMAGE,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+433,PhysAct_23,removed_exact_duplicate,,,PHYSACTIV,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+434,OutdrsWkend_23,retained,Fiziksel sağlık ve işlevsellik,Time spent outdoors on an average,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+435,OutdrsWkDay_23,retained,Fiziksel sağlık ve işlevsellik,Time spent outdoors on most,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+436,WgtConcn_23,removed_exact_duplicate,,,WGTCONC,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+437,LowBWght_23,removed_exact_duplicate,,,BIRTHWT_L,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+438,VeryLBWght_23,removed_exact_duplicate,,,BIRTHWT,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+439,BornPre_23,removed_exact_duplicate,,,K2Q05,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+440,CondCnt_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+441,Cond2more_23,retained,Fiziksel sağlık ve işlevsellik,Indicator 1.9: One or more health,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+442,allergies_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+443,autoimmune_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+444,asthma_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+445,BloodScr_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+446,blood_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+447,palsy_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+448,CystFibScr_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+449,CystFib_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+450,Type2diabetes_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+451,DownSynd_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+452,FASD_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+453,seizure_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+454,heart_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+455,headache_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+456,tourette_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+457,anxiety_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+458,depress_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+459,behavior_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+460,DevDelay_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+461,IntDisab_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+462,speech_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+463,learning_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+464,autism_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+465,ADHD_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+466,hearing_23,removed_exact_duplicate,,,K2Q43B,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+467,vision_23,removed_exact_duplicate,,,BLINDNESS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+468,BrainInjTold_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+469,HeartBorn_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+470,AllerSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+471,AsthmSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+472,AutoimmuneSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+473,BloodSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+474,PalsySev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+475,Type2DiabetSev_23,removed_exact_duplicate,,,Type2diabetes_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+476,SeizSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+477,HeartSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+478,HeadSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+479,TouretSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+480,AnxietSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+481,DepresSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+482,BehavSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+483,DevDelSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+484,IntDisSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+485,SpeechSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+486,LearnSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+487,AutismSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+488,ADHDSev_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+489,cntdiff,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+490,Diff2more_23,retained,Fiziksel sağlık ve işlevsellik,Indicator 1.10: One or more functional,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+491,DiffBreath_23,removed_exact_duplicate,,,BREATHING,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+492,DiffSwall_23,removed_exact_duplicate,,,SWALLOWING,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+493,DiffDigest_23,removed_exact_duplicate,,,STOMACH,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+494,DiffPain_23,removed_exact_duplicate,,,PHYSICALPAIN,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+495,DiffHands_23,removed_exact_duplicate,,,HANDS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+496,DiffCoor_23,removed_exact_duplicate,,,COORDINATION,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+497,DiffMem_23,removed_exact_duplicate,,,MEMORYCOND,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+498,DiffWalk_23,removed_exact_duplicate,,,WALKSTAIRS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+499,DiffDress_23,removed_exact_duplicate,,,DRESSING,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+500,DiffErrand_23,removed_exact_duplicate,,,ERRANDALONE,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+501,qualnum4_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+502,CSHCN_23,removed_exact_duplicate,,,SC_CSHCN,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+503,rxmeds_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+504,serve_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+505,func_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+506,therapy_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+507,mhealth_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+508,mhneeds_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+509,CSHCNtype_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+510,CSHCNComplex_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+511,CSHCNExpanded_23,retained,Fiziksel sağlık ve işlevsellik,Indicator 1.11a: Children who meet,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+512,CSHCNComplexExp_23,retained,Fiziksel sağlık ve işlevsellik,,,not verified; short description is not a derivation formula,
+513,DailyAct_23,retained,Fiziksel sağlık ve işlevsellik,Indicator 1.12: Effect of conditions on,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+514,bully_23,removed_exact_duplicate,,,BULLY,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+515,bullied_23,removed_exact_duplicate,,,BULLIED_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+516,flrsh0to5ct,retained,Duygusal ve zihinsel sağlık,,K6Q70_R; K6Q73_R; K6Q71_R; K6Q72_R,DRC indicator source items; count interpretation inferred from name,https://nschdata.org/browse/survey/results?q=11477&r=1
+517,flrish0to5_23,retained,Duygusal ve zihinsel sağlık,Indicator 2.3: Flourishing for young,K6Q70_R; K6Q73_R; K6Q71_R; K6Q72_R,2023 DRC indicator,https://nschdata.org/browse/survey/results?q=11477&r=1
+518,tender_23,retained,Duygusal ve zihinsel sağlık,,,not verified; short description is not a derivation formula,
+519,resil0to5_23,retained,Duygusal ve zihinsel sağlık,,,not verified; short description is not a derivation formula,
+520,curious0to5_23,retained,Duygusal ve zihinsel sağlık,,,not verified; short description is not a derivation formula,
+521,smile_23,retained,Duygusal ve zihinsel sağlık,,,not verified; short description is not a derivation formula,
+522,flrsh6to17ct,retained,Duygusal ve zihinsel sağlık,,K6Q71_R; K7Q84_R; K7Q85_R,DRC indicator source items; count interpretation inferred from name,https://nschdata.org/browse/survey/results?q=11482&r=1
+523,flrish6to17_23,retained,Duygusal ve zihinsel sağlık,Indicator 2.4: Flourishing for children,K6Q71_R; K7Q84_R; K7Q85_R,2023 DRC indicator,https://nschdata.org/browse/survey/results?q=11482&r=1
+524,curious6to17_23,retained,Duygusal ve zihinsel sağlık,,,not verified; short description is not a derivation formula,
+525,finishes_23,removed_exact_duplicate,,,K7Q84_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+526,resil6to17_23,removed_exact_duplicate,,,K7Q85_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+527,flourish6mto17_23,retained,Duygusal ve zihinsel sağlık,,,not verified; short description is not a derivation formula,
+528,argue_23,removed_exact_duplicate,,,K7Q70_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+529,MakeFriend_23,removed_exact_duplicate,,,MAKEFRIEND,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+530,ADHDind_23,removed_exact_duplicate,,,ADHD_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+531,ADHDSevInd_23,removed_exact_duplicate,,,ADHDSev_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+532,ADHDMed_23,retained,Duygusal ve zihinsel sağlık,,,not verified; short description is not a derivation formula,
+533,ADHDBehTreat_23,retained,Duygusal ve zihinsel sağlık,,,not verified; short description is not a derivation formula,
+534,AutismInd_23,removed_exact_duplicate,,,autism_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+535,ASDSevInd_23,removed_exact_duplicate,,,AutismSev_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+536,ASDMed_23,retained,Duygusal ve zihinsel sağlık,,,not verified; short description is not a derivation formula,
+537,ASDBehTreat_23,retained,Duygusal ve zihinsel sağlık,,,not verified; short description is not a derivation formula,
+538,ASDAge_23,retained,Duygusal ve zihinsel sağlık,,,not verified; short description is not a derivation formula,
+539,ASDDrType_23,retained,Duygusal ve zihinsel sağlık,,,not verified; short description is not a derivation formula,
+540,MedEmotion_23,retained,Duygusal ve zihinsel sağlık,,,not verified; short description is not a derivation formula,
+541,MEDB10ScrQ5_23,retained,Duygusal ve zihinsel sağlık,,,not verified; short description is not a derivation formula,
+542,CurrIns_23,removed_exact_duplicate,,,CURRINS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+543,InsGap_23,retained,Sağlık sigortası,,,not verified; short description is not a derivation formula,
+544,instype_23,retained,Sağlık sigortası,Indicator 3.3: Type of health insurance,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+545,InsAdeq_23,retained,Sağlık sigortası,Indicator 3.4: Adequacy of current,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+546,benefits_23,retained,Sağlık sigortası,,,not verified; short description is not a derivation formula,
+547,allows_23,retained,Sağlık sigortası,,,not verified; short description is not a derivation formula,
+548,expense_23,retained,Sağlık sigortası,,,not verified; short description is not a derivation formula,
+549,insurance_23,retained,Sağlık sigortası,Indicator 3.4a: Adequate and,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+550,OutOfPckt_23,retained,Sağlık sigortası,Indicator 3.6: Out-of-pocket cost for,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+551,MedCare_23,removed_exact_duplicate,,,S4Q01,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+552,VideoPhone_23,removed_exact_duplicate,,,VIDEOPHONE,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+553,PrevMed_23,retained,Sağlık hizmetlerine erişim,Indicator 4.1a: Preventive care,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+554,VisitTime_23,retained,Sağlık hizmetlerine erişim,Indicator 4.1b: Time with doctor during,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+555,PrivateTalk_23,removed_exact_duplicate,,,DOCPRIVATE,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+556,DentCare_23,retained,Sağlık hizmetlerine erişim,"Indicator 4.2: Dentist visit, age 1-17",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+557,DentCare2_23,retained,Sağlık hizmetlerine erişim,"Dentist visit, age 1-17 years",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+558,PrevDent_23,retained,Sağlık hizmetlerine erişim,"Indicator 4.2a: Preventive dental care,",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+559,DentCheck_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+560,DentCleaning_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+561,DentInstruct_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+562,DentXray_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+563,fluoride_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+564,sealant_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+565,MedDentCare_23,retained,Sağlık hizmetlerine erişim,Indicator 4.3: Received both,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+566,MentHCare_23,retained,Sağlık hizmetlerine erişim,Indicator 4.4: Received mental health,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+567,MentHDiff_23,retained,Sağlık hizmetlerine erişim,Indicator 4.4a: Difficulties obtaining,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+568,SpecCare_23,removed_exact_duplicate,,,K4Q24_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+569,EyeDoctor_23,removed_exact_duplicate,,,EYEDOCTOR,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+570,EyeExam_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+571,EyeGlassContact_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+572,VisionDisorder_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+573,VisnScrnOther_23,removed_exact_duplicate,,,VISIONSCREENOTHER,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+574,RecEyeExam_23,removed_exact_duplicate,,,VISIONEXAMREC,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+575,ERVisit_23,removed_exact_duplicate,,,HOSPITALER,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+576,HospitalStay_23,removed_exact_duplicate,,,HOSPITALSTAY,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+577,DrAskConc_23,retained,Sağlık hizmetlerine erişim,Indicator 4.9: Doctor asked about,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+578,DevScrnng_23,retained,Sağlık hizmetlerine erişim,Indicator 4.10: Developmental,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+579,SpecServ_23,retained,Sağlık hizmetlerine erişim,Indicator 4.11: Special services for,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+580,SpSerAge_23,retained,Sağlık hizmetlerine erişim,Indicator 4.11a: Age started receiving,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+581,MedHome_23,retained,Sağlık hizmetlerine erişim,Indicator 4.12: Medical home,S4Q01; K4Q01; GOWHENSICK; K4Q04_R; K5Q10; K5Q11; K5Q40; K5Q41; K5Q42; K5Q43; K5Q44; K5Q20_R; K5Q21; K5Q22; K5Q30; K5Q31_R; K5Q32,2023 DRC indicator,https://nschdata.org/browse/survey/results?q=11541&r=49
+582,PerDrNs_23,retained,Sağlık hizmetlerine erişim,Indicator 4.12a: Personal doctor or,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+583,UsualSck_23,retained,Sağlık hizmetlerine erişim,Indicator 4.12b: Usual sources for sick,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+584,FamCent_23,retained,Sağlık hizmetlerine erişim,Indicator 4.12c: Family-centered care,K5Q40; K5Q41; K5Q42; K5Q43; K5Q44,DRC medical-home component (2023-2024); 2023 guide confirms questions,https://nschdata.org/browse/survey/results?q=12161&r=1
+585,time_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+586,listen_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+587,sensitiv_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+588,info_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+589,partner_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+590,NoRefPrb_23,retained,Sağlık hizmetlerine erişim,Indicator 4.12d: Problems getting,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+591,NoRefPrb2_23,removed_exact_duplicate,,,NoRefPrb_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+592,CareCoor_23,retained,Sağlık hizmetlerine erişim,Indicator 4.12e: Effective care,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+593,CareCoorR_23,removed_exact_duplicate,,,CareCoor_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+594,HelpCoord_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+595,ExtraHelp_23,removed_exact_duplicate,,,K5Q21,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+596,OtherComm_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+597,SatOthComm_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+598,DrCommR_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+599,ShareDec_23,retained,Sağlık hizmetlerine erişim,Indicator 4.14: Shared decision-,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+600,DiscussOpt_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+601,RaiseConc_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+602,BestChoice_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+603,Transition_23,retained,Sağlık hizmetlerine erişim,Indicator 4.15: Transition to adult,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+604,TimeAlone_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+605,ActiveWork_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+606,TrtAdult_23,removed_exact_duplicate,,,TREATADULT,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+607,ChngeAge_23,removed_exact_duplicate,,,CHANGEAGE,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+608,PosChoice_23,removed_exact_duplicate,,,POSCHOICE,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+609,GainSkill_23,removed_exact_duplicate,,,GAINSKILLS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+610,PlanCare_23,removed_exact_duplicate,,,WRITEPLAN,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+611,PlanAccess_23,removed_exact_duplicate,,,RECEIVECOPY,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+612,PlanNeeds_23,removed_exact_duplicate,,,PLANNEEDS_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+613,MedHistory_23,removed_exact_duplicate,,,MEDHISTORY,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+614,InsNeeds_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+615,SystCare2_23,retained,Sağlık hizmetlerine erişim,Indicator 4.17: Systems of care,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+616,sys0to11care2_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+617,ForgoneCare_23,removed_exact_duplicate,,,K4Q27,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+618,ForgoneMed_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+619,ForgoneDent_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+620,ForgoneVis_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+621,ForgoneHear_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+622,ForgoneMH_23,retained,Sağlık hizmetlerine erişim,,,not verified; short description is not a derivation formula,
+623,MedBills_23,retained,Sağlık hizmetlerine erişim,Indicator 4.19: Problem paying,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+624,frustrated_23,retained,Sağlık hizmetlerine erişim,Indicator 4.20: Frustrated in efforts to,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+625,FASDeval_23,removed_exact_duplicate,,,RECEVALFASD,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+626,SpEducPln_23,retained,Okul ve topluluk,Indicator 5.1: Special education plan,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+627,SpEdAge_23,retained,Okul ve topluluk,Indicator 5.1a: Age started special,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+628,SchlEngage_23,retained,Okul ve topluluk,"Indicator 5.2: School engagement,",K7Q82_R; K7Q83_R,DRC indicator (2023-2024); 2023 guide confirms questions,https://nschdata.org/browse/survey/results?q=12067&r=45
+629,cares_23,removed_exact_duplicate,,,K7Q82_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+630,homework_23,removed_exact_duplicate,,,K7Q83_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+631,grades6to11_23,retained,Okul ve topluluk,"Indicator 5.2a: Child's grades, age 6-",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+632,grades12to17_23,retained,Okul ve topluluk,"Indicator 5.2b: Child's grades, age 12-",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+633,ReptGrade_23,removed_exact_duplicate,,,REPEATED,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+634,SchlMiss_23,removed_exact_duplicate,,,K7Q02R_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+635,AftSchAct_23,retained,Okul ve topluluk,,,not verified; short description is not a derivation formula,
+636,sports_23,removed_exact_duplicate,,,K7Q30,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+637,clubs_23,removed_exact_duplicate,,,K7Q31,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+638,lessons_23,removed_exact_duplicate,,,K7Q32,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+639,EventPart_23,retained,Okul ve topluluk,,,not verified; short description is not a derivation formula,
+640,volunteer_23,removed_exact_duplicate,,,K7Q37,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+641,workpay_23,retained,Okul ve topluluk,,,not verified; short description is not a derivation formula,
+642,mentor_23,removed_exact_duplicate,,,K9Q96,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+643,SchoolReadiness_23,retained,Okul ve topluluk,,,not verified; short description is not a derivation formula,
+644,EL_domain_23,retained,Okul ve topluluk,,,not verified; short description is not a derivation formula,
+645,RecogBegin_23,removed_exact_duplicate,,,RECOGBEGIN,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+646,SameSound_23,removed_exact_duplicate,,,SAMESOUND,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+647,WriteName_23,removed_exact_duplicate,,,WRITENAME,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+648,ReadOneDigit_23,removed_exact_duplicate,,,READONEDIGIT,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+649,SimpleAddition_23,removed_exact_duplicate,,,SIMPLEADDITION,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+650,GroupOfObjects_23,removed_exact_duplicate,,,GROUPOFOBJECTS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+651,CountToR_23,retained,Okul ve topluluk,,,not verified; short description is not a derivation formula,
+652,RecogLetter_23,removed_exact_duplicate,,,RECOGABC,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+653,RhymeWordR_23,removed_exact_duplicate,,,RHYMEWORD_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+654,SE_domain_23,retained,Okul ve topluluk,,,not verified; short description is not a derivation formula,
+655,ClearExp_23,removed_exact_duplicate,,,CLEAREXP,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+656,FocusOn_23,removed_exact_duplicate,,,FOCUSON,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+657,NameEmotions_23,removed_exact_duplicate,,,NAMEEMOTIONS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+658,PlayWell_23,removed_exact_duplicate,,,PLAYWELL,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+659,HurtSad_23,removed_exact_duplicate,,,HURTSAD,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+660,ShareToys_23,removed_exact_duplicate,,,SHARETOYS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+661,SR_domain_23,retained,Okul ve topluluk,,,not verified; short description is not a derivation formula,
+662,StartNewAct_23,removed_exact_duplicate,,,STARTNEWACT,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+663,temperR_23,removed_exact_duplicate,,,TEMPER_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+664,distracted_23,removed_exact_duplicate,,,DISTRACTED,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+665,CalmDownR_23,removed_exact_duplicate,,,CALMDOWN_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+666,WaitForTurn_23,removed_exact_duplicate,,,WAITFORTURN,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+667,M_domain_23,retained,Okul ve topluluk,,,not verified; short description is not a derivation formula,
+668,BounceBall_23,removed_exact_duplicate,,,BOUNCEABALL,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+669,DrawCircle_23,removed_exact_duplicate,,,DRAWACIRCLE,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+670,DrawFace_23,removed_exact_duplicate,,,DRAWAFACE,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+671,DrawPerson_23,removed_exact_duplicate,,,DRAWAPERSON,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+672,H_domain_23,retained,Okul ve topluluk,,,not verified; short description is not a derivation formula,
+673,HardWork_23,removed_exact_duplicate,,,HARDWORK,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+674,OneWord_23,removed_exact_duplicate,,,ONEWORD,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+675,TwoWords_23,removed_exact_duplicate,,,TWOWORDS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+676,ThreeWords_23,removed_exact_duplicate,,,THREEWORDS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+677,AskQuest1_23,removed_exact_duplicate,,,ASKQUESTION,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+678,AskQuest2_23,removed_exact_duplicate,,,ASKQUESTION2,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+679,TellStory_23,removed_exact_duplicate,,,TELLSTORY,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+680,understand_23,removed_exact_duplicate,,,UNDERSTAND,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+681,directions_23,removed_exact_duplicate,,,DIRECTIONS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+682,point_23,removed_exact_duplicate,,,POINT,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+683,TwoStepDirec_23,removed_exact_duplicate,,,DIRECTIONS2,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+684,Understand2_23,removed_exact_duplicate,,,UNDERSTAND2,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+685,MothPhyH_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+686,FathPhyH_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+687,MotherMH_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+688,FatherMH_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+689,MotherHSt_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+690,FatherHSt_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+691,smoking_23,removed_exact_duplicate,,,K9Q40,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+692,SmkInside_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+693,vape_23,removed_exact_duplicate,,,VAPE,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+694,EmploymentSt_23,retained,Aile ve hane koşulları,Indicator 6.5: Caregiver(s),,not verified; short description is not a derivation formula,Provided variable directory (short label)
+695,WrkngPoorR_23,retained,Aile ve hane koşulları,Indicator 6.5a: Children living in,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+696,ShareIdeas_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+697,readto_23,removed_exact_duplicate,,,K6Q60_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+698,SingStory_23,removed_exact_duplicate,,,K6Q61_R,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+699,MealTogether_23,removed_exact_duplicate,,,K8Q11,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+700,ScreenTime_23,removed_exact_duplicate,,,SCREENTIME,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+701,CtFamRes_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+702,FamResilience_23,retained,Aile ve hane koşulları,Indicator 6.12: Family resilience,TALKABOUT; WKTOSOLVE; STRENGTHS; HOPEFUL,DRC indicator (2023-2024); 2023 guide confirms questions,https://nschdata.org/browse/survey/results?q=12222&r=1
+703,TalkAbout_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+704,WrkToSolve_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+705,strengths_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+706,hopeful_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+707,ACEct_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+708,ACE2more_23,retained,Aile ve hane koşulları,Indicator 6.13: Adverse childhood,ACE1; ACE3; ACE4; ACE5; ACE6; ACE7; ACE8; ACE9; ACE10; ACE11,DRC indicator (2023-2024); exact 2023 recode not checked,https://nschdata.org/browse/survey/results?q=12228&r=1
+709,ACEincome_23,removed_exact_duplicate,,,ACE1,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+710,ACEincome2_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+711,ACEdivorce_23,removed_exact_duplicate,,,ACE3,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+712,ACEdeath_23,removed_exact_duplicate,,,ACE4,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+713,ACEjail_23,removed_exact_duplicate,,,ACE5,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+714,ACEdomviol_23,removed_exact_duplicate,,,ACE6,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+715,ACEneighviol_23,removed_exact_duplicate,,,ACE7,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+716,ACEmhealth_23,removed_exact_duplicate,,,ACE8,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+717,ACEdrug_23,removed_exact_duplicate,,,ACE9,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+718,ACEdiscrim_23,removed_exact_duplicate,,,ACE10,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+719,ACEHealthDiscrim_23,removed_exact_duplicate,,,ACE11,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+720,ACE6ctHH_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+721,ACE2more6HH_23,retained,Aile ve hane koşulları,Household-based adverse childhood,ACE3; ACE4; ACE5; ACE6; ACE8; ACE9,DRC indicator (2023-2024); exact 2023 recode not checked,https://nschdata.org/browse/survey/results?q=12239&r=1
+722,ACEctComm_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+723,ACE1moreComm_23,retained,Aile ve hane koşulları,,ACE7; ACE10; ACE11,DRC indicator (2023-2024); exact 2023 recode not checked,https://nschdata.org/browse/survey/results?q=12240&r=1
+724,ParAggrav_23,retained,Aile ve hane koşulları,Indicator 6.14: Parental aggravation,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+725,DiffCare_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+726,bother_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+727,angry_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+728,EmSupport_23,removed_exact_duplicate,,,K8Q35,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+729,ParCoping_23,retained,Aile ve hane koşulları,Indicator 6.16: Coping with daily,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+730,JobChange_23,removed_exact_duplicate,,,K6Q27,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+731,StopCutWork_23,retained,Aile ve hane koşulları,"Indicator 6.18: Left job, leave of",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+732,AvoidChng_23,removed_exact_duplicate,,,AVOIDCHG,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+733,TimeCoord_23,retained,Aile ve hane koşulları,Indicator 6.20b: Time spent,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+734,BedTime_23,retained,Aile ve hane koşulları,Indicator 6.24: Child goes to bed at,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+735,HrsSleep_23,retained,Aile ve hane koşulları,Indicator 6.25: Adequate amount of,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+736,FoodSit_23,removed_exact_duplicate,,,FOODSIT,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+737,FoodCash2_23,retained,Aile ve hane koşulları,,,not verified; short description is not a derivation formula,
+738,FoodCash_23,retained,Aile ve hane koşulları,Indicator 6.27: Received food or cash,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+739,WIC_23,removed_exact_duplicate,,,S9Q34,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+740,CashAss_23,removed_exact_duplicate,,,K11Q60,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+741,FoodStamp_23,removed_exact_duplicate,,,K11Q61,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+742,MealFree_23,removed_exact_duplicate,,,K11Q62,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+743,EBTCards_23,removed_exact_duplicate,,,EBTCARDS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+744,SSI_23,removed_exact_duplicate,,,SSI,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+745,SSIDisability_23,retained,Aile ve hane koşulları,Indicator 6.28a: Child receives SSI for,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+746,HousingInstab_23,retained,Aile ve hane koşulları,Indicator 6.29: Housing instability,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+747,MissRentMortgage_23,removed_exact_duplicate,,,MISSMORTGAGE,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+748,PlacesLived_23,removed_exact_duplicate,,,PLACESLIVED,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+749,EverHomeless_23,removed_exact_duplicate,,,EVERHOMELESS,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+750,HomeEvic_23,removed_exact_duplicate,,,HOMEEVIC,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+751,NbhdSupp_23,retained,Mahalle ve güvenlik,Indicator 7.1: Supportive,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+752,NbhdSafe_23,retained,Mahalle ve güvenlik,Indicator 7.2: Safe neighborhood,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+753,SchlSafe_23,retained,Mahalle ve güvenlik,"Indicator 7.3: Safe school, age 6-17",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+754,NbhdAmenities_23,retained,Mahalle ve güvenlik,Indicator 7.4: Neighborhood amenities,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+755,SideWlks_23,removed_exact_duplicate,,,K10Q11,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+756,park_23,removed_exact_duplicate,,,K10Q12,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+757,RecCentr_23,removed_exact_duplicate,,,K10Q13,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+758,library_23,removed_exact_duplicate,,,K10Q14,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+759,NbhdDetract_23,retained,Mahalle ve güvenlik,Indicator 7.5: Presence of detracting,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+760,litter_23,removed_exact_duplicate,,,K10Q20,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+761,housing_23,removed_exact_duplicate,,,K10Q22,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+762,vandal_23,removed_exact_duplicate,,,K10Q23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+763,MedRiskct_23,retained,Bütüncül risk endeksi,,,not verified; short description is not a derivation formula,
+764,MedRisk2more_23,retained,Bütüncül risk endeksi,,,not verified; short description is not a derivation formula,
+765,MedRisk1more_23,retained,Bütüncül risk endeksi,,,not verified; short description is not a derivation formula,
+766,SocRiskct_23,retained,Bütüncül risk endeksi,,,not verified; short description is not a derivation formula,
+767,SocRisk2more_23,retained,Bütüncül risk endeksi,,,not verified; short description is not a derivation formula,
+768,SocRisk1more_23,retained,Bütüncül risk endeksi,,,not verified; short description is not a derivation formula,
+769,RelHlthRiskct_23,retained,Bütüncül risk endeksi,,,not verified; short description is not a derivation formula,
+770,RelHlthRisk2more_23,retained,Bütüncül risk endeksi,,,not verified; short description is not a derivation formula,
+771,RelHlthRisk1more_23,retained,Bütüncül risk endeksi,,,not verified; short description is not a derivation formula,
+772,WCRIdomains_23,retained,Bütüncül risk endeksi,Whole Child Risk Index - domain,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+773,RiskCombo_23,retained,Bütüncül risk endeksi,Whole Child Risk Index - domain,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+774,npmExBrstfed6mto2y_23,retained,Ulusal performans ölçüleri,"NPM: Breastfeeding, age 6 months - 2",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+775,npmHousingInstab_23,retained,Ulusal performans ölçüleri,"NPM: Housing Instability, 0 to 11",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+776,npmDevScrnng_23,removed_exact_duplicate,,,DevScrnng_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+777,npmPrevDent1to17_23,removed_exact_duplicate,,,PrevDent_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+778,npmPhysAct6to11_23,retained,Ulusal performans ölçüleri,"NPM: Physical activity, age 6-11 years",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+779,npmFoodSit0to11_23,retained,Ulusal performans ölçüleri,"NPM: Food sufficiency, age 0-11",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+780,npmMentor12to17_23,retained,Ulusal performans ölçüleri,NPM: Adult mentor outside of,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+781,npmMedHome_23,removed_exact_duplicate,,,MedHome_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+782,npmMedHomeCSHCN_23,retained,Ulusal performans ölçüleri,"NPM: Medical home, children with",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+783,npmPerDrNs_23,removed_exact_duplicate,,,PerDrNs_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+784,npmPerDrNsCSHCN_23,retained,Ulusal performans ölçüleri,"NPM: Personal doctor or nurse,",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+785,npmUsualSck_23,removed_exact_duplicate,,,UsualSck_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+786,npmUsualSckCSHCN_23,retained,Ulusal performans ölçüleri,"NPM: Usual source of sick care,",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+787,npmFamCent_23,removed_exact_duplicate,,,FamCent_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+788,npmFamCentCSHCN_23,retained,Ulusal performans ölçüleri,"NPM: Family centered care, children",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+789,npmNoRefPrb2_23,retained,Ulusal performans ölçüleri,NPM: Referrals,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+790,npmNoRefPrb2CSHCN_23,retained,Ulusal performans ölçüleri,"NPM: Referrals, children with special",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+791,npmCareCoorR_23,removed_exact_duplicate,,,CareCoor_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+792,npmCareCoorRCSHCN_23,retained,Ulusal performans ölçüleri,"NPM: Care coordination, children with",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+793,npmTransition_23,removed_exact_duplicate,,,Transition_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+794,npmTransitionCSHCN_23,retained,Ulusal performans ölçüleri,"NPM: Transition to adult health care,",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+795,npmBully12to17_23,retained,Ulusal performans ölçüleri,"NPM: Bully others, adolescents, age",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+796,npmBully12to17CSHCN_23,retained,Ulusal performans ölçüleri,"Bully others, adolescents with special",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+797,npmBullied12to17_23,retained,Ulusal performans ölçüleri,"NPM: Bullied, adolescents, age 12-17",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+798,npmBullied12to17CSHCN_23,retained,Ulusal performans ölçüleri,"NPM: Bullied, adolescents with",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+799,nomSchoolReadiness_23,removed_exact_duplicate,,,SchoolReadiness_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+800,nomCavities_23,removed_exact_duplicate,,,cavities_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+801,nomChHlthSt_23,retained,Ulusal sonuç ölçüleri,NOM: Children's health status,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+802,nomObesity6to17_23,retained,Ulusal sonuç ölçüleri,"NOM: Obesity, age 6-17 years",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+803,nomSystCareCSHCN_23,retained,Ulusal sonuç ölçüleri,"NOM: Systems of care, children with",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+804,nomFlrish6mto5_23,retained,Ulusal sonuç ölçüleri,"NOM: Flourishing for young children,",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+805,nomFlrish6to17_23,retained,Ulusal sonuç ölçüleri,NOM: Flourishing for children and,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+806,nomFlrish6to17CSHCN_23,retained,Ulusal sonuç ölçüleri,"NOM: Flourishing, children with",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+807,nomACE2more_23,retained,Ulusal sonuç ölçüleri,NOM: Adverse childhood experiences,,not verified; short description is not a derivation formula,Provided variable directory (short label)
+808,smSmoking_23,removed_exact_duplicate,,,K9Q40,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+809,smPhysAct12to17_23,retained,Standartlaştırılmış ölçüler,"SM: Physical activity, age 12-17 years",,not verified; short description is not a derivation formula,Provided variable directory (short label)
+810,smAdeqIns_23,removed_exact_duplicate,,,insurance_23,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv
+811,smForgoneHC_23,removed_exact_duplicate,,,K4Q27,1978 project CSV rows: exact equality only; conceptual derivation unverified,data/interim/exact_duplicate_columns.csv

@@ -1,0 +1,12 @@
+{
+  "source": "data\\raw\\nsch_2023_ml_ready_full.csv",
+  "source_sha256": "2d8de6763029f053e8625bbd7770e3d8a5f389bd0a58de0b87e836b1cb838448",
+  "output": "data\\interim\\nsch_2023_unique_columns.csv",
+  "output_sha256": "4da1813fd1b3e1a97bea8d6e52c1082be6ad68bb17f1047b5559d3b354982f95",
+  "rows": 1978,
+  "original_columns": 811,
+  "kept_columns": 641,
+  "removed_exact_duplicates": 170,
+  "mapping": "data\\interim\\exact_duplicate_columns.csv",
+  "rule": "Columns were compared as original CSV cell strings across all rows; first occurrence was kept."
+}

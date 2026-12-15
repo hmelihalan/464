@@ -1,0 +1,60 @@
+{
+  "rows": 1978,
+  "columns": 641,
+  "structural_codes_to_na": 241819,
+  "missing_codes_to_na": 16179,
+  "valid_numeric_code_occurrences_preserved": 148,
+  "identifier_code_occurrences_preserved": 6,
+  "pre_existing_blank_cells": 74,
+  "total_output_na": 258072,
+  "per_code": {
+    "90": {
+      "seen": 185069,
+      "converted_to_na": 185052,
+      "preserved_numeric": 16,
+      "preserved_identifier": 1
+    },
+    "95": {
+      "seen": 55337,
+      "converted_to_na": 55307,
+      "preserved_numeric": 29,
+      "preserved_identifier": 1
+    },
+    "96": {
+      "seen": 6612,
+      "converted_to_na": 6543,
+      "preserved_numeric": 68,
+      "preserved_identifier": 1
+    },
+    "99": {
+      "seen": 9425,
+      "converted_to_na": 9389,
+      "preserved_numeric": 35,
+      "preserved_identifier": 1
+    },
+    "995": {
+      "seen": 377,
+      "converted_to_na": 376,
+      "preserved_numeric": 0,
+      "preserved_identifier": 1
+    },
+    "999": {
+      "seen": 85,
+      "converted_to_na": 84,
+      "preserved_numeric": 0,
+      "preserved_identifier": 1
+    },
+    "9990": {
+      "seen": 1084,
+      "converted_to_na": 1084,
+      "preserved_numeric": 0,
+      "preserved_identifier": 0
+    },
+    "9999": {
+      "seen": 163,
+      "converted_to_na": 163,
+      "preserved_numeric": 0,
+      "preserved_identifier": 0
+    }
+  }
+}

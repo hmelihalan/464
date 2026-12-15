@@ -1,0 +1,20 @@
+{
+  "dataset_rows": 1978,
+  "dataset_columns": 641,
+  "observed_column_value_pairs": 5444,
+  "numeric_or_identifier_columns_summarized": 31,
+  "source_columns_with_official_options_or_ranges": 364,
+  "evidence_counts": {
+    "official_numeric_range": 2529,
+    "official_answer_option": 1029,
+    "unverified": 905,
+    "user_policy": 722,
+    "skip_audit": 130,
+    "form_audit": 124,
+    "project_brief": 2,
+    "dataset_metadata": 1,
+    "numeric_range_exception": 1,
+    "observed_blank": 1
+  },
+  "unverified_columns": 272
+}

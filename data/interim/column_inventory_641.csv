@@ -1,0 +1,642 @@
+﻿position,column,domain,description,description_source,source_variable,source_page,questionnaire_form,dtype_in_csv,distinct_values,native_nulls,blank_text,value_90,value_95,value_96,value_99,value_995,value_999,value_9990,value_9999,top_values,review_note
+1,child_id,"Kimlik, tasarım ve meta veri",,Definition not verified,,,,int64,1978,0,0,1,1,1,1,1,1,0,0,"0:1, 1:1, 2:1, 3:1, 4:1",Technical field; exclusion required/reviewed by brief
+2,flourishing_all4,Hedef değişken,,Definition not verified,,,,int64,2,0,0,0,0,0,0,0,0,0,0,"0:1064, 1:914",Target; do not modify
+3,FWC,"Kimlik, tasarım ve meta veri",,Definition not verified,,,,float64,1958,0,0,0,0,0,0,0,0,0,0,"554.6241404:3, 1076.007019:2, 129.8947746:2, 603.8936167:2, 1114.439506:2",Technical field; exclusion required/reviewed by brief
+4,STRATUM,"Kimlik, tasarım ve meta veri",,Definition not verified,,,,int64,2,0,0,0,0,0,0,0,0,0,0,"1:1891, 2:87",Technical field; exclusion required/reviewed by brief
+5,FIPSST,"Kimlik, tasarım ve meta veri",,Definition not verified,,,,int64,51,0,0,0,0,0,0,0,0,0,0,"6:169, 22:108, 27:91, 20:82, 42:65",Technical field; exclusion required/reviewed by brief
+6,HEIGHT,Demografi ve hane,Child's Height (CM),Census topical,HEIGHT,29,T2 T3,float64,54,0,0,0,0,0,0,0,0,542,58,"9990.0:542, 121.92:100, 152.4:81, 167.63:72, 162.56:64",Joint review pending
+7,FORMTYPE,Demografi ve hane,,Definition not verified,,,,int64,3,0,0,0,0,0,0,0,0,0,0,"3:726, 2:710, 1:542",Joint review pending
+8,TOTKIDS_R,Demografi ve hane,Number of Children in Household,Census screener,TOTKIDS_R,6,S1,int64,4,0,0,0,0,0,0,0,0,0,0,"1:847, 2:784, 3:255, 4:92",Joint review pending
+9,TENURE,Demografi ve hane,The Conditions under Which Land or Buildings Are Held or Occupied,Census screener,TENURE,5,S1,int64,4,0,0,0,0,0,0,0,0,0,0,"1:1279, 3:472, 2:212, 4:15",Joint review pending
+10,HHLANGUAGE,Demografi ve hane,Primary Household Language,Census screener,HHLANGUAGE,5,S1,int64,4,0,0,0,0,0,15,0,0,0,0,"1:1818, 2:74, 3:71, 99:15",Joint review pending
+11,SC_AGE_YEARS,Demografi ve hane,Child Age - Years,Census screener,C_AGE_YEARS,2,S1,int64,18,0,0,0,0,0,0,0,0,0,0,"4:180, 5:151, 17:132, 14:130, 3:127",Joint review pending
+12,SC_SEX,Demografi ve hane,Child Sex,Census screener,C_SEX,4,S1,int64,2,0,0,0,0,0,0,0,0,0,0,"1:1457, 2:521",Joint review pending
+13,BIRTH_MO,Demografi ve hane,Birth Month,Census topical,BIRTH_MO,10,T1 T2 T3,int64,13,0,0,0,0,0,7,0,0,0,0,"3:192, 8:186, 7:174, 9:169, 5:168",Joint review pending
+14,BIRTH_YR,Demografi ve hane,Birth Year,Census topical,BIRTH_YR,10,T1 T2 T3,int64,19,0,0,0,0,0,0,0,0,0,15,"2018:176, 2019:161, 2006:136, 2017:129, 2016:126",Joint review pending
+15,K6Q41R_STILL,Ham soru kodları: K6Q,Stopped Breastfeeding - Still Breastfeeding,Census topical,K6Q41R_STILL,51,T1,int64,5,0,0,1436,116,0,6,0,0,0,0,"90:1436, 2:407, 95:116, 1:13, 99:6",Joint review pending
+16,K6Q42R_NEVER,Ham soru kodları: K6Q,First Fed Formula - Never,Census topical,K6Q42R_NEVER,51,T1,int64,4,0,0,1436,0,0,5,0,0,0,0,"90:1436, 2:463, 1:74, 99:5",Joint review pending
+17,K6Q43R_NEVER,Ham soru kodları: K6Q,First Fed Other - Never,Census topical,K6Q43R_NEVER,51,T1,int64,4,0,0,1436,0,0,6,0,0,0,0,"90:1436, 2:512, 1:24, 99:6",Joint review pending
+18,K6Q13A,Ham soru kodları: K6Q,Questionnaire Covers Talks or Speech Sounds Concerns,Census topical,K6Q13A,50,T1,int64,3,0,0,1436,537,0,0,0,0,0,0,"90:1436, 95:537, 1:5",Joint review pending
+19,K6Q14A,Ham soru kodları: K6Q,Questionnaire Covers Words and Phrases Concerns,Census topical,K6Q14A,50,T1,int64,5,0,0,1436,148,0,6,0,0,0,0,"90:1436, 1:341, 95:148, 2:47, 99:6",Joint review pending
+20,K6Q14B,Ham soru kodları: K6Q,Questionnaire Covers Behaves and Gets Along Concerns,Census topical,K6Q14B,50,T1,int64,5,0,0,1436,148,0,6,0,0,0,0,"90:1436, 1:342, 95:148, 2:46, 99:6",Joint review pending
+21,EYECARE1,Fiziksel sağlık ve işlevsellik,Eye Doctor Care - Examination,Census topical,EYECARE1,22,T1 T2 T3,int64,4,0,0,0,965,0,10,0,0,0,0,"95:965, 1:909, 2:94, 99:10",Joint review pending
+22,EYECARE2,Fiziksel sağlık ve işlevsellik,Eye Doctor Care - Corrective Lenses,Census topical,EYECARE2,22,T1 T2 T3,int64,4,0,0,0,965,0,10,0,0,0,0,"95:965, 1:556, 2:447, 99:10",Joint review pending
+23,EYECARE3,Fiziksel sağlık ve işlevsellik,Eye Doctor Care - Vision Disorder,Census topical,EYECARE3,22,T1 T2 T3,int64,4,0,0,0,965,0,10,0,0,0,0,"95:965, 2:861, 1:142, 99:10",Joint review pending
+24,EYECARE4,Fiziksel sağlık ve işlevsellik,Eye Doctor Care - Some other care,Census topical,EYECARE4,23,T1 T2 T3,int64,4,0,0,0,965,0,10,0,0,0,0,"95:965, 2:944, 1:59, 99:10",Joint review pending
+25,K4Q30_R_1,Ham soru kodları: K4Q,Dental Provider Visit - Dentist,Census topical,K4Q30_R_1,46,T1 T2 T3,int64,3,0,0,0,0,0,2,0,0,0,0,"1:1627, 2:349, 99:2",Joint review pending
+26,K4Q30_R_2,Ham soru kodları: K4Q,Dental Provider Visit - Other,Census topical,K4Q30_R_2,46,T1 T2 T3,int64,3,0,0,0,0,0,2,0,0,0,0,"2:1850, 1:126, 99:2",Joint review pending
+27,K4Q30_R_3,Ham soru kodları: K4Q,Dental Provider Visit - No,Census topical,K4Q30_R_3,46,T1 T2 T3,int64,3,0,0,0,0,0,2,0,0,0,0,"2:1664, 1:312, 99:2",Joint review pending
+28,DENTALSERV1,Fiziksel sağlık ve işlevsellik,Dental Service - Check-up,Census topical,DENTALSERV1,16,T1 T2 T3,int64,3,0,0,0,378,0,0,0,0,0,0,"1:1526, 95:378, 2:74",Joint review pending
+29,DENTALSERV2,Fiziksel sağlık ve işlevsellik,Dental Service - Cleaning,Census topical,DENTALSERV2,16,T1 T2 T3,int64,3,0,0,0,378,0,0,0,0,0,0,"1:1417, 95:378, 2:183",Joint review pending
+30,DENTALSERV3,Fiziksel sağlık ve işlevsellik,Dental Service - Instructions on Toothbrushing,Census topical,DENTALSERV3,17,T1 T2 T3,int64,3,0,0,0,378,0,0,0,0,0,0,"1:942, 2:658, 95:378",Joint review pending
+31,DENTALSERV4,Fiziksel sağlık ve işlevsellik,Dental Service - X-Rays,Census topical,DENTALSERV4,17,T1 T2 T3,int64,3,0,0,0,378,0,0,0,0,0,0,"1:948, 2:652, 95:378",Joint review pending
+32,DENTALSERV5,Fiziksel sağlık ve işlevsellik,Dental Service - Fluoride Treatment,Census topical,DENTALSERV5,17,T1 T2 T3,int64,3,0,0,0,378,0,0,0,0,0,0,"1:1026, 2:574, 95:378",Joint review pending
+33,DENTALSERV6,Fiziksel sağlık ve işlevsellik,Dental Service - Sealant,Census topical,DENTALSERV6,17,T1 T2 T3,int64,3,0,0,0,378,0,0,0,0,0,0,"2:1282, 95:378, 1:318",Joint review pending
+34,DENTALSERV7,Fiziksel sağlık ve işlevsellik,Dental Service - Don't Know,Census topical,DENTALSERV7,17,T1 T2 T3,int64,3,0,0,0,378,0,0,0,0,0,0,"2:1596, 95:378, 1:4",Joint review pending
+35,SESPLANYR,Sağlık hizmetlerine erişim,Special Education Plan - Age in Years,Census topical,SESPLANYR,67,T1 T2 T3,int64,19,0,0,0,366,0,34,0,0,0,0,"3:406, 95:366, 2:223, 5:216, 4:195",Joint review pending
+36,SESPLANMO,Sağlık hizmetlerine erişim,Special Education Plan - Age in Months (use with SESPLANYR),Census topical,SESPLANMO,67,T1 T2 T3,int64,15,0,0,0,366,1203,34,0,0,0,0,"96:1203, 95:366, 0:155, 6:84, 99:34",Joint review pending
+37,K4Q37,Ham soru kodları: K4Q,Received Special Services - Age in Years,Census topical,K4Q37,47,T1 T2 T3,int64,18,0,0,0,259,0,59,0,0,0,0,"3:413, 2:325, 95:259, 4:194, 5:190",Joint review pending
+38,SPCSERVMO,Sağlık hizmetlerine erişim,Received Special Services - Age in Months (use with K4Q37),Census topical,SPCSERVMO,68,T1 T2 T3,int64,15,0,0,0,259,1137,59,0,0,0,0,"96:1137, 95:259, 0:238, 6:112, 99:59",Joint review pending
+39,K11Q43R,Ham soru kodları: K11Q,How Many Times Moved to New Address,Census topical,K11Q43R,35,T1 T2 T3,int64,12,0,0,0,0,0,58,0,0,0,0,"0:540, 1:452, 2:289, 3:279, 4:157",Joint review pending
+40,PLACESLIVED,Aile ve hane koşulları,Number of placed the child has lived,Census topical,PLACESLIVED,60,T1 T2 T3,int64,3,0,0,0,0,0,28,0,0,0,0,"1:1883, 2:67, 99:28",Joint review pending
+41,A1_AGE,Demografi ve hane,Adult 1 - Age in Years,Census topical,A1_AGE,2,T1 T2 T3,int64,51,0,0,0,0,0,0,0,36,0,0,"42:103, 40:87, 38:85, 39:84, 45:82",Joint review pending
+42,A2_AGE,Demografi ve hane,Adult 2 - Age in Years,Census topical,A2_AGE,4,T1 T2 T3,int64,55,0,0,0,0,0,0,376,48,0,0,"995:376, 43:82, 40:75, 42:70, 41:69",Joint review pending
+43,HHCOUNT,Demografi ve hane,Number of People Living at Address,Census topical,HHCOUNT,29,T1 T2 T3,int64,9,0,0,0,0,0,0,0,0,0,0,"4:707, 3:606, 5:332, 6:143, 2:136",Joint review pending
+44,FAMCOUNT,Demografi ve hane,Number of People That Are Family Members,Census topical,FAMCOUNT,23,T1 T2 T3,int64,9,0,0,0,0,0,44,0,0,0,0,"4:658, 3:641, 5:304, 2:176, 6:114",Joint review pending
+45,BREATHING,Fiziksel sağlık ve işlevsellik,Difficulty Breathing Past 12 Months,Census topical,BREATHING,13,T1 T2 T3,int64,3,0,0,0,0,0,8,0,0,0,0,"2:1749, 1:221, 99:8",Joint review pending
+46,SWALLOWING,Fiziksel sağlık ve işlevsellik,Difficulty Swallowing Past 12 Months,Census topical,SWALLOWING,69,T1 T2 T3,int64,3,0,0,0,0,0,14,0,0,0,0,"2:1827, 1:137, 99:14",Joint review pending
+47,STOMACH,Fiziksel sağlık ve işlevsellik,Difficulty Stomach Past 12 Months,Census topical,STOMACH,68,T1 T2 T3,int64,3,0,0,0,0,0,19,0,0,0,0,"2:1585, 1:374, 99:19",Joint review pending
+48,PHYSICALPAIN,Fiziksel sağlık ve işlevsellik,Difficulty Physical Pain Past 12 Months,Census topical,PHYSICALPAIN,59,T1 T2 T3,int64,3,0,0,0,0,0,10,0,0,0,0,"2:1764, 1:204, 99:10",Joint review pending
+49,HANDS,Fiziksel sağlık ve işlevsellik,Difficulty Hands Past 12 Months,Census topical,HANDS,27,T1,int64,4,0,0,1436,0,0,3,0,0,0,0,"90:1436, 2:465, 1:74, 99:3",Joint review pending
+50,COORDINATION,Fiziksel sağlık ve işlevsellik,Difficulty Coordination Past 12 Months,Census topical,COORDINATION,15,T1,int64,4,0,0,1436,0,0,5,0,0,0,0,"90:1436, 2:436, 1:101, 99:5",Joint review pending
+51,TOOTHACHES,Fiziksel sağlık ve işlevsellik,Difficulty Toothaches Past 12 Months,Census topical,TOOTHACHES,71,T1 T2 T3,int64,3,0,0,0,0,0,12,0,0,0,0,"2:1870, 1:96, 99:12",Joint review pending
+52,GUMBLEED,Fiziksel sağlık ve işlevsellik,Difficulty Bleeding Gums Past 12 Months,Census topical,GUMBLEED,27,T1 T2 T3,int64,3,0,0,0,0,0,19,0,0,0,0,"2:1867, 1:92, 99:19",Joint review pending
+53,CAVITIES,Fiziksel sağlık ve işlevsellik,Difficulty Cavities Past 12 Months,Census topical,CAVITIES,14,T1 T2 T3,int64,3,0,0,0,0,0,6,0,0,0,0,"2:1645, 1:327, 99:6",Joint review pending
+54,MEMORYCOND,Fiziksel sağlık ve işlevsellik,"Serious Difficulty Concentrating, Remembering, or Making Decisions",Census topical,MEMORYCOND,58,T2 T3,int64,4,0,0,542,0,0,10,0,0,0,0,"1:956, 90:542, 2:470, 99:10",Joint review pending
+55,WALKSTAIRS,Fiziksel sağlık ve işlevsellik,Serious Difficulty Walking or Climbing Stairs,Census topical,WALKSTAIRS,74,T2 T3,int64,4,0,0,542,0,0,12,0,0,0,0,"2:1372, 90:542, 1:52, 99:12",Joint review pending
+56,DRESSING,Fiziksel sağlık ve işlevsellik,Difficulty Dressing or Bathing,Census topical,DRESSING,20,T2 T3,int64,4,0,0,542,0,0,11,0,0,0,0,"2:1146, 90:542, 1:279, 99:11",Joint review pending
+57,ERRANDALONE,Fiziksel sağlık ve işlevsellik,Difficulty Doing Errands Alone,Census topical,ERRANDALONE,22,T3,int64,4,0,0,1252,0,0,5,0,0,0,0,"90:1252, 2:384, 1:337, 99:5",Joint review pending
+58,K2Q43B,Fiziksel sağlık ve işlevsellik,Deafness,Census topical,K2Q43B,42,T1 T2 T3,int64,3,0,0,0,0,0,12,0,0,0,0,"2:1899, 1:67, 99:12",Joint review pending
+59,BLINDNESS,Fiziksel sağlık ve işlevsellik,Blindness,Census topical,BLINDNESS,11,T1 T2 T3,int64,3,0,0,0,0,0,11,0,0,0,0,"2:1904, 1:63, 99:11",Joint review pending
+60,ALLERGIES,Fiziksel sağlık ve işlevsellik,Allergies,Census topical,ALLERGIES,7,T1 T2 T3,int64,3,0,0,0,0,0,2,0,0,0,0,"2:1217, 1:759, 99:2",Joint review pending
+61,K2Q40A,Ham soru kodları: K2Q,Asthma,Census topical,K2Q40A,41,T1 T2 T3,int64,3,0,0,0,0,0,21,0,0,0,0,"2:1686, 1:271, 99:21",Joint review pending
+62,AUTOIMMUNE,Fiziksel sağlık ve işlevsellik,Autoimmune Disease,Census topical,AUTOIMMUNE,9,T1 T2 T3,int64,3,0,0,0,0,0,4,0,0,0,0,"2:1935, 1:39, 99:4",Joint review pending
+63,K2Q61A,Ham soru kodları: K2Q,Cerebral Palsy,Census topical,K2Q61A,43,T1 T2 T3,int64,3,0,0,0,0,0,10,0,0,0,0,"2:1950, 1:18, 99:10",Joint review pending
+64,DIABETES,Fiziksel sağlık ve işlevsellik,Diabetes,Census topical,DIABETES,18,T1 T2 T3,int64,3,0,0,0,0,0,2,0,0,0,0,"2:1973, 1:3, 99:2",Joint review pending
+65,K2Q42A,Ham soru kodları: K2Q,Epilepsy,Census topical,K2Q42A,42,T1 T2 T3,int64,3,0,0,0,0,0,7,0,0,0,0,"2:1878, 1:93, 99:7",Joint review pending
+66,HEART,Fiziksel sağlık ve işlevsellik,Heart Condition,Census topical,HEART,29,T1 T2 T3,int64,3,0,0,0,0,0,1,0,0,0,0,"2:1881, 1:96, 99:1",Joint review pending
+67,HEADACHE,Fiziksel sağlık ve işlevsellik,Headaches,Census topical,HEADACHE,28,T1 T2 T3,int64,3,0,0,0,0,0,6,0,0,0,0,"2:1840, 1:132, 99:6",Joint review pending
+68,K2Q38A,Ham soru kodları: K2Q,Tourette Syndrome,Census topical,K2Q38A,41,T1 T2 T3,int64,3,0,0,0,0,0,12,0,0,0,0,"2:1937, 1:29, 99:12",Joint review pending
+69,K2Q33A,Ham soru kodları: K2Q,Anxiety,Census topical,K2Q33A,38,T1 T2 T3,int64,3,0,0,0,0,0,8,0,0,0,0,"2:1139, 1:831, 99:8",Joint review pending
+70,K2Q32A,Ham soru kodları: K2Q,Depression,Census topical,K2Q32A,38,T1 T2 T3,int64,3,0,0,0,0,0,3,0,0,0,0,"2:1660, 1:315, 99:3",Joint review pending
+71,DOWNSYN,Fiziksel sağlık ve işlevsellik,Down Syndrome,Census topical,DOWNSYN,19,T1 T2 T3,int64,3,0,0,0,0,0,3,0,0,0,0,"2:1962, 1:13, 99:3",Joint review pending
+72,BLOOD,Fiziksel sağlık ve işlevsellik,Blood Disorder,Census topical,BLOOD,11,T1 T2 T3,int64,3,0,0,0,0,0,7,0,0,0,0,"2:1946, 1:25, 99:7",Joint review pending
+73,CYSTFIB,Fiziksel sağlık ve işlevsellik,Cystic Fibrosis,Census topical,CYSTFIB,16,T1 T2 T3,int64,3,0,0,0,0,0,5,0,0,0,0,"2:1971, 99:5, 1:2",Joint review pending
+74,FASD,Fiziksel sağlık ve işlevsellik,Fetal Alcohol Spectrum Disorder (FASD),Census topical,FASD,23,T1 T2 T3,int64,3,0,0,0,0,0,6,0,0,0,0,"2:1956, 1:16, 99:6",Joint review pending
+75,K2Q34A,Ham soru kodları: K2Q,Behavior Problems,Census topical,K2Q34A,38,T1 T2 T3,int64,3,0,0,0,0,0,1,0,0,0,0,"1:1079, 2:898, 99:1",Joint review pending
+76,K2Q34B,Ham soru kodları: K2Q,Behavior Problems Currently,Census topical,K2Q34B,39,T1 T2 T3,int64,4,0,0,0,898,0,11,0,0,0,0,"1:983, 95:898, 2:86, 99:11",Joint review pending
+77,K2Q36A,Ham soru kodları: K2Q,Developmental Delay,Census topical,K2Q36A,40,T1 T2 T3,int64,3,0,0,0,0,0,5,0,0,0,0,"1:1330, 2:643, 99:5",Joint review pending
+78,K2Q36B,Ham soru kodları: K2Q,Developmental Delay Currently,Census topical,K2Q36B,40,T1 T2 T3,int64,4,0,0,0,643,0,19,0,0,0,0,"1:1173, 95:643, 2:143, 99:19",Joint review pending
+79,K2Q60A,Ham soru kodları: K2Q,Intellectual Disability,Census topical,K2Q60A,42,T1 T2 T3,int64,3,0,0,0,0,0,9,0,0,0,0,"2:1667, 1:302, 99:9",Joint review pending
+80,K2Q37A,Ham soru kodları: K2Q,Speech Disorder,Census topical,K2Q37A,40,T1 T2 T3,int64,3,0,0,0,0,0,5,0,0,0,0,"1:1109, 2:864, 99:5",Joint review pending
+81,K2Q37B,Ham soru kodları: K2Q,Speech Disorder Currently,Census topical,K2Q37B,40,T1 T2 T3,int64,4,0,0,0,864,0,15,0,0,0,0,"1:944, 95:864, 2:155, 99:15",Joint review pending
+82,K2Q30A,Ham soru kodları: K2Q,Learning Disability,Census topical,K2Q30A,37,T1 T2 T3,int64,3,0,0,0,0,0,8,0,0,0,0,"1:1049, 2:921, 99:8",Joint review pending
+83,K2Q30B,Ham soru kodları: K2Q,Learning Disability Currently,Census topical,K2Q30B,37,T1 T2 T3,int64,4,0,0,0,921,0,18,0,0,0,0,"1:1016, 95:921, 2:23, 99:18",Joint review pending
+84,AUTISMMED,Fiziksel sağlık ve işlevsellik,Autism ASD - Medication Currently,Census topical,AUTISMMED,9,T1 T2 T3,int64,3,0,0,0,0,0,7,0,0,0,0,"2:1568, 1:403, 99:7",Joint review pending
+85,AUTISMTREAT,Fiziksel sağlık ve işlevsellik,Autism ASD - Behavioral Treatment,Census topical,AUTISMTREAT,9,T1 T2 T3,int64,3,0,0,0,0,0,5,0,0,0,0,"1:1226, 2:747, 99:5",Joint review pending
+86,K2Q31A,Ham soru kodları: K2Q,ADD/ADHD,Census topical,K2Q31A,37,T1 T2 T3,int64,3,0,0,0,0,0,3,0,0,0,0,"2:1093, 1:882, 99:3",Joint review pending
+87,CONCUSSION,Fiziksel sağlık ve işlevsellik,Concussion/Brain Injury,Census topical,CONCUSSION,15,T1 T2 T3,int64,3,0,0,0,0,0,4,0,0,0,0,"2:1844, 1:130, 99:4",Joint review pending
+88,K2Q05,Fiziksel sağlık ve işlevsellik,Born 3 or More Weeks Before Due Date,Census topical,K2Q05,36,T1 T2 T3,int64,3,0,0,0,0,0,13,0,0,0,0,"2:1618, 1:347, 99:13",Joint review pending
+89,K6Q40,Fiziksel sağlık ve işlevsellik,Ever Breastfed,Census topical,K6Q40,51,T1,int64,4,0,0,1436,0,0,1,0,0,0,0,"90:1436, 1:425, 2:116, 99:1",Joint review pending
+90,S4Q01,Sağlık hizmetlerine erişim,Doctor Visit,Census topical,S4Q01,62,T1 T2 T3,int64,3,0,0,0,0,0,1,0,0,0,0,"1:1798, 2:179, 99:1",Joint review pending
+91,DOCPRIVATE,Sağlık hizmetlerine erişim,Child Spoke with Doctor Privately,Census topical,DOCPRIVATE,19,T3,int64,5,0,0,1252,98,0,3,0,0,0,0,"90:1252, 1:318, 2:307, 95:98, 99:3",Joint review pending
+92,OVERWEIGHT,Fiziksel sağlık ve işlevsellik,Doctor Identified as Overweight,Census topical,OVERWEIGHT,59,T1 T2 T3,int64,3,0,0,0,0,0,10,0,0,0,0,"2:1697, 1:271, 99:10",Joint review pending
+93,K6Q10,Ham soru kodları: K6Q,"Asked about Learning, Development, Behavior Concerns",Census topical,K6Q10,49,T1,int64,4,0,0,1436,0,0,1,0,0,0,0,"90:1436, 1:426, 2:115, 99:1",Joint review pending
+94,K6Q12,Ham soru kodları: K6Q,Questionnaire - Development Concerns,Census topical,K6Q12,50,T1,int64,5,0,0,1436,2,0,6,0,0,0,0,"90:1436, 1:393, 2:141, 99:6, 95:2",Joint review pending
+95,ENGAGE_FAST,Fiziksel sağlık ve işlevsellik,Eating Engagement - Fasting,Census topical,ENGAGE_FAST,20,T2 T3,int64,4,0,0,542,0,0,7,0,0,0,0,"2:1174, 90:542, 1:255, 99:7",Joint review pending
+96,ENGAGE_INTEREST,Fiziksel sağlık ve işlevsellik,Eating Engagement - No Interest,Census topical,ENGAGE_INTEREST,21,T2 T3,int64,4,0,0,542,0,0,15,0,0,0,0,"2:1059, 90:542, 1:362, 99:15",Joint review pending
+97,ENGAGE_PICKY,Fiziksel sağlık ve işlevsellik,Eating Engagement - Picky,Census topical,ENGAGE_PICKY,21,T2 T3,int64,4,0,0,542,0,0,4,0,0,0,0,"1:734, 2:698, 90:542, 99:4",Joint review pending
+98,ENGAGE_BINGE,Fiziksel sağlık ve işlevsellik,Eating Engagement - Binging,Census topical,ENGAGE_BINGE,20,T2 T3,int64,4,0,0,542,0,0,11,0,0,0,0,"2:1230, 90:542, 1:195, 99:11",Joint review pending
+99,ENGAGE_PURG,Fiziksel sağlık ve işlevsellik,Eating Engagement - Purging,Census topical,ENGAGE_PURG,21,T2 T3,int64,4,0,0,542,0,0,16,0,0,0,0,"2:1381, 90:542, 1:39, 99:16",Joint review pending
+100,ENGAGE_PILLS,Fiziksel sağlık ve işlevsellik,Eating Engagement - Pills,Census topical,ENGAGE_PILLS,21,T2 T3,int64,4,0,0,542,0,0,14,0,0,0,0,"2:1419, 90:542, 99:14, 1:3",Joint review pending
+101,ENGAGE_EXERCISE,Fiziksel sağlık ve işlevsellik,Eating Engagement - Over-Exercise,Census topical,ENGAGE_EXERCISE,20,T2 T3,int64,4,0,0,542,0,0,16,0,0,0,0,"2:1404, 90:542, 99:16, 1:16",Joint review pending
+102,ENGAGE_NOEAT,Fiziksel sağlık ve işlevsellik,Eating Engagement - Not Eating,Census topical,ENGAGE_NOEAT,21,T2 T3,int64,4,0,0,542,0,0,14,0,0,0,0,"2:1390, 90:542, 1:32, 99:14",Joint review pending
+103,K4Q01,Ham soru kodları: K4Q,Place Usually Goes Sick,Census topical,K4Q01,44,T1 T2 T3,int64,3,0,0,0,0,0,5,0,0,0,0,"1:1670, 2:303, 99:5",Joint review pending
+104,USUALGO,Sağlık hizmetlerine erişim,Place Usually Goes for Preventive Care,Census topical,USUALGO,73,T1 T2 T3,int64,3,0,0,0,0,0,10,0,0,0,0,"1:1867, 2:101, 99:10",Joint review pending
+105,USUALSICK,Sağlık hizmetlerine erişim,Place Usually Goes for Sick Same As Preventive,Census topical,USUALSICK,73,T1 T2 T3,int64,4,0,0,0,101,0,14,0,0,0,0,"1:1700, 2:163, 95:101, 99:14",Joint review pending
+106,VISIONSCREENOTHER,Sağlık hizmetlerine erişim,Vision Screening from Other Provider,Census topical,VISIONSCREENOTHER,74,T1 T2 T3,int64,3,0,0,0,0,0,3,0,0,0,0,"1:1212, 2:763, 99:3",Joint review pending
+107,VISIONEXAMREC,Sağlık hizmetlerine erişim,Vision Test Recommended,Census topical,VISIONEXAMREC,74,T1 T2 T3,int64,4,0,0,0,763,0,9,0,0,0,0,"2:789, 95:763, 1:417, 99:9",Joint review pending
+108,EYEDOCTOR,Sağlık hizmetlerine erişim,Visition Tested by Eye Doctor,Census topical,EYEDOCTOR,23,T1 T2 T3,int64,3,0,0,0,0,0,4,0,0,0,0,"1:1009, 2:965, 99:4",Joint review pending
+109,K4Q23,Ham soru kodları: K4Q,Emotions Concentration Behavior Medication,Census topical,K4Q23,44,T1 T2 T3,int64,3,0,0,0,0,0,20,0,0,0,0,"2:1291, 1:667, 99:20",Joint review pending
+110,K4Q27,Sağlık hizmetlerine erişim,Needed Health Care Not Received,Census topical,K4Q27,45,T1 T2 T3,int64,3,0,0,0,0,0,3,0,0,0,0,"2:1730, 1:245, 99:3",Joint review pending
+111,HOSPITALSTAY,Sağlık hizmetlerine erişim,Admitted to Hospital,Census topical,HOSPITALSTAY,31,T1 T2 T3,int64,3,0,0,0,0,0,8,0,0,0,0,"2:1855, 1:115, 99:8",Joint review pending
+112,K6Q15,Ham soru kodları: K6Q,Special Education Plan,Census topical,K6Q15,50,T1 T2 T3,int64,3,0,0,0,0,0,4,0,0,0,0,"1:1608, 2:366, 99:4",Joint review pending
+113,SESCURRSVC,Sağlık hizmetlerine erişim,Special Education Plan - Currently,Census topical,SESCURRSVC,67,T1 T2 T3,int64,4,0,0,0,366,0,16,0,0,0,0,"1:1348, 95:366, 2:248, 99:16",Joint review pending
+114,K4Q36,Ham soru kodları: K4Q,Received Special Services,Census topical,K4Q36,46,T1 T2 T3,int64,3,0,0,0,0,0,26,0,0,0,0,"1:1693, 2:259, 99:26",Joint review pending
+115,K4Q38,Ham soru kodları: K4Q,Received Special Services - Currently,Census topical,K4Q38,47,T1 T2 T3,int64,4,0,0,0,259,0,31,0,0,0,0,"1:1325, 2:363, 95:259, 99:31",Joint review pending
+116,K5Q10,Ham soru kodları: K5Q,Need a Referral,Census topical,K5Q10,47,T1 T2 T3,int64,3,0,0,0,0,0,10,0,0,0,0,"2:1099, 1:869, 99:10",Joint review pending
+117,DECISIONS_R,Sağlık hizmetlerine erişim,Health Care Decisions Needed,Census topical,DECISIONS_R,16,T1 T2 T3,int64,4,0,0,0,179,0,14,0,0,0,0,"1:1151, 2:634, 95:179, 99:14",Joint review pending
+118,K5Q21,Sağlık hizmetlerine erişim,Arrange Or Coordinate Care Extra Help,Census topical,K5Q21,47,T1 T2 T3,int64,4,0,0,0,485,0,31,0,0,0,0,"2:933, 1:529, 95:485, 99:31",Joint review pending
+119,TREATCHILD,Sağlık hizmetlerine erişim,Doctors Treat Only Children,Census topical,TREATCHILD,72,T3,int64,4,0,0,1252,0,0,5,0,0,0,0,"90:1252, 1:520, 2:201, 99:5",Joint review pending
+120,TREATADULT,Sağlık hizmetlerine erişim,Talked About Child Seeing Doctors Who Treat Adults,Census topical,TREATADULT,72,T3,int64,5,0,0,1252,201,0,8,0,0,0,0,"90:1252, 2:404, 95:201, 1:113, 99:8",Joint review pending
+121,MEDHISTORY,Sağlık hizmetlerine erişim,Receive Summary of Medical History,Census topical,MEDHISTORY,57,T3,int64,4,0,0,1252,0,0,5,0,0,0,0,"90:1252, 1:549, 2:172, 99:5",Joint review pending
+122,WRITEPLAN,Sağlık hizmetlerine erişim,Doctor Worked with You and Child To Create Written Plan,Census topical,WRITEPLAN,75,T3,int64,4,0,0,1252,0,0,6,0,0,0,0,"90:1252, 2:418, 1:302, 99:6",Joint review pending
+123,RECEIVECOPY,Sağlık hizmetlerine erişim,Have Access to Plan of Care,Census topical,RECEIVECOPY,61,T3,int64,5,0,0,1252,418,0,9,0,0,0,0,"90:1252, 95:418, 1:277, 2:22, 99:9",Joint review pending
+124,HEALTHKNOW,Sağlık hizmetlerine erişim,How Child Will Be Insured as an Adult,Census topical,HEALTHKNOW,28,T3,int64,4,0,0,1252,0,0,8,0,0,0,0,"90:1252, 2:379, 1:339, 99:8",Joint review pending
+125,KEEPINSADULT,Sağlık sigortası,How to Obtain/Keep Health Insurance as Child Becomes Adult,Census topical,KEEPINSADULT,57,T3,int64,5,0,0,1252,339,0,10,0,0,0,0,"90:1252, 2:359, 95:339, 1:18, 99:10",Joint review pending
+126,CURRCOV,Sağlık sigortası,Health Insurance Coverage - Currently Covered (Use CURRINS),Census topical,CURRCOV,15,T1 T2 T3,int64,3,0,0,0,0,0,10,0,0,0,0,"1:1916, 2:52, 99:10",Joint review pending
+127,K12Q03,Ham soru kodları: K12Q,Health Insurance - Current/Former Employer or Union,Census topical,K12Q03,36,T1 T2 T3,int64,4,0,0,0,52,0,12,0,0,0,0,"1:1138, 2:776, 95:52, 99:12",Joint review pending
+128,K12Q04,Ham soru kodları: K12Q,Health Insurance - Insurance Company,Census topical,K12Q04,36,T1 T2 T3,int64,4,0,0,0,52,0,12,0,0,0,0,"2:1809, 1:105, 95:52, 99:12",Joint review pending
+129,K12Q12,Ham soru kodları: K12Q,Health Insurance - Government Assistance Plan,Census topical,K12Q12,36,T1 T2 T3,int64,4,0,0,0,52,0,12,0,0,0,0,"1:962, 2:952, 95:52, 99:12",Joint review pending
+130,TRICARE,Sağlık sigortası,Health Insurance - TRICARE,Census topical,TRICARE,72,T1 T2 T3,int64,4,0,0,0,52,0,12,0,0,0,0,"2:1834, 1:80, 95:52, 99:12",Joint review pending
+131,K11Q03R,Ham soru kodları: K11Q,Health Insurance - Indian Health Service,Census topical,K11Q03R,35,T1 T2 T3,int64,4,0,0,0,52,0,12,0,0,0,0,"2:1897, 95:52, 1:17, 99:12",Joint review pending
+132,HCCOVOTH,Sağlık sigortası,Health Insurance - Other,Census topical,HCCOVOTH,28,T1 T2 T3,int64,4,0,0,0,52,0,12,0,0,0,0,"2:1862, 95:52, 1:52, 99:12",Joint review pending
+133,K3Q25,Ham soru kodları: K3Q,Problems Paying for Medical or Health Care,Census topical,K3Q25,44,T1 T2 T3,int64,4,0,0,0,665,0,13,0,0,0,0,"2:966, 95:665, 1:334, 99:13",Joint review pending
+134,STOPWORK,Aile ve hane koşulları,Past 12 Months - Stopped Working because of Health Status,Census topical,STOPWORK,69,T1 T2 T3,int64,3,0,0,0,0,0,15,0,0,0,0,"2:1641, 1:322, 99:15",Joint review pending
+135,CUTHOURS,Aile ve hane koşulları,Past 12 Months -Cut Hours because of Health Conditions,Census topical,CUTHOURS,16,T1 T2 T3,int64,3,0,0,0,0,0,25,0,0,0,0,"2:1434, 1:519, 99:25",Joint review pending
+136,AVOIDCHG,Aile ve hane koşulları,Past 12 Months - Avoided Changing Jobs to Maintain Health Insurance,Census topical,AVOIDCHG,9,T1 T2 T3,int64,3,0,0,0,0,0,31,0,0,0,0,"2:1517, 1:430, 99:31",Joint review pending
+137,ONEWORD,Okul ve topluluk,Say One Word,Census topical,ONEWORD,59,T1,int64,5,0,0,1436,3,0,8,0,0,0,0,"90:1436, 1:453, 2:78, 99:8, 95:3",Joint review pending
+138,TWOWORDS,Okul ve topluluk,Use Two Words Together,Census topical,TWOWORDS,72,T1,int64,5,0,0,1436,3,0,8,0,0,0,0,"90:1436, 1:382, 2:149, 99:8, 95:3",Joint review pending
+139,THREEWORDS,Okul ve topluluk,Use Three Words Together,Census topical,THREEWORDS,70,T1,int64,5,0,0,1436,3,0,8,0,0,0,0,"90:1436, 1:315, 2:216, 99:8, 95:3",Joint review pending
+140,ASKQUESTION,Okul ve topluluk,"Ask Questions: Who, What, When, Where",Census topical,ASKQUESTION,8,T1,int64,5,0,0,1436,3,0,8,0,0,0,0,"90:1436, 2:296, 1:235, 99:8, 95:3",Joint review pending
+141,ASKQUESTION2,Okul ve topluluk,"Ask Questions:  Why, How",Census topical,ASKQUESTION2,8,T1,int64,5,0,0,1436,3,0,8,0,0,0,0,"90:1436, 2:330, 1:201, 99:8, 95:3",Joint review pending
+142,TELLSTORY,Okul ve topluluk,Tell a Story,Census topical,TELLSTORY,70,T1,int64,5,0,0,1436,3,0,8,0,0,0,0,"90:1436, 2:425, 1:106, 99:8, 95:3",Joint review pending
+143,UNDERSTAND,Okul ve topluluk,"Understand ""No""",Census topical,UNDERSTAND,72,T1,int64,5,0,0,1436,3,0,8,0,0,0,0,"90:1436, 1:468, 2:63, 99:8, 95:3",Joint review pending
+144,DIRECTIONS,Okul ve topluluk,Follow Verbal Directions,Census topical,DIRECTIONS,18,T1,int64,5,0,0,1436,3,0,8,0,0,0,0,"90:1436, 1:415, 2:116, 99:8, 95:3",Joint review pending
+145,POINT,Okul ve topluluk,Point to Things,Census topical,POINT,60,T1,int64,5,0,0,1436,3,0,8,0,0,0,0,"90:1436, 1:384, 2:147, 99:8, 95:3",Joint review pending
+146,DIRECTIONS2,Okul ve topluluk,Follow Two Step Directions,Census topical,DIRECTIONS2,18,T1,int64,5,0,0,1436,3,0,8,0,0,0,0,"90:1436, 1:354, 2:177, 99:8, 95:3",Joint review pending
+147,UNDERSTAND2,Okul ve topluluk,"Understand ""In"", ""On"", ""Under""",Census topical,UNDERSTAND2,73,T1,int64,5,0,0,1436,3,0,8,0,0,0,0,"90:1436, 1:334, 2:197, 99:8, 95:3",Joint review pending
+148,REPEATED,Okul ve topluluk,Child Repeated Any Grades,Census topical,REPEATED,62,T2 T3,int64,4,0,0,542,0,0,13,0,0,0,0,"2:1268, 90:542, 1:155, 99:13",Joint review pending
+149,K7Q30,Okul ve topluluk,Sports Team or Sports Lessons - Past 12 Months,Census topical,K7Q30,53,T2 T3,int64,4,0,0,542,0,0,16,0,0,0,0,"2:1019, 90:542, 1:401, 99:16",Joint review pending
+150,K7Q31,Okul ve topluluk,Clubs or Organizations - Past 12 Months,Census topical,K7Q31,53,T2 T3,int64,4,0,0,542,0,0,18,0,0,0,0,"2:980, 90:542, 1:438, 99:18",Joint review pending
+151,K7Q32,Okul ve topluluk,Organized Activities or Lessons - Past 12 Months,Census topical,K7Q32,53,T2 T3,int64,4,0,0,542,0,0,17,0,0,0,0,"2:992, 90:542, 1:427, 99:17",Joint review pending
+152,K7Q37,Okul ve topluluk,Community Service or Volunteer Work - Past 12 Months,Census topical,K7Q37,54,T2 T3,int64,4,0,0,542,0,0,19,0,0,0,0,"2:1119, 90:542, 1:298, 99:19",Joint review pending
+153,K7Q38,Ham soru kodları: K7Q,Paid Work or Regular Job - Past 12 Months,Census topical,K7Q38,54,T2 T3,int64,4,0,0,542,0,0,16,0,0,0,0,"2:1240, 90:542, 1:180, 99:16",Joint review pending
+154,BORNUSA,Demografi ve hane,Born in the United States,Census topical,BORNUSA,12,T1 T2 T3,int64,3,0,0,0,0,0,13,0,0,0,0,"1:1904, 2:61, 99:13",Joint review pending
+155,K8Q35,Aile ve hane koşulları,Someone to Turn To for Emotional Support,Census topical,K8Q35,56,T1 T2 T3,int64,3,0,0,0,0,0,27,0,0,0,0,"1:1471, 2:480, 99:27",Joint review pending
+156,K6Q27,Aile ve hane koşulları,Job Change Because Problems with Child Care,Census topical,K6Q27,51,T1,int64,4,0,0,1436,0,0,8,0,0,0,0,"90:1436, 2:370, 1:164, 99:8",Joint review pending
+157,K9Q40,Aile ve hane koşulları,Anyone in Household Use Cigarettes,Census topical,K9Q40,56,T1 T2 T3,int64,3,0,0,0,0,0,25,0,0,0,0,"2:1646, 1:307, 99:25",Joint review pending
+158,VAPE,Aile ve hane koşulları,Vape/E-Cigarettes inside of Home,Census topical,VAPE,73,T1 T2 T3,int64,3,0,0,0,0,0,27,0,0,0,0,"2:1813, 1:138, 99:27",Joint review pending
+159,K11Q60,Aile ve hane koşulları,Cash Assistance from Government - Past 12 Months,Census topical,K11Q60,35,T1 T2 T3,int64,3,0,0,0,0,0,32,0,0,0,0,"2:1849, 1:97, 99:32",Joint review pending
+160,K11Q61,Aile ve hane koşulları,Food Stamps - Past 12 Months,Census topical,K11Q61,35,T1 T2 T3,int64,3,0,0,0,0,0,37,0,0,0,0,"2:1548, 1:393, 99:37",Joint review pending
+161,K11Q62,Aile ve hane koşulları,Free or Reduced Cost Meals - Past 12 Months,Census topical,K11Q62,35,T1 T2 T3,int64,3,0,0,0,0,0,43,0,0,0,0,"2:1237, 1:698, 99:43",Joint review pending
+162,EBTCARDS,Aile ve hane koşulları,School Meal Debit,Census topical,EBTCARDS,20,T1 T2 T3,int64,3,0,0,0,0,0,42,0,0,0,0,"2:1618, 1:318, 99:42",Joint review pending
+163,S9Q34,Aile ve hane koşulları,WIC Benefits - Past 12 Months,Census topical,S9Q34,62,T1 T2 T3,int64,3,0,0,0,0,0,38,0,0,0,0,"2:1756, 1:184, 99:38",Joint review pending
+164,SSI,Aile ve hane koşulları,Receive SSI,Census topical,SSI,68,T1 T2 T3,int64,3,0,0,0,0,0,24,0,0,0,0,"2:1733, 1:221, 99:24",Joint review pending
+165,K10Q11,Mahalle ve güvenlik,Neighborhood - Sidewalks or Walking Paths,Census topical,K10Q11,33,T1 T2 T3,int64,3,0,0,0,0,0,29,0,0,0,0,"1:1499, 2:450, 99:29",Joint review pending
+166,K10Q12,Mahalle ve güvenlik,Neighborhood - Park or Playground,Census topical,K10Q12,33,T1 T2 T3,int64,3,0,0,0,0,0,34,0,0,0,0,"1:1462, 2:482, 99:34",Joint review pending
+167,K10Q13,Mahalle ve güvenlik,Neighborhood - Recreation Center,Census topical,K10Q13,33,T1 T2 T3,int64,3,0,0,0,0,0,33,0,0,0,0,"2:1050, 1:895, 99:33",Joint review pending
+168,K10Q14,Mahalle ve güvenlik,Neighborhood - Library or Bookmobile,Census topical,K10Q14,33,T1 T2 T3,int64,3,0,0,0,0,0,30,0,0,0,0,"1:1279, 2:669, 99:30",Joint review pending
+169,K10Q20,Mahalle ve güvenlik,Neighborhood - Litter or Garbage,Census topical,K10Q20,34,T1 T2 T3,int64,3,0,0,0,0,0,29,0,0,0,0,"2:1547, 1:402, 99:29",Joint review pending
+170,K10Q22,Mahalle ve güvenlik,Neighborhood - Poorly Kept or Rundown Housing,Census topical,K10Q22,34,T1 T2 T3,int64,3,0,0,0,0,0,36,0,0,0,0,"2:1660, 1:282, 99:36",Joint review pending
+171,K10Q23,Mahalle ve güvenlik,Neighborhood - Vandalism,Census topical,K10Q23,34,T1 T2 T3,int64,3,0,0,0,0,0,30,0,0,0,0,"2:1777, 1:171, 99:30",Joint review pending
+172,K9Q96,Okul ve topluluk,Other Adult Child Can Rely On For Advice,Census topical,K9Q96,57,T2 T3,int64,4,0,0,542,0,0,24,0,0,0,0,"1:1212, 90:542, 2:200, 99:24",Joint review pending
+173,ACE3,Aile ve hane koşulları,Child Experienced - Parent or Guardian Divorced,Census topical,ACE3,6,T1 T2 T3,int64,3,0,0,0,0,0,52,0,0,0,0,"2:1389, 1:537, 99:52",Joint review pending
+174,ACE4,Aile ve hane koşulları,Child Experienced - Parent or Guardian Died,Census topical,ACE4,6,T1 T2 T3,int64,3,0,0,0,0,0,48,0,0,0,0,"2:1858, 1:72, 99:48",Joint review pending
+175,ACE5,Aile ve hane koşulları,Child Experienced - Parent or Guardian Time in Jail,Census topical,ACE5,6,T1 T2 T3,int64,3,0,0,0,0,0,52,0,0,0,0,"2:1786, 1:140, 99:52",Joint review pending
+176,ACE6,Aile ve hane koşulları,"Child Experienced - Adults Slap, Hit, Kick, Punch Others",Census topical,ACE6,6,T1 T2 T3,int64,3,0,0,0,0,0,56,0,0,0,0,"2:1785, 1:137, 99:56",Joint review pending
+177,ACE7,Aile ve hane koşulları,Child Experienced - Victim of Violence,Census topical,ACE7,7,T1 T2 T3,int64,3,0,0,0,0,0,57,0,0,0,0,"2:1816, 1:105, 99:57",Joint review pending
+178,ACE8,Aile ve hane koşulları,Child Experienced - Lived with Mentally Ill,Census topical,ACE8,7,T1 T2 T3,int64,3,0,0,0,0,0,59,0,0,0,0,"2:1522, 1:397, 99:59",Joint review pending
+179,ACE9,Aile ve hane koşulları,Child Experienced - Lived with Person with Alcohol/Drug Problem,Census topical,ACE9,7,T1 T2 T3,int64,3,0,0,0,0,0,52,0,0,0,0,"2:1680, 1:246, 99:52",Joint review pending
+180,ACE10,Aile ve hane koşulları,Child Experienced - Treated Unfairly Because of Race,Census topical,ACE10,6,T1 T2 T3,int64,3,0,0,0,0,0,60,0,0,0,0,"2:1827, 1:91, 99:60",Joint review pending
+181,ACE11,Aile ve hane koşulları,Child Experienced - Treated Unfairly Because of Health Condition,Census topical,ACE11,6,T1 T2 T3,int64,3,0,0,0,0,0,55,0,0,0,0,"2:1454, 1:469, 99:55",Joint review pending
+182,VIDEOPHONE,Sağlık hizmetlerine erişim,COVID - Virtual Health Care Visits,Census topical,VIDEOPHONE,73,T1 T2 T3,int64,3,0,0,0,0,0,43,0,0,0,0,"2:1282, 1:653, 99:43",Joint review pending
+183,K2Q36C,Ham soru kodları: K2Q,Developmental Delay Severity Description,Census topical,K2Q36C,40,T1 T2 T3,int64,5,0,0,0,786,0,29,0,0,0,0,"95:786, 2:565, 1:391, 3:207, 99:29",Joint review pending
+184,K2Q30C,Ham soru kodları: K2Q,Learning Disability Severity Description,Census topical,K2Q30C,37,T1 T2 T3,int64,5,0,0,0,944,0,24,0,0,0,0,"95:944, 2:471, 1:356, 3:183, 99:24",Joint review pending
+185,ENGAGECONCERN,Fiziksel sağlık ve işlevsellik,Concerned over Child's Engagement in Eating Behaviors,Census topical,ENGAGECONCERN,21,T2 T3,int64,6,0,0,542,540,0,2,0,0,0,0,"90:542, 95:540, 3:528, 2:270, 1:96",Joint review pending
+186,BODYIMAGE,Fiziksel sağlık ve işlevsellik,Child's concern over body image,Census topical,BODYIMAGE,12,T2 T3,int64,5,0,0,542,0,0,6,0,0,0,0,"3:1042, 90:542, 2:306, 1:82, 99:6",Joint review pending
+187,BOUNCEABALL,Okul ve topluluk,Bounce Ball,Census topical,BOUNCEABALL,12,T1,int64,7,0,0,1436,84,0,9,0,0,0,0,"90:1436, 3:156, 2:155, 1:101, 95:84",Joint review pending
+188,DRAWACIRCLE,Okul ve topluluk,Draw a Circle,Census topical,DRAWACIRCLE,19,T1,int64,7,0,0,1436,84,0,7,0,0,0,0,"90:1436, 3:166, 2:112, 1:93, 95:84",Joint review pending
+189,DRAWAFACE,Okul ve topluluk,Draw a Face,Census topical,DRAWAFACE,19,T1,int64,7,0,0,1436,84,0,6,0,0,0,0,"90:1436, 1:220, 3:97, 2:87, 95:84",Joint review pending
+190,DRAWAPERSON,Okul ve topluluk,Draw a Person,Census topical,DRAWAPERSON,20,T1,int64,7,0,0,1436,84,0,6,0,0,0,0,"90:1436, 1:281, 95:84, 2:78, 3:58",Joint review pending
+191,A1_SEX,Demografi ve hane,Adult 1 - Sex,Census topical,A1_SEX,3,T1 T2 T3,int64,3,0,0,0,0,0,44,0,0,0,0,"2:1382, 1:552, 99:44",Joint review pending
+192,A1_BORN,Aile ve hane koşulları,Adult 1 - Where Born,Census topical,A1_BORN,2,T1 T2 T3,int64,3,0,0,0,0,0,37,0,0,0,0,"1:1653, 2:288, 99:37",Joint review pending
+193,A1_EMPLOYED_R,Aile ve hane koşulları,Adult 1 - Current Employment Status,Census topical,A1_EMPLOYED_R,2,T1 T2 T3,int64,7,0,0,0,0,0,68,0,0,0,0,"1:1149, 2:269, 5:268, 4:111, 6:79",Joint review pending
+194,A1_GRADE,Demografi ve hane,Adult 1 - Highest Completed Year of School,Census topical,A1_GRADE,2,T1 T2 T3,int64,9,0,0,0,0,0,0,0,0,0,0,"7:501, 5:348, 8:331, 3:267, 6:227",Joint review pending
+195,A1_MARITAL,Aile ve hane koşulları,Adult 1 - Marital Status,Census topical,A1_MARITAL,3,T1 T2 T3,int64,7,0,0,0,0,0,42,0,0,0,0,"1:1339, 4:219, 3:161, 2:134, 5:43",Joint review pending
+196,A1_RELATION,Aile ve hane koşulları,Adult 1 - How Related to Child,Census topical,A1_RELATION,3,T1 T2 T3,int64,7,0,0,0,0,0,32,0,0,0,0,"1:1742, 3:125, 2:43, 99:32, 6:22",Joint review pending
+197,A2_SEX,Demografi ve hane,Adult 2 - Sex,Census topical,A2_SEX,5,T1 T2 T3,int64,4,0,0,0,376,0,57,0,0,0,0,"1:956, 2:589, 95:376, 99:57",Joint review pending
+198,A2_BORN,Aile ve hane koşulları,Adult 2 - Where Born,Census topical,A2_BORN,4,T1 T2 T3,int64,4,0,0,0,376,0,55,0,0,0,0,"1:1283, 95:376, 2:264, 99:55",Joint review pending
+199,A2_EMPLOYED_R,Aile ve hane koşulları,Adult 2 - Current Employment Status,Census topical,A2_EMPLOYED_R,4,T1 T2 T3,int64,8,0,0,0,376,0,66,0,0,0,0,"1:1065, 95:376, 5:168, 2:163, 4:70",Joint review pending
+200,A2_GRADE,Demografi ve hane,Adult 2 - Highest Completed Year of School,Census topical,A2_GRADE,4,T1 T2 T3,int64,11,0,0,0,376,0,49,0,0,0,0,"95:376, 7:344, 3:332, 5:245, 8:199",Joint review pending
+201,A2_MARITAL,Aile ve hane koşulları,Adult 2 - Marital Status,Census topical,A2_MARITAL,5,T1 T2 T3,int64,8,0,0,0,376,0,53,0,0,0,0,"1:1276, 95:376, 2:116, 3:77, 4:53",Joint review pending
+202,A2_RELATION,Aile ve hane koşulları,Adult 2 - How Related to Child,Census topical,A2_RELATION,5,T1 T2 T3,int64,8,0,0,0,0,0,46,0,0,0,0,"1:1306, 8:376, 2:99, 3:93, 99:46",Joint review pending
+203,A1_ACTIVE,Aile ve hane koşulları,Adult 1 - Active Duty,Census topical,A1_ACTIVE,2,T1 T2 T3,int64,5,0,0,0,0,0,44,0,0,0,0,"1:1795, 4:107, 99:44, 3:17, 2:15",Joint review pending
+204,A2_ACTIVE,Aile ve hane koşulları,Adult 2 - Active Duty,Census topical,A2_ACTIVE,3,T1 T2 T3,int64,6,0,0,0,376,0,47,0,0,0,0,"1:1397, 95:376, 4:129, 99:47, 3:15",Joint review pending
+205,A1_PHYSHEALTH,Fiziksel sağlık ve işlevsellik,Adult 1 - Physical Health,Census topical,A1_PHYSHEALTH,3,T1 T2 T3,int64,6,0,0,0,0,0,44,0,0,0,0,"2:732, 3:686, 1:285, 4:195, 99:44",Joint review pending
+206,A1_MENTHEALTH,Duygusal ve zihinsel sağlık,Adult 1 - Mental or Emotional Health,Census topical,A1_MENTHEALTH,3,T1 T2 T3,int64,6,0,0,0,0,0,41,0,0,0,0,"2:658, 3:646, 1:345, 4:250, 99:41",Joint review pending
+207,A2_PHYSHEALTH,Fiziksel sağlık ve işlevsellik,Adult 2 - Physical Health,Census topical,A2_PHYSHEALTH,5,T1 T2 T3,int64,7,0,0,0,376,0,53,0,0,0,0,"2:624, 3:501, 95:376, 1:270, 4:134",Joint review pending
+208,A2_MENTHEALTH,Duygusal ve zihinsel sağlık,Adult 2 - Mental or Emotional Health,Census topical,A2_MENTHEALTH,5,T1 T2 T3,int64,7,0,0,0,376,0,52,0,0,0,0,"2:533, 3:521, 95:376, 1:314, 4:154",Joint review pending
+209,K2Q01,Ham soru kodları: K2Q,General Health,Census topical,K2Q01,36,T1 T2 T3,int64,6,0,0,0,0,0,3,0,0,0,0,"2:748, 1:708, 3:397, 4:111, 5:11",Joint review pending
+210,K2Q01_D,Ham soru kodları: K2Q,Teeth Description,Census topical,K2Q01_D,36,T1 T2 T3,int64,6,0,0,0,0,0,2,0,0,0,0,"2:672, 1:603, 3:485, 4:176, 5:40",Joint review pending
+211,K5Q40,Ham soru kodları: K5Q,How Often - Spend Enough Time,Census topical,K5Q40,48,T1 T2 T3,int64,6,0,0,0,179,0,19,0,0,0,0,"1:902, 2:621, 3:224, 95:179, 4:33",Joint review pending
+212,K5Q41,Ham soru kodları: K5Q,How Often - Listen Carefully,Census topical,K5Q41,49,T1 T2 T3,int64,6,0,0,0,179,0,19,0,0,0,0,"1:1040, 2:565, 95:179, 3:155, 4:20",Joint review pending
+213,K5Q42,Ham soru kodları: K5Q,How Often - Show Sensitivity,Census topical,K5Q42,49,T1 T2 T3,int64,6,0,0,0,179,0,23,0,0,0,0,"1:1135, 2:501, 95:179, 3:118, 99:23",Joint review pending
+214,K5Q43,Ham soru kodları: K5Q,How Often - Provide Specific Information,Census topical,K5Q43,49,T1 T2 T3,int64,6,0,0,0,179,0,22,0,0,0,0,"1:1037, 2:566, 95:179, 3:153, 99:22",Joint review pending
+215,K5Q44,Ham soru kodları: K5Q,How Often - Feel Like a Partner,Census topical,K5Q44,49,T1 T2 T3,int64,6,0,0,0,179,0,19,0,0,0,0,"1:1084, 2:509, 95:179, 3:157, 4:30",Joint review pending
+216,DISCUSSOPT,Sağlık hizmetlerine erişim,How Often - Provider Discussed Range of Options,Census topical,DISCUSSOPT,18,T1 T2 T3,int64,6,0,0,0,813,0,18,0,0,0,0,"95:813, 1:661, 2:312, 3:152, 4:22",Joint review pending
+217,RAISECONC,Sağlık hizmetlerine erişim,How Often - Easy to Raise Concerns or Disagree,Census topical,RAISECONC,60,T1 T2 T3,int64,6,0,0,0,813,0,14,0,0,0,0,"95:813, 1:665, 2:319, 3:136, 4:31",Joint review pending
+218,BESTFORCHILD,Sağlık hizmetlerine erişim,How Often - Work to Decide Together Treatment,Census topical,BESTFORCHILD,10,T1 T2 T3,int64,6,0,0,0,813,0,15,0,0,0,0,"95:813, 1:693, 2:315, 3:123, 4:19",Joint review pending
+219,K3Q20,Ham soru kodları: K3Q,Health Insurance - Benefits Cover Services,Census topical,K3Q20,43,T1 T2 T3,int64,6,0,0,0,52,0,10,0,0,0,0,"1:936, 2:728, 3:222, 95:52, 4:30",Joint review pending
+220,K3Q22,Ham soru kodları: K3Q,Health Insurance - Allow to See Provider,Census topical,K3Q22,43,T1 T2 T3,int64,6,0,0,0,52,0,9,0,0,0,0,"1:1168, 2:590, 3:150, 95:52, 99:9",Joint review pending
+221,K3Q21B,Ham soru kodları: K3Q,How Often Costs Reasonable,Census topical,K3Q21B,43,T1 T2 T3,int64,6,0,0,0,665,0,14,0,0,0,0,"95:665, 2:479, 3:462, 1:183, 4:175",Joint review pending
+222,K6Q70_R,Ham soru kodları: K6Q,Affectionate,Census topical,K6Q70_R,52,T1,int64,6,0,0,1436,0,0,5,0,0,0,0,"90:1436, 1:239, 2:186, 3:107, 99:5",Joint review pending
+223,K6Q73_R,Ham soru kodları: K6Q,Bounces Back,Census topical,K6Q73_R,52,T1,int64,6,0,0,1436,0,0,8,0,0,0,0,"90:1436, 3:240, 2:210, 1:43, 4:41",Joint review pending
+224,K6Q71_R,Ham soru kodları: K6Q,Show Interest and Curiosity,Census topical,K6Q71_R,52,T1 T2 T3,int64,5,0,0,0,0,0,13,0,0,0,0,"3:699, 2:645, 1:528, 4:93, 99:13",Explicit target component exclusion
+225,K6Q72_R,Ham soru kodları: K6Q,Smiles Laughs,Census topical,K6Q72_R,52,T1,int64,6,0,0,1436,0,0,7,0,0,0,0,"90:1436, 1:323, 2:178, 3:33, 99:7",Joint review pending
+226,K7Q84_R,Duygusal ve zihinsel sağlık,Works to Finish Tasks Started,Census topical,K7Q84_R,55,T2 T3,int64,6,0,0,542,0,0,12,0,0,0,0,"3:740, 90:542, 2:420, 1:165, 4:99",Explicit target component exclusion
+227,K7Q85_R,Duygusal ve zihinsel sağlık,Stays Calm and In Control When Challenged,Census topical,K7Q85_R,55,T2 T3,int64,6,0,0,542,0,0,11,0,0,0,0,"3:867, 90:542, 2:303, 4:208, 1:47",Explicit target component exclusion
+228,K7Q82_R,Okul ve topluluk,Cares About Doing Well in School,Census topical,K7Q82_R,54,T2 T3,int64,6,0,0,542,0,0,16,0,0,0,0,"90:542, 3:466, 2:380, 1:365, 4:209",Explicit target component exclusion
+229,K7Q83_R,Okul ve topluluk,Does All Required Homework,Census topical,K7Q83_R,54,T2 T3,int64,6,0,0,542,0,0,21,0,0,0,0,"90:542, 3:458, 2:416, 1:360, 4:181",Explicit target component exclusion
+230,K7Q70_R,Duygusal ve zihinsel sağlık,Argues Too Much,Census topical,K7Q70_R,54,T2 T3,int64,6,0,0,542,0,0,14,0,0,0,0,"3:627, 90:542, 4:321, 2:282, 1:192",Joint review pending
+231,BULLIED_R,Duygusal ve zihinsel sağlık,"Bullied, Picked On, or Excluded by Others",Census topical,BULLIED_R,13,T2 T3,int64,7,0,0,542,0,0,13,0,0,0,0,"90:542, 1:469, 2:406, 3:210, 4:194",Joint review pending
+232,BULLY,Duygusal ve zihinsel sağlık,"Bullies Others, Picks on Them, or Excludes Them",Census topical,BULLY,13,T2 T3,int64,7,0,0,542,0,0,13,0,0,0,0,"1:1043, 90:542, 2:222, 3:73, 4:63",Joint review pending
+233,RECOGBEGIN,Okul ve topluluk,Recognize Beginning Sound of a Word,Census topical,RECOGBEGIN,61,T1,int64,8,0,0,1436,84,0,8,0,0,0,0,"90:1436, 5:133, 1:105, 4:91, 2:89",Joint review pending
+234,SAMESOUND,Okul ve topluluk,Words with Same Start Sound,Census topical,SAMESOUND,62,T1,int64,8,0,0,1436,84,0,8,0,0,0,0,"90:1436, 5:186, 4:97, 95:84, 1:79",Joint review pending
+235,CLEAREXP,Okul ve topluluk,How Often - Explain Things Good Idea,Census topical,CLEAREXP,14,T1,int64,8,0,0,1436,84,0,10,0,0,0,0,"90:1436, 5:211, 4:87, 95:84, 2:71",Joint review pending
+236,WRITENAME,Okul ve topluluk,How Often - Write First Name,Census topical,WRITENAME,75,T1,int64,8,0,0,1436,84,0,7,0,0,0,0,"90:1436, 5:270, 95:84, 1:83, 4:51",Joint review pending
+237,FOCUSON,Okul ve topluluk,Focus on a Task,Census topical,FOCUSON,23,T1,int64,8,0,0,1436,84,0,9,0,0,0,0,"90:1436, 4:181, 3:93, 2:92, 95:84",Joint review pending
+238,READONEDIGIT,Okul ve topluluk,Read One Digit,Census topical,READONEDIGIT,61,T1,int64,8,0,0,1436,84,0,9,0,0,0,0,"90:1436, 1:214, 5:109, 95:84, 2:61",Joint review pending
+239,SIMPLEADDITION,Okul ve topluluk,Simple Addition,Census topical,SIMPLEADDITION,67,T1,int64,8,0,0,1436,84,0,11,0,0,0,0,"90:1436, 5:276, 95:84, 4:58, 1:44",Joint review pending
+240,GROUPOFOBJECTS,Okul ve topluluk,Group of Objects,Census topical,GROUPOFOBJECTS,27,T1,int64,8,0,0,1436,84,0,9,0,0,0,0,"90:1436, 5:195, 95:84, 1:82, 2:75",Joint review pending
+241,NAMEEMOTIONS,Okul ve topluluk,Recognize Emotion,Census topical,NAMEEMOTIONS,58,T1,int64,8,0,0,1436,84,0,8,0,0,0,0,"90:1436, 5:145, 4:124, 95:84, 2:80",Joint review pending
+242,STARTNEWACT,Okul ve topluluk,How Often - Difficulty End/Starting Activities,Census topical,STARTNEWACT,68,T1,int64,8,0,0,1436,84,0,8,0,0,0,0,"90:1436, 2:136, 4:134, 3:96, 95:84",Joint review pending
+243,TEMPER_R,Okul ve topluluk,How Often - Loses Temper,Census topical,TEMPER_R,70,T1,int64,8,0,0,1436,84,0,10,0,0,0,0,"90:1436, 4:206, 3:117, 2:86, 95:84",Joint review pending
+244,PLAYWELL,Okul ve topluluk,How Often - Play Well with Others,Census topical,PLAYWELL,60,T1,int64,8,0,0,1436,84,0,8,0,0,0,0,"90:1436, 4:174, 2:109, 3:101, 95:84",Joint review pending
+245,DISTRACTED,Okul ve topluluk,How Often - Easily Distracted,Census topical,DISTRACTED,19,T1,int64,8,0,0,1436,84,0,8,0,0,0,0,"90:1436, 2:152, 4:103, 3:100, 1:92",Joint review pending
+246,HURTSAD,Okul ve topluluk,How Often - Show Concern,Census topical,HURTSAD,32,T1,int64,8,0,0,1436,84,0,8,0,0,0,0,"90:1436, 4:130, 2:115, 95:84, 5:84",Joint review pending
+247,CALMDOWN_R,Okul ve topluluk,How Often - Calms Down When Excited,Census topical,CALMDOWN_R,14,T1,int64,8,0,0,1436,84,0,7,0,0,0,0,"90:1436, 4:175, 3:125, 2:93, 95:84",Joint review pending
+248,WAITFORTURN,Okul ve topluluk,How Often - Waits for Their Turn,Census topical,WAITFORTURN,74,T1,int64,8,0,0,1436,84,0,7,0,0,0,0,"90:1436, 4:128, 2:126, 3:116, 95:84",Joint review pending
+249,HARDWORK,Okul ve topluluk,How Often - Work even when hard,Census topical,HARDWORK,27,T1,int64,8,0,0,1436,84,0,7,0,0,0,0,"90:1436, 4:199, 3:117, 95:84, 5:66",Joint review pending
+250,SHARETOYS,Okul ve topluluk,Share Toys,Census topical,SHARETOYS,67,T1,int64,8,0,0,1436,84,0,9,0,0,0,0,"90:1436, 4:190, 3:102, 95:84, 2:82",Joint review pending
+251,RECOGABC,Okul ve topluluk,Recognize Letters of Alphabet,Census topical,RECOGABC,61,T1,int64,8,0,0,1436,84,0,7,0,0,0,0,"90:1436, 1:238, 95:84, 5:81, 4:59",Joint review pending
+252,TALKABOUT,Aile ve hane koşulları,Facing Problems - How Often Talk Together,Census topical,TALKABOUT,69,T1 T2 T3,int64,5,0,0,0,0,0,49,0,0,0,0,"1:942, 2:728, 3:230, 99:49, 4:29",Joint review pending
+253,WKTOSOLVE,Aile ve hane koşulları,Facing Problems - How Often Work Together,Census topical,WKTOSOLVE,74,T1 T2 T3,int64,5,0,0,0,0,0,56,0,0,0,0,"1:947, 2:734, 3:213, 99:56, 4:28",Joint review pending
+254,STRENGTHS,Duygusal ve zihinsel sağlık,Facing Problems - How Often Draw on Strengths,Census topical,STRENGTHS,69,T1 T2 T3,int64,5,0,0,0,0,0,47,0,0,0,0,"1:965, 2:717, 3:221, 99:47, 4:28",Joint review pending
+255,HOPEFUL,Duygusal ve zihinsel sağlık,Facing Problems - How Often Stay Hopeful,Census topical,HOPEFUL,30,T1 T2 T3,int64,5,0,0,0,0,0,50,0,0,0,0,"1:863, 2:819, 3:232, 99:50, 4:14",Joint review pending
+256,K10Q30,Ham soru kodları: K10Q,People In Neighborhood Help Each Other Out,Census topical,K10Q30,34,T1 T2 T3,int64,5,0,0,0,0,0,39,0,0,0,0,"2:969, 1:586, 3:241, 4:143, 99:39",Joint review pending
+257,K10Q31,Ham soru kodları: K10Q,Watch Out for Other's Children,Census topical,K10Q31,34,T1 T2 T3,int64,5,0,0,0,0,0,40,0,0,0,0,"2:823, 1:682, 3:257, 4:176, 99:40",Joint review pending
+258,K10Q40_R,Ham soru kodları: K10Q,Child is Safe In Neighborhood,Census topical,K10Q40_R,34,T1 T2 T3,int64,5,0,0,0,0,0,34,0,0,0,0,"1:1113, 2:686, 3:103, 4:42, 99:34",Joint review pending
+259,GOFORHELP,Aile ve hane koşulları,Know Where to Go For Help,Census topical,GOFORHELP,26,T1 T2 T3,int64,5,0,0,0,0,0,33,0,0,0,0,"1:752, 2:736, 3:284, 4:173, 99:33",Joint review pending
+260,K10Q41_R,Ham soru kodları: K10Q,Child Is Safe at School,Census topical,K10Q41_R,35,T2 T3,int64,6,0,0,542,0,0,29,0,0,0,0,"1:832, 90:542, 2:454, 3:88, 4:33",Joint review pending
+261,K8Q31,Ham soru kodları: K8Q,How Often Have You Felt - Child Hard to Care For,Census topical,K8Q31,56,T1 T2 T3,int64,6,0,0,0,0,0,22,0,0,0,0,"3:623, 4:408, 2:333, 1:310, 5:282",Joint review pending
+262,K8Q32,Ham soru kodları: K8Q,How Often Have You Felt - Child Really Bothers You,Census topical,K8Q32,56,T1 T2 T3,int64,6,0,0,0,0,0,30,0,0,0,0,"3:680, 2:649, 1:399, 4:156, 5:64",Joint review pending
+263,K8Q34,Ham soru kodları: K8Q,How Often Have You Felt - Angry with Child,Census topical,K8Q34,56,T1 T2 T3,int64,6,0,0,0,0,0,28,0,0,0,0,"2:833, 1:559, 3:508, 4:47, 99:28",Joint review pending
+264,HOWMUCH,Sağlık hizmetlerine erişim,How Much Medical Health Care - Past 12 Months,Census topical,HOWMUCH,32,T1 T2 T3,int64,7,0,0,0,0,0,10,0,0,0,0,"1:665, 5:406, 2:314, 3:225, 4:221",Joint review pending
+265,ATHOMEHC,Aile ve hane koşulları,Hours Spent Providing Home Health Care,Census topical,ATHOMEHC,8,T1 T2 T3,int64,6,0,0,0,0,0,14,0,0,0,0,"6:1047, 5:297, 3:270, 2:220, 4:130",Joint review pending
+266,ARRANGEHC,Sağlık hizmetlerine erişim,Hours Spent Arranging Health Medical Care,Census topical,ARRANGEHC,8,T1 T2 T3,int64,6,0,0,0,0,0,13,0,0,0,0,"6:975, 2:482, 3:355, 4:79, 5:74",Joint review pending
+267,K7Q02R_R,Okul ve topluluk,Days Child Missed School - Illness or Injury,Census topical,K7Q02R_R,53,T2 T3,int64,8,0,0,542,0,0,7,0,0,0,0,"90:542, 2:437, 3:299, 1:265, 5:225",Joint review pending
+268,K7Q04R_R,Ham soru kodları: K7Q,Times School Contacted Household About Problems,Census topical,K7Q04R_R,53,T2 T3,int64,5,0,0,542,0,0,10,0,0,0,0,"1:620, 3:611, 90:542, 2:195, 99:10",Joint review pending
+269,PHYSACTIV,Fiziksel sağlık ve işlevsellik,"Exercise, Play Sport, or Physical Activity for 60 Minutes",Census topical,PHYSACTIV,59,T2 T3,int64,6,0,0,542,0,0,10,0,0,0,0,"2:642, 90:542, 1:310, 3:267, 4:207",Joint review pending
+270,HOURSLEEP05,Fiziksel sağlık ve işlevsellik,Past Week - How Many Hours of Sleep Average,Census topical,HOURSLEEP05,31,T1,int64,9,0,0,1436,0,0,3,0,0,0,0,"90:1436, 5:157, 4:100, 6:94, 3:81",Joint review pending
+271,HOURSLEEP,Fiziksel sağlık ve işlevsellik,Past Week - How Many Hours of Sleep Average,Census topical,HOURSLEEP,31,T2 T3,int64,9,0,0,542,0,0,14,0,0,0,0,"90:542, 4:495, 5:396, 6:199, 3:179",Joint review pending
+272,OUTDOORSWKDAY,Fiziksel sağlık ve işlevsellik,Time Spent Playing Outdoors - Weekday,Census topical,OUTDOORSWKDAY,59,T1,int64,8,0,0,1436,84,0,7,0,0,0,0,"90:1436, 2:148, 3:131, 95:84, 4:72",Joint review pending
+273,OUTDOORSWKEND,Fiziksel sağlık ve işlevsellik,Time Spent Playing Outdoors - Weekend,Census topical,OUTDOORSWKEND,59,T1,int64,8,0,0,1436,84,0,8,0,0,0,0,"90:1436, 3:129, 2:99, 4:93, 95:84",Joint review pending
+274,SCREENTIME,Aile ve hane koşulları,"How Much Time Spent with TV, Cellphone, Computer",Census topical,SCREENTIME,66,T1 T2 T3,int64,6,0,0,0,0,0,18,0,0,0,0,"5:691, 3:518, 4:395, 2:231, 1:125",Joint review pending
+275,K6Q60_R,Aile ve hane koşulları,How Many Days Read to Child,Census topical,K6Q60_R,51,T1,int64,6,0,0,1436,0,0,5,0,0,0,0,"90:1436, 4:213, 2:186, 3:87, 1:51",Joint review pending
+276,K6Q61_R,Aile ve hane koşulları,How Many Days Tell Stories or Sing to Child,Census topical,K6Q61_R,52,T1,int64,6,0,0,1436,0,0,7,0,0,0,0,"90:1436, 4:265, 2:154, 3:91, 1:25",Joint review pending
+277,K8Q11,Aile ve hane koşulları,How Many Days - Family Eat Meal Together,Census topical,K8Q11,55,T1 T2 T3,int64,5,0,0,0,0,0,25,0,0,0,0,"4:783, 3:510, 2:509, 1:151, 99:25",Joint review pending
+278,FOODSIT,Aile ve hane koşulları,Food Situation In Household - Past 12 Months,Census topical,FOODSIT,24,T1 T2 T3,int64,5,0,0,0,0,0,32,0,0,0,0,"1:1093, 2:705, 3:124, 99:32, 4:24",Joint review pending
+279,EVALFASD,Fiziksel sağlık ve işlevsellik,Evaluation for a Fetal Alcohol Spectrum Disorder Recommended,Census topical,EVALFASD,22,T1 T2 T3,int64,4,0,0,0,0,0,7,0,0,0,0,"2:1903, 3:49, 1:19, 99:7",Joint review pending
+280,RECEVALFASD,Sağlık hizmetlerine erişim,Received an Evaluation for FASD,Census topical,RECEVALFASD,61,T1 T2 T3,int64,4,0,0,0,0,0,7,0,0,0,0,"2:1796, 3:151, 1:24, 99:7",Joint review pending
+281,POSCHOICE,Sağlık hizmetlerine erişim,Doctor Worked with Child to Make Positive Choices,Census topical,POSCHOICE,60,T3,int64,5,0,0,1252,0,0,6,0,0,0,0,"90:1252, 1:507, 2:136, 3:77, 99:6",Joint review pending
+282,GAINSKILLS,Sağlık hizmetlerine erişim,Doctor Worked with Child to Gain Skills to Manage Health,Census topical,GAINSKILLS,26,T3,int64,5,0,0,1252,0,0,10,0,0,0,0,"90:1252, 1:415, 2:196, 3:105, 99:10",Joint review pending
+283,CHANGEAGE,Sağlık hizmetlerine erişim,Doctor Worked with Child to Understand Health Care Changes,Census topical,CHANGEAGE,14,T3,int64,5,0,0,1252,0,0,9,0,0,0,0,"90:1252, 2:363, 1:209, 3:145, 99:9",Joint review pending
+284,MISSMORTGAGE,Aile ve hane koşulları,Not Able to Pay Mortgage or Rent,Census topical,MISSMORTGAGE,58,T1 T2 T3,int64,4,0,0,0,0,0,29,0,0,0,0,"2:1551, 1:366, 3:32, 99:29",Joint review pending
+285,EVERHOMELESS,Aile ve hane koşulları,Homeless or Lived in Shelter,Census topical,EVERHOMELESS,22,T1 T2 T3,int64,4,0,0,0,0,0,27,0,0,0,0,"2:1846, 1:90, 99:27, 3:15",Joint review pending
+286,HCABILITY,Sağlık hizmetlerine erişim,Health Affected Ability - How Often,Census topical,HCABILITY,27,T1 T2 T3,int64,6,0,0,0,0,0,5,0,0,0,0,"3:824, 4:329, 1:282, 2:273, 5:265",Joint review pending
+287,HCEXTENT,Sağlık hizmetlerine erişim,Health Affected Ability - Extent,Census topical,HCEXTENT,28,T1 T2 T3,int64,5,0,0,0,555,0,11,0,0,0,0,"2:743, 95:555, 3:405, 1:264, 99:11",Joint review pending
+288,K4Q20R,Ham soru kodları: K4Q,Preventive Visit - How Many Times,Census topical,K4Q20R,44,T1 T2 T3,int64,5,0,0,0,179,0,18,0,0,0,0,"2:1034, 3:669, 95:179, 1:78, 99:18",Joint review pending
+289,DOCROOM,Sağlık hizmetlerine erişim,Preventive Visit - How Long with Doctor,Census topical,DOCROOM,19,T1 T2 T3,int64,5,0,0,0,179,0,13,0,0,0,0,"2:1043, 3:444, 1:299, 95:179, 99:13",Joint review pending
+290,WGTCONC,Fiziksel sağlık ve işlevsellik,Concerned About Weight,Census topical,WGTCONC,74,T1 T2 T3,int64,4,0,0,0,0,0,10,0,0,0,0,"3:1561, 1:266, 2:141, 99:10",Joint review pending
+291,GOWHENSICK,Sağlık hizmetlerine erişim,Place Usually Goes Sick - Where,Census topical,GOWHENSICK,26,T1 T2 T3,int64,10,0,0,0,303,0,15,0,0,0,0,"1:1425, 95:303, 8:149, 4:36, 2:28",Joint review pending
+292,DENTISTVISIT,Fiziksel sağlık ve işlevsellik,Preventive Dental Visit - How Many Visits,Census topical,DENTISTVISIT,17,T1 T2 T3,int64,5,0,0,0,312,0,2,0,0,0,0,"3:935, 2:663, 95:312, 1:66, 99:2",Joint review pending
+293,K4Q22_R,Ham soru kodları: K4Q,Mental Health Professional Treatment,Census topical,K4Q22_R,44,T1 T2 T3,int64,4,0,0,0,0,0,5,0,0,0,0,"3:991, 1:813, 2:169, 99:5",Joint review pending
+294,K4Q24_R,Sağlık hizmetlerine erişim,Specialist Visit,Census topical,K4Q24_R,45,T1 T2 T3,int64,4,0,0,0,0,0,5,0,0,0,0,"3:1230, 1:636, 2:107, 99:5",Joint review pending
+295,C4Q04,Ham soru kodları: C4Q,Frustrated In Efforts to Get Service,Census topical,C4Q04,13,T1 T2 T3,int64,5,0,0,0,0,0,8,0,0,0,0,"1:833, 2:792, 3:228, 4:117, 99:8",Joint review pending
+296,HOSPITALER,Sağlık hizmetlerine erişim,Hospital Emergency Room Visits,Census topical,HOSPITALER,31,T1 T2 T3,int64,5,0,0,0,0,0,5,0,0,0,0,"1:1493, 2:316, 3:142, 4:22, 99:5",Joint review pending
+297,K4Q04_R,Ham soru kodları: K4Q,Personal Doctor or Nurse - One or More,Census topical,K4Q04_R,44,T1 T2 T3,int64,4,0,0,0,0,0,9,0,0,0,0,"1:997, 2:570, 3:402, 99:9",Joint review pending
+298,K5Q20_R,Ham soru kodları: K5Q,Arrange Or Coordinate Care Among Doctors,Census topical,K5Q20_R,47,T1 T2 T3,int64,5,0,0,0,179,0,23,0,0,0,0,"2:869, 1:601, 3:306, 95:179, 99:23",Joint review pending
+299,K5Q30,Ham soru kodları: K5Q,Communication Satisfaction Among Doctors,Census topical,K5Q30,48,T1 T2 T3,int64,6,0,0,0,485,0,27,0,0,0,0,"1:728, 2:558, 95:485, 3:141, 4:39",Joint review pending
+300,K5Q31_R,Ham soru kodları: K5Q,"Provider Communication with School, Child Care, Special Education Program",Census topical,K5Q31_R,48,T1 T2 T3,int64,5,0,0,0,179,0,18,0,0,0,0,"3:648, 2:583, 1:550, 95:179, 99:18",Joint review pending
+301,K8Q21,Ham soru kodları: K8Q,Share Ideas or Talk About Things That Matter,Census topical,K8Q21,55,T2 T3,int64,6,0,0,542,0,0,17,0,0,0,0,"2:610, 90:542, 1:382, 3:267, 4:160",Joint review pending
+302,K8Q30,Ham soru kodları: K8Q,How Well Handling Demands of Raising Children,Census topical,K8Q30,55,T1 T2 T3,int64,5,0,0,0,0,0,17,0,0,0,0,"2:1094, 1:737, 3:105, 4:25, 99:17",Joint review pending
+303,COUNTTO_R,Okul ve topluluk,Can Count How High,Census topical,COUNTTO_R,15,T1,int64,8,0,0,1436,84,0,10,0,0,0,0,"90:1436, 5:135, 4:103, 3:97, 95:84",Joint review pending
+304,K7Q33,Ham soru kodları: K7Q,How Often Attend Events or Activities,Census topical,K7Q33,54,T2 T3,int64,7,0,0,542,0,0,21,0,0,0,0,"1:664, 90:542, 2:257, 5:208, 3:152",Joint review pending
+305,BEDTIME,Aile ve hane koşulları,How Often - Go to Bed at Same Time,Census topical,BEDTIME,10,T1 T2 T3,int64,6,0,0,0,0,0,18,0,0,0,0,"2:991, 1:606, 3:232, 4:109, 5:22",Joint review pending
+306,K3Q04_R,Ham soru kodları: K3Q,Health Insurance Coverage - Past 12 Months (Use INSGAP),Census topical,K3Q04_R,43,T1 T2 T3,int64,4,0,0,0,0,0,10,0,0,0,0,"1:1886, 2:41, 3:41, 99:10",Joint review pending
+307,ACE1,Aile ve hane koşulları,Hard to Cover Basics Like Food or Housing,Census topical,ACE1,5,T1 T2 T3,int64,5,0,0,0,0,0,21,0,0,0,0,"1:798, 2:704, 3:345, 4:110, 99:21",Joint review pending
+308,MAKEFRIEND,Duygusal ve zihinsel sağlık,Difficulty Making or Keeping Friends,Census topical,MAKEFRIEND,57,T2 T3,int64,5,0,0,542,0,0,9,0,0,0,0,"3:694, 90:542, 2:505, 1:228, 99:9",Joint review pending
+309,STARTSCHOOL,Okul ve topluluk,Has Child Started School,Census topical,STARTSCHOOL,68,T1,int64,7,0,0,1436,84,0,9,0,0,0,0,"90:1436, 1:280, 4:119, 95:84, 2:49",Joint review pending
+310,SUGARDRINK,Fiziksel sağlık ve işlevsellik,How Many Surgary Drinks,Census topical,SUGARDRINK,69,T1,int64,9,0,0,1436,3,0,3,0,0,0,0,"90:1436, 1:252, 2:149, 3:47, 4:36",Joint review pending
+311,VEGETABLES,Fiziksel sağlık ve işlevsellik,How Many Vegetables,Census topical,VEGETABLES,73,T1,int64,9,0,0,1436,3,0,12,0,0,0,0,"90:1436, 2:158, 1:136, 3:83, 4:70",Joint review pending
+312,FRUIT,Fiziksel sağlık ve işlevsellik,How Many Fruits,Census topical,FRUIT,25,T1,int64,9,0,0,1436,3,0,3,0,0,0,0,"90:1436, 5:135, 2:110, 3:87, 6:82",Joint review pending
+313,PLANNEEDS_R,Sağlık hizmetlerine erişim,Plan Address Transition,Census topical,PLANNEEDS_R,60,T3,int64,6,0,0,1252,418,0,10,0,0,0,0,"90:1252, 95:418, 2:168, 1:90, 3:40",Joint review pending
+314,RHYMEWORD_R,Okul ve topluluk,Rhyme Words,Census topical,RHYMEWORD_R,62,T1,int64,7,0,0,1436,84,0,7,0,0,0,0,"90:1436, 1:269, 95:84, 2:79, 3:66",Joint review pending
+315,GRADES,Demografi ve hane,Grades Received in School,Census topical,GRADES,26,T2 T3,int64,8,0,0,542,0,0,16,0,0,0,0,"90:542, 6:413, 2:392, 3:264, 1:195",Joint review pending
+316,HOMEEVIC,Aile ve hane koşulları,Worried about Being Evicted,Census topical,HOMEEVIC,30,T1 T2 T3,int64,6,0,0,0,0,0,25,0,0,0,0,"5:1499, 4:215, 3:146, 2:51, 1:42",Joint review pending
+317,YEAR,"Kimlik, tasarım ve meta veri",,Definition not verified,,,,int64,1,0,0,0,0,0,0,0,0,0,0,2023:1978,Constant column
+318,CBSAFP_YN,Demografi ve hane,,Definition not verified,,,,int64,3,0,0,0,0,507,0,0,0,0,0,"1:1379, 96:507, 2:92",Joint review pending
+319,METRO_YN,Demografi ve hane,,Definition not verified,,,,int64,3,0,0,0,0,184,0,0,0,0,0,"1:1525, 2:269, 96:184",Joint review pending
+320,MPC_YN,Demografi ve hane,,Definition not verified,,,,int64,3,0,0,0,0,218,0,0,0,0,0,"2:1206, 1:554, 96:218",Joint review pending
+321,TOTAGE_0_5,Demografi ve hane,,Definition not verified,,,,int64,5,0,0,0,0,0,0,0,0,0,0,"0:1181, 1:598, 2:176, 3:22, 4:1",Joint review pending
+322,TOTAGE_6_11,Demografi ve hane,,Definition not verified,,,,int64,4,0,0,0,0,0,0,0,0,0,0,"0:985, 1:727, 2:236, 3:30",Joint review pending
+323,TOTAGE_12_17,Demografi ve hane,,Definition not verified,,,,int64,5,0,0,0,0,0,0,0,0,0,0,"0:1049, 1:650, 2:250, 3:27, 4:2",Joint review pending
+324,TOTCSHCN,Demografi ve hane,,Definition not verified,,,,int64,5,0,0,0,0,0,0,0,0,0,0,"1:1370, 2:394, 0:129, 3:69, 4:16",Joint review pending
+325,TOTNONSHCN,Demografi ve hane,,Definition not verified,,,,int64,5,0,0,0,0,0,0,0,0,0,0,"0:1123, 1:632, 2:183, 3:39, 4:1",Joint review pending
+326,SC_CSHCN,Fiziksel sağlık ve işlevsellik,Special Health Care Needs Status of Child,Census screener,C_CSHCN,2,S1,int64,2,0,0,0,0,0,0,0,0,0,0,"1:1835, 2:143",Joint review pending
+327,SC_RACE_R,Demografi ve hane,"Race of Child, Detailed",Census screener,C_RACE_R,4,S1,int64,6,0,0,0,0,0,0,0,0,0,0,"1:1437, 2:199, 7:196, 4:125, 3:14",Joint review pending
+328,SC_HISPANIC_R,Demografi ve hane,"Hispanic Origin of Child, Recode",Census screener,C_HISPANIC_R,2,S1,int64,2,0,0,0,0,0,0,0,0,0,0,"2:1648, 1:330",Joint review pending
+329,SC_ENGLISH,Demografi ve hane,Child Speak English,Census screener,C_ENGLISH,2,S1,int64,6,0,0,0,211,0,20,0,0,0,0,"1:1170, 2:300, 95:211, 3:183, 4:94",Joint review pending
+330,SC_K2Q10,Ham soru kodları: SC_K2Q,Child Needs or Uses Medication Currently,Census screener,C_K2Q10,2,S1,int64,3,0,0,0,0,0,2,0,0,0,0,"2:1043, 1:933, 99:2",Joint review pending
+331,SC_K2Q13,Ham soru kodları: SC_K2Q,Child Needs or Uses More Medical Care than Others,Census screener,C_K2Q13,3,S1,int64,3,0,0,0,0,0,3,0,0,0,0,"1:1628, 2:347, 99:3",Joint review pending
+332,SC_K2Q14,Ham soru kodları: SC_K2Q,Child Medical Care Used or Needed for Health Condition,Census screener,C_K2Q14,3,S1,int64,4,0,0,0,347,0,8,0,0,0,0,"1:1588, 95:347, 2:35, 99:8",Joint review pending
+333,SC_K2Q15,Ham soru kodları: SC_K2Q,Child Medical Care Currently for 12 Months,Census screener,C_K2Q15,3,S1,int64,4,0,0,0,382,0,8,0,0,0,0,"1:1579, 95:382, 2:9, 99:8",Joint review pending
+334,SC_K2Q16,Ham soru kodları: SC_K2Q,Child Limited Ability,Census screener,C_K2Q16,3,S1,int64,3,0,0,0,0,0,3,0,0,0,0,"1:1228, 2:747, 99:3",Joint review pending
+335,SC_K2Q17,Ham soru kodları: SC_K2Q,Child Limited Ability from Health Condition,Census screener,C_K2Q17,3,S1,int64,4,0,0,0,747,0,8,0,0,0,0,"1:1202, 95:747, 2:21, 99:8",Joint review pending
+336,SC_K2Q18,Ham soru kodları: SC_K2Q,Child Limited Ability from Health Condition for 12 Months,Census screener,C_K2Q18,3,S1,int64,4,0,0,0,768,0,14,0,0,0,0,"1:1195, 95:768, 99:14, 2:1",Joint review pending
+337,SC_K2Q19,Ham soru kodları: SC_K2Q,Child Special Therapy,Census screener,C_K2Q19,3,S1,int64,3,0,0,0,0,0,3,0,0,0,0,"1:1461, 2:514, 99:3",Joint review pending
+338,SC_K2Q20,Ham soru kodları: SC_K2Q,Child Special Therapy for Health Condition,Census screener,C_K2Q20,4,S1,int64,4,0,0,0,514,0,5,0,0,0,0,"1:1400, 95:514, 2:59, 99:5",Joint review pending
+339,SC_K2Q21,Ham soru kodları: SC_K2Q,Child Special Therapy for Health Condition for 12 Months,Census screener,C_K2Q21,4,S1,int64,4,0,0,0,573,0,10,0,0,0,0,"1:1387, 95:573, 99:10, 2:8",Joint review pending
+340,SC_K2Q22,Ham soru kodları: SC_K2Q,Child Needs Treatment for Emotion Develop Behave,Census screener,C_K2Q22,4,S1,int64,3,0,0,0,0,0,3,0,0,0,0,"1:1583, 2:392, 99:3",Joint review pending
+341,SC_K2Q23,Ham soru kodları: SC_K2Q,Child Treatment for Chronic Emotion Develop Behave,Census screener,C_K2Q23,4,S1,int64,4,0,0,0,392,0,6,0,0,0,0,"1:1560, 95:392, 2:20, 99:6",Joint review pending
+342,SC_AGE_LT4,Demografi ve hane,,Definition not verified,,,,int64,2,0,0,0,0,0,0,0,0,0,0,"2:1977, 1:1",Joint review pending
+343,SC_AGE_LT6,Demografi ve hane,,Definition not verified,,,,int64,2,0,0,0,0,0,0,0,0,0,0,"2:1976, 1:2",Joint review pending
+344,AGEPOS4,Demografi ve hane,,Definition not verified,,,,int64,5,0,0,0,0,0,0,0,0,0,0,"1:847, 2:626, 3:405, 4:87, 5:13",Joint review pending
+345,TENURE_IF,Demografi ve hane,,Definition not verified,,,,int64,2,0,0,0,0,0,0,0,0,0,0,"0:1956, 1:22",Joint review pending
+346,TOTMALE,Demografi ve hane,,Definition not verified,,,,int64,5,0,0,0,0,0,0,0,0,0,0,"1:1113, 2:443, 0:351, 3:62, 4:9",Joint review pending
+347,TOTFEMALE,Demografi ve hane,,Definition not verified,,,,int64,5,0,0,0,0,0,0,0,0,0,0,"0:954, 1:757, 2:232, 3:34, 4:1",Joint review pending
+348,SC_RACE_R_IF,Demografi ve hane,Imputation Flag for C_RACE_R,Census screener,C_RACE_R_IF,4,S1,int64,2,0,0,0,0,0,0,0,0,0,0,"0:1949, 1:29",Joint review pending
+349,SC_RACER,Demografi ve hane,,Definition not verified,,,,int64,3,0,0,0,0,0,0,0,0,0,0,"1:1437, 3:342, 2:199",Joint review pending
+350,SC_HISPANIC_R_IF,Demografi ve hane,Imputation Flag for C_HISPANIC_R,Census screener,C_HISPANIC_R_IF,2,S1,int64,2,0,0,0,0,0,0,0,0,0,0,"0:1972, 1:6",Joint review pending
+351,SC_SEX_IF,Demografi ve hane,Imputation Flag for C_SEX,Census screener,C_SEX_IF,4,S1,int64,2,0,0,0,0,0,0,0,0,0,0,"0:1976, 1:2",Joint review pending
+352,BIRTHWT_OZ_S,Demografi ve hane,"Standardized Birth Weight, Ounces",Census topical,BIRTHWT_OZ_S,11,T1 T2 T3,int64,85,0,0,6,9,51,19,0,0,0,63,"72:114, 112:105, 128:92, 155:73, 9999:63",Joint review pending
+353,BREASTFEDEND_DAY_S,Fiziksel sağlık ve işlevsellik,Stopped Breastfeeding - Days (Standardized),Census topical,BREASTFEDEND_DAY_S,12,T1,int64,8,0,0,1436,129,399,6,0,0,0,0,"90:1436, 96:399, 95:129, 99:6, 3:3",Joint review pending
+354,BREASTFEDEND_WK_S,Fiziksel sağlık ve işlevsellik,Stopped Breastfeeding - Weeks (Standardized),Census topical,BREASTFEDEND_WK_S,13,T1,int64,11,0,0,1436,129,300,6,0,0,0,0,"90:1436, 96:300, 95:129, 4:30, 8:29",Joint review pending
+355,BREASTFEDEND_MO_S,Fiziksel sağlık ve işlevsellik,Stopped Breastfeeding - Months (Standardized),Census topical,BREASTFEDEND_MO_S,12,T1,int64,32,0,0,1436,129,0,6,0,0,0,0,"90:1436, 95:129, 6:49, 0:49, 12:38",Joint review pending
+356,FRSTFORMULA_DAY_S,Fiziksel sağlık ve işlevsellik,First Fed Formula - Days (Standardized),Census topical,FRSTFORMULA_DAY_S,24,T1,int64,10,0,0,1436,74,190,5,0,0,0,0,"90:1436, 0:236, 96:190, 95:74, 1:10",Joint review pending
+357,FRSTFORMULA_WK_S,Fiziksel sağlık ve işlevsellik,First Fed Formula - Weeks (Standardized),Census topical,FRSTFORMULA_WK_S,25,T1,int64,11,0,0,1436,74,115,5,0,0,0,0,"90:1436, 0:273, 96:115, 95:74, 4:20",Joint review pending
+358,FRSTFORMULA_MO_S,Fiziksel sağlık ve işlevsellik,First Fed Formula - Months (Standardized),Census topical,FRSTFORMULA_MO_S,25,T1,int64,15,0,0,1436,74,0,5,0,0,0,0,"90:1436, 0:316, 95:74, 6:22, 1:19",Joint review pending
+359,FRSTSOLIDS_DAY_S,Fiziksel sağlık ve işlevsellik,First Fed Solids - Days (Standardized),Census topical,FRSTSOLIDS_DAY_S,25,T1,int64,5,0,0,1436,24,491,6,0,0,0,0,"90:1436, 96:491, 95:24, 0:21, 99:6",Joint review pending
+360,FRSTSOLIDS_WK_S,Fiziksel sağlık ve işlevsellik,First Fed Solids - Days (Standardized),Census topical,FRSTSOLIDS_WK_S,25,T1,int64,9,0,0,1436,24,480,6,0,0,0,0,"90:1436, 96:480, 95:24, 0:23, 99:6",Joint review pending
+361,FRSTSOLIDS_MO_S,Fiziksel sağlık ve işlevsellik,First Fed Solids - Days (Standardized),Census topical,FRSTSOLIDS_MO_S,25,T1,int64,19,0,0,1436,24,0,6,0,0,0,0,"90:1436, 6:187, 12:54, 4:53, 5:46",Joint review pending
+362,HOUSE_GEN,Demografi ve hane,Parental Nativity,Census topical,HOUSE_GEN,32,T1 T2 T3,int64,5,0,0,0,0,0,19,0,0,0,0,"3:1467, 2:336, 4:119, 1:37, 99:19",Joint review pending
+363,FAMILY_R,Demografi ve hane,Family Structure,Census topical,FAMILY_R,23,T1 T2 T3,int64,9,0,0,0,0,0,36,0,0,0,0,"1:1104, 5:403, 2:101, 6:95, 3:95",Joint review pending
+364,CURRINS,Sağlık sigortası,Health Insurance Coverage - Currently Covered,Census topical,CURRINS,16,T1 T2 T3,int64,3,0,0,0,0,0,10,0,0,0,0,"1:1915, 2:53, 99:10",Joint review pending
+365,INSGAP,Sağlık sigortası,Health Insurance Coverage - Past 12 Months,Census topical,INSGAP,33,T1 T2 T3,int64,4,0,0,0,0,0,11,0,0,0,0,"1:1885, 2:41, 3:41, 99:11",Joint review pending
+366,INSTYPE,Sağlık sigortası,Insurance Type (Revised),Census topical,INSTYPE,33,T1 T2 T3,int64,5,0,0,0,0,0,29,0,0,0,0,"2:925, 1:655, 3:316, 5:53, 99:29",Joint review pending
+367,BIRTHWT_VL,Demografi ve hane,Birth Weight is Very Low (<1500g),Census topical,BIRTHWT_VL,11,T1 T2 T3,int64,3,0,0,0,0,0,63,0,0,0,0,"2:1867, 99:63, 1:48",Joint review pending
+368,BIRTHWT_L,Fiziksel sağlık ve işlevsellik,Birth Weight is Low (<2500g),Census topical,BIRTHWT_L,11,T1 T2 T3,int64,3,0,0,0,0,0,63,0,0,0,0,"2:1680, 1:235, 99:63",Joint review pending
+369,BIRTHWT,Fiziksel sağlık ve işlevsellik,Birth Weight Status,Census topical,BIRTHWT,11,T1 T2 T3,int64,4,0,0,0,0,0,63,0,0,0,0,"3:1680, 2:187, 99:63, 1:48",Joint review pending
+370,FPL_IF,Demografi ve hane,Imputation Flag for FPL,Census topical,FPL_IF,24,T1 T2 T3,int64,2,0,0,0,0,0,0,0,0,0,0,"0:1642, 1:336",Poverty multiple-imputation replicate; decide treatment
+371,A1_GRADE_IF,Demografi ve hane,Imputation Flag for A1_GRADE,Census topical,A1_GRADE_IF,2,T1 T2 T3,int64,2,0,0,0,0,0,0,0,0,0,0,"0:1938, 1:40",Joint review pending
+372,BIRTH_YR_F,Demografi ve hane,BIRTH_YR Data Quality Flag,Census topical,BIRTH_YR_F,10,T1 T2 T3,int64,4,0,0,0,0,0,0,0,0,0,0,"0:1880, 1:82, 2:15, 3:1",Joint review pending
+373,SC_ASIAN,Demografi ve hane,Asian Alone or in Combination with Other Race,Census topical,SC_ASIAN,63,T1 T2 T3,int64,3,0,0,0,0,4,0,0,0,0,0,"2:1769, 1:205, 96:4",Joint review pending
+374,SC_AIAN,Demografi ve hane,American Indian or Alaska Native Alone or in Combination with Other Race,Census topical,SC_AIAN,63,T1 T2 T3,int64,2,0,0,0,0,0,0,0,0,0,0,"2:1907, 1:71",Joint review pending
+375,SC_NHPI,Demografi ve hane,Native Hawaiian or Other Pacific Islanders Alone or in Combination with Other Race,Census topical,SC_NHPI,66,T1 T2 T3,int64,2,0,0,0,0,0,0,0,0,0,0,"2:1952, 1:26",Joint review pending
+376,WEIGHT,Fiziksel sağlık ve işlevsellik,Child's Weight (KG),Census topical,WEIGHT,74,T2 T3,float64,187,0,0,0,0,0,0,0,0,542,27,"9990.0:542, 54.43:59, 49.9:48, 45.36:46, 27.22:44",Joint review pending
+377,BMICLASS,Fiziksel sağlık ve işlevsellik,"Body Mass Index, Percentile",Census topical,BMICLASS,12,T2 T3,int64,6,0,0,542,0,0,74,0,0,0,0,"2:726, 90:542, 4:300, 3:204, 1:132",Joint review pending
+378,HHCOUNT_IF,Demografi ve hane,Imputation Flag for HHCOUNT,Census topical,HHCOUNT_IF,30,T1 T2 T3,int64,2,0,0,0,0,0,0,0,0,0,0,"0:1940, 1:38",Joint review pending
+379,HIGRADE,Demografi ve hane,Highest Level of Education among Reported Adults,Census topical,HIGRADE,30,T1 T2 T3,int64,3,0,0,0,0,0,0,0,0,0,0,"3:1622, 2:322, 1:34",Joint review pending
+380,HIGRADE_TVIS,Demografi ve hane,"Highest Level of Education among Reported Adults, Detail",Census topical,HIGRADE_TVIS,30,T1 T2 T3,int64,4,0,0,0,0,0,0,0,0,0,0,"4:1076, 3:546, 2:322, 1:34",Joint review pending
+381,FPL_I1,Demografi ve hane,"Family Poverty Ratio, First Implicate",Census topical,FPL_I1,24,T1 T2 T3,int64,317,0,0,1,4,5,3,0,0,0,0,"400:601, 50:173, 337:19, 255:16, 135:15",Joint review pending
+382,FPL_I2,Demografi ve hane,"Family Poverty Ratio, Second Implicate",Census topical,FPL_I2,24,T1 T2 T3,int64,317,0,0,1,4,3,2,0,0,0,0,"400:618, 50:170, 337:19, 253:16, 255:16",Poverty multiple-imputation replicate; decide treatment
+383,FPL_I3,Demografi ve hane,"Family Poverty Ratio, Third Implicate",Census topical,FPL_I3,24,T1 T2 T3,int64,314,0,0,1,4,2,3,0,0,0,0,"400:609, 50:168, 337:19, 270:17, 135:17",Poverty multiple-imputation replicate; decide treatment
+384,FPL_I4,Demografi ve hane,"Family Poverty Ratio, Fourth Implicate",Census topical,FPL_I4,24,T1 T2 T3,int64,320,0,0,2,2,1,2,0,0,0,0,"400:622, 50:163, 337:19, 255:16, 270:15",Poverty multiple-imputation replicate; decide treatment
+385,FPL_I5,Demografi ve hane,"Family Poverty Ratio, Fifth Implicate",Census topical,FPL_I5,24,T1 T2 T3,int64,314,0,0,2,2,5,3,0,0,0,0,"400:614, 50:166, 337:19, 255:16, 270:15",Poverty multiple-imputation replicate; decide treatment
+386,FPL_I6,Demografi ve hane,"Family Poverty Ratio, Sixth Implicate",Census topical,FPL_I6,24,T1 T2 T3,int64,316,0,0,3,4,1,3,0,0,0,0,"400:615, 50:164, 337:19, 255:17, 270:15",Poverty multiple-imputation replicate; decide treatment
+387,hrsareg,Demografi ve hane,,Definition not verified,,,,int64,10,0,0,0,0,0,0,0,0,0,0,"5:308, 4:280, 6:254, 9:244, 3:204",Joint review pending
+388,age5_23,Demografi ve hane,U.S. children in 5 age groups,Provided variable directory (short label),,,,int64,5,0,0,0,0,0,0,0,0,0,0,"2:577, 3:464, 5:375, 4:351, 1:211",Joint review pending
+389,race4_23,Demografi ve hane,Race and ethnicity distribution of child,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,0,0,0,0,0,"2:1177, 1:330, 4:287, 3:184",Joint review pending
+390,raceASIA_23,Demografi ve hane,,Definition not verified,,,,int64,5,0,0,0,0,0,0,0,0,0,0,"2:1177, 1:330, 3:184, 5:175, 4:112",Joint review pending
+391,race7_23,Demografi ve hane,Race and ethnicity distribution of child,Provided variable directory (short label),,,,int64,7,0,0,0,0,0,0,0,0,0,0,"2:1177, 1:330, 3:184, 7:166, 4:112",Joint review pending
+392,PrntNativity_23,Demografi ve hane,Parental nativity,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,19,0,0,0,0,"1:1467, 2:373, 3:119, 99:19",Joint review pending
+393,HHLanguage_23,Demografi ve hane,Primary household language,Provided variable directory (short label),,,,int64,3,0,0,0,0,0,15,0,0,0,0,"1:1818, 2:145, 99:15",Joint review pending
+394,hisplang_23,Demografi ve hane,Primary household language for,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,15,0,0,0,0,"3:1638, 2:249, 1:76, 99:15",Joint review pending
+395,famstruct5_23,Demografi ve hane,Family structure of child's household,Provided variable directory (short label),,,,int64,6,0,0,0,0,0,36,0,0,0,0,"1:1199, 3:498, 2:144, 4:79, 99:36",Joint review pending
+396,povlev4_23,Demografi ve hane,Percent of poverty level,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,0,0,0,0,0,"3:614, 4:601, 2:418, 1:345",Joint review pending
+397,povSCHIP_23,Demografi ve hane,Percent of poverty level (SCHIP),Provided variable directory (short label),,,,int64,4,0,0,0,0,0,0,0,0,0,0,"1:763, 4:601, 2:362, 3:252",Joint review pending
+398,FamCount_23,Demografi ve hane,Number of family members,Provided variable directory (short label),,,,int64,6,0,0,0,0,0,44,0,0,0,0,"3:658, 2:641, 4:304, 1:177, 5:154",Joint review pending
+399,MilitarySt_23,Demografi ve hane,Military status of adult(s) in household,Provided variable directory (short label),,,,int64,5,0,0,0,0,0,41,0,0,0,0,"4:1663, 2:216, 99:41, 1:32, 3:26",Joint review pending
+400,ChHlthSt_23,Fiziksel sağlık ve işlevsellik,Indicator 1.1: Health status,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,3,0,0,0,0,"1:1456, 2:397, 3:122, 99:3",Joint review pending
+401,TeethCond_23,Fiziksel sağlık ve işlevsellik,"Indicator 1.2: Condition of teeth, age",Provided variable directory (short label),,,,int64,5,0,0,0,3,0,1,0,0,0,0,"1:1275, 2:483, 3:216, 95:3, 99:1",Joint review pending
+402,OralProb_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,3,0,3,0,0,0,0,"2:1577, 1:395, 99:3, 95:3",Joint review pending
+403,toothache_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,3,0,11,0,0,0,0,"2:1868, 1:96, 99:11, 95:3",Joint review pending
+404,gumbleed_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,3,0,18,0,0,0,0,"2:1865, 1:92, 99:18, 95:3",Joint review pending
+405,cavities_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,3,0,5,0,0,0,0,"2:1644, 1:326, 99:5, 95:3",Joint review pending
+406,ExBrstFd_23,Fiziksel sağlık ve işlevsellik,"Indicator 1.3a: Exclusively breastfed,",Provided variable directory (short label),,,,int64,7,0,0,1436,2,0,4,0,0,0,0,"90:1436, 2:169, 3:143, 1:116, 4:108",Joint review pending
+407,ExBrstfed6mto2y_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,7,0,0,1436,460,0,2,0,0,0,0,"90:1436, 95:460, 3:24, 1:21, 2:20",Joint review pending
+408,BMI3_6to17_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,542,0,0,74,0,0,0,0,"2:726, 90:542, 3:504, 1:132, 99:74",Joint review pending
+409,OutdrsWkend_23,Fiziksel sağlık ve işlevsellik,Time spent outdoors on an average,Provided variable directory (short label),,,,int64,7,0,0,1436,84,0,8,0,0,0,0,"90:1436, 1:148, 2:129, 3:93, 95:84",Joint review pending
+410,OutdrsWkDay_23,Fiziksel sağlık ve işlevsellik,Time spent outdoors on most,Provided variable directory (short label),,,,int64,7,0,0,1436,84,0,7,0,0,0,0,"90:1436, 1:216, 2:131, 95:84, 3:72",Joint review pending
+411,CondCnt_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,17,0,0,0,0,0,1,0,0,0,0,"4:347, 5:310, 6:283, 3:249, 2:211",Joint review pending
+412,Cond2more_23,Fiziksel sağlık ve işlevsellik,Indicator 1.9: One or more health,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,1,0,0,0,0,"3:1828, 2:95, 1:54, 99:1",Joint review pending
+413,allergies_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,2,0,0,0,0,"1:1217, 3:655, 2:104, 99:2",Joint review pending
+414,autoimmune_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,3,0,0,0,0,0,4,0,0,0,0,"1:1935, 3:39, 99:4",Joint review pending
+415,asthma_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,22,0,0,0,0,"1:1686, 3:184, 2:86, 99:22",Joint review pending
+416,BloodScr_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,8,0,0,0,0,"1:1946, 2:14, 3:10, 99:8",Joint review pending
+417,blood_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,3,0,0,0,0,0,7,0,0,0,0,"1:1946, 3:25, 99:7",Joint review pending
+418,palsy_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,3,0,0,0,0,0,10,0,0,0,0,"1:1950, 3:18, 99:10",Joint review pending
+419,CystFibScr_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,5,0,0,0,0,"1:1971, 99:5, 2:1, 3:1",Joint review pending
+420,CystFib_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,3,0,0,0,0,0,5,0,0,0,0,"1:1971, 99:5, 3:2",Joint review pending
+421,Type2diabetes_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,3,0,0,0,0,0,2,0,0,0,0,"1:1973, 3:3, 99:2",Joint review pending
+422,DownSynd_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,3,0,0,0,0,0,3,0,0,0,0,"1:1962, 3:13, 99:3",Joint review pending
+423,FASD_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,3,0,0,0,0,0,6,0,0,0,0,"1:1956, 3:16, 99:6",Joint review pending
+424,seizure_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,8,0,0,0,0,"1:1878, 3:66, 2:26, 99:8",Joint review pending
+425,heart_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,2,0,0,0,0,"1:1881, 3:58, 2:37, 99:2",Joint review pending
+426,headache_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,6,0,0,0,0,"1:1758, 3:111, 95:84, 2:19, 99:6",Joint review pending
+427,tourette_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,11,0,0,0,0,"1:1855, 95:84, 3:27, 99:11, 2:1",Joint review pending
+428,anxiety_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,30,0,0,0,0,"1:1066, 3:771, 95:84, 99:30, 2:27",Joint review pending
+429,depress_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,8,0,0,0,0,"1:1578, 3:266, 95:84, 2:42, 99:8",Joint review pending
+430,behavior_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,11,0,0,0,0,"3:953, 1:844, 2:86, 95:84, 99:11",Joint review pending
+431,DevDelay_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,19,0,0,0,0,"3:1107, 1:628, 2:140, 95:84, 99:19",Joint review pending
+432,IntDisab_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,10,0,0,0,0,"1:1595, 3:285, 95:84, 99:10, 2:4",Joint review pending
+433,speech_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,15,0,0,0,0,"3:878, 1:849, 2:152, 95:84, 99:15",Joint review pending
+434,learning_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,18,0,0,0,0,"3:979, 1:874, 95:84, 2:23, 99:18",Joint review pending
+435,autism_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,2,0,0,0,84,0,0,0,0,0,0,"3:1894, 95:84",Joint review pending
+436,ADHD_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,5,0,0,0,0,"1:1017, 3:843, 95:84, 2:29, 99:5",Joint review pending
+437,BrainInjTold_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,4,0,0,0,0,"1:1844, 3:82, 2:48, 99:4",Joint review pending
+438,HeartBorn_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,1,0,0,0,0,"1:1881, 3:85, 2:11, 99:1",Joint review pending
+439,AllerSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,2,0,0,0,0,"1:1321, 2:339, 3:316, 99:2",Joint review pending
+440,AsthmSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,22,0,0,0,0,"1:1772, 2:114, 3:70, 99:22",Joint review pending
+441,AutoimmuneSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,4,0,0,0,0,"1:1935, 3:27, 2:12, 99:4",Joint review pending
+442,BloodSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,7,0,0,0,0,"1:1946, 2:17, 3:8, 99:7",Joint review pending
+443,PalsySev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,10,0,0,0,0,"1:1950, 99:10, 3:10, 2:8",Joint review pending
+444,SeizSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,9,0,0,0,0,"1:1904, 2:35, 3:30, 99:9",Joint review pending
+445,HeartSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,3,0,0,0,0,"1:1918, 2:40, 3:17, 99:3",Joint review pending
+446,HeadSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,7,0,0,0,0,"1:1777, 95:84, 2:56, 3:54, 99:7",Joint review pending
+447,TouretSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,12,0,0,0,0,"1:1856, 95:84, 2:18, 99:12, 3:8",Joint review pending
+448,AnxietSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,31,0,0,0,0,"1:1093, 3:515, 2:255, 95:84, 99:31",Joint review pending
+449,DepresSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,10,0,0,0,0,"1:1620, 3:160, 2:104, 95:84, 99:10",Joint review pending
+450,BehavSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,13,0,0,0,0,"1:930, 3:600, 2:351, 95:84, 99:13",Joint review pending
+451,DevDelSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,28,0,0,0,0,"1:768, 3:730, 2:368, 95:84, 99:28",Joint review pending
+452,IntDisSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,11,0,0,0,0,"1:1599, 3:202, 95:84, 2:82, 99:11",Joint review pending
+453,SpeechSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,20,0,0,0,0,"1:1001, 3:555, 2:318, 95:84, 99:20",Joint review pending
+454,LearnSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,24,0,0,0,0,"1:897, 3:629, 2:344, 95:84, 99:24",Joint review pending
+455,AutismSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,3,0,0,0,84,0,0,0,0,0,0,"3:966, 2:928, 95:84",Joint review pending
+456,ADHDSev_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,84,0,6,0,0,0,0,"1:1046, 3:590, 2:252, 95:84, 99:6",Joint review pending
+457,cntdiff,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,12,0,0,0,0,0,2,0,0,0,0,"0:626, 1:537, 2:423, 3:215, 4:101",Joint review pending
+458,Diff2more_23,Fiziksel sağlık ve işlevsellik,Indicator 1.10: One or more functional,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,2,0,0,0,0,"2:813, 0:626, 1:537, 99:2",Joint review pending
+459,qualnum4_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,0,0,0,0,0,0,0,"4:1127, 3:361, 2:215, 0:143, 1:132",Joint review pending
+460,rxmeds_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,2,0,0,0,0,0,0,0,0,0,0,"2:1097, 1:881",Joint review pending
+461,serve_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,2,0,0,0,0,0,0,0,0,0,0,"1:1579, 2:399",Joint review pending
+462,func_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,2,0,0,0,0,0,0,0,0,0,0,"1:1195, 2:783",Joint review pending
+463,therapy_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,2,0,0,0,0,0,0,0,0,0,0,"1:1387, 2:591",Joint review pending
+464,mhealth_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,2,0,0,0,0,0,0,0,0,0,0,"1:1560, 2:418",Joint review pending
+465,mhneeds_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,3,0,0,0,0,0,0,0,0,0,0,"1:1560, 2:275, 3:143",Joint review pending
+466,CSHCNtype_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,5,0,0,0,0,0,0,0,0,0,0,"1:1195, 3:341, 4:279, 0:143, 2:20",Joint review pending
+467,CSHCNComplex_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,3,0,0,0,0,0,0,0,0,0,0,"1:1815, 3:143, 2:20",Joint review pending
+468,CSHCNExpanded_23,Fiziksel sağlık ve işlevsellik,Indicator 1.11a: Children who meet,Provided variable directory (short label),,,,int64,2,0,0,0,0,0,0,0,0,0,0,"1:1877, 2:101",Joint review pending
+469,CSHCNComplexExp_23,Fiziksel sağlık ve işlevsellik,,Definition not verified,,,,int64,4,0,0,0,0,0,0,0,0,0,0,"1:1815, 4:101, 3:42, 2:20",Joint review pending
+470,DailyAct_23,Fiziksel sağlık ve işlevsellik,Indicator 1.12: Effect of conditions on,Provided variable directory (short label),,,,int64,5,0,0,0,0,0,4,0,0,0,0,"2:792, 3:627, 0:282, 1:273, 99:4",Joint review pending
+471,flrsh0to5ct,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,8,0,0,1436,2,0,4,0,0,0,0,"90:1436, 4:184, 3:167, 2:118, 1:50",Joint review pending
+472,flrish0to5_23,Duygusal ve zihinsel sağlık,Indicator 2.3: Flourishing for young,Provided variable directory (short label),,,,int64,6,0,0,1436,2,0,4,0,0,0,0,"90:1436, 1:185, 3:184, 2:167, 99:4",Joint review pending
+473,tender_23,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,7,0,0,1436,2,0,5,0,0,0,0,"90:1436, 1:239, 2:184, 3:107, 99:5",Joint review pending
+474,resil0to5_23,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,7,0,0,1436,2,0,8,0,0,0,0,"90:1436, 3:239, 2:210, 1:43, 4:40",Joint review pending
+475,curious0to5_23,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,7,0,0,1436,2,0,6,0,0,0,0,"90:1436, 2:187, 3:162, 1:160, 4:25",Joint review pending
+476,smile_23,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,7,0,0,1436,2,0,7,0,0,0,0,"90:1436, 1:323, 2:177, 3:32, 99:7",Joint review pending
+477,flrsh6to17ct,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,6,0,0,542,0,0,7,0,0,0,0,"90:542, 1:462, 0:423, 2:333, 3:211",Joint review pending
+478,flrish6to17_23,Duygusal ve zihinsel sağlık,Indicator 2.4: Flourishing for children,Provided variable directory (short label),,,,int64,5,0,0,542,0,0,7,0,0,0,0,"1:885, 90:542, 2:333, 3:211, 99:7",Joint review pending
+479,curious6to17_23,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,6,0,0,542,0,0,7,0,0,0,0,"90:542, 3:535, 2:458, 1:368, 4:68",Joint review pending
+480,flourish6mto17_23,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,5,0,0,0,2,0,11,0,0,0,0,"1:1070, 2:500, 3:395, 99:11, 95:2",Joint review pending
+481,ADHDMed_23,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,5,0,0,0,84,0,7,0,0,0,0,"3:1046, 1:460, 2:381, 95:84, 99:7",Joint review pending
+482,ADHDBehTreat_23,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,5,0,0,0,84,0,9,0,0,0,0,"3:1046, 1:513, 2:326, 95:84, 99:9",Joint review pending
+483,ASDMed_23,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,4,0,0,0,84,0,7,0,0,0,0,"2:1488, 1:399, 95:84, 99:7",Joint review pending
+484,ASDBehTreat_23,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,4,0,0,0,84,0,5,0,0,0,0,"1:1175, 2:714, 95:84, 99:5",Joint review pending
+485,ASDAge_23,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,5,0,0,0,84,0,120,0,0,0,0,"2:760, 3:557, 1:457, 99:120, 95:84",Joint review pending
+486,ASDDrType_23,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,7,0,0,0,84,0,30,0,0,0,0,"2:689, 3:530, 1:319, 4:187, 5:139",Anomalous association with target; investigate
+487,MedEmotion_23,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,4,0,0,84,0,0,18,0,0,0,0,"2:1166, 1:710, 90:84, 99:18",Joint review pending
+488,MEDB10ScrQ5_23,Duygusal ve zihinsel sağlık,,Definition not verified,,,,int64,2,0,0,0,84,0,0,0,0,0,0,"1:1894, 95:84",Joint review pending
+489,InsGap_23,Sağlık sigortası,,Definition not verified,,,,int64,3,0,0,0,0,0,11,0,0,0,0,"1:1885, 2:82, 99:11",Joint review pending
+490,instype_23,Sağlık sigortası,Indicator 3.3: Type of health insurance,Provided variable directory (short label),,,,int64,5,0,0,0,0,0,29,0,0,0,0,"2:925, 1:655, 3:316, 4:53, 99:29",Joint review pending
+491,InsAdeq_23,Sağlık sigortası,Indicator 3.4: Adequacy of current,Provided variable directory (short label),,,,int64,4,0,0,0,53,0,10,0,0,0,0,"1:1204, 2:711, 95:53, 99:10",Joint review pending
+492,benefits_23,Sağlık sigortası,,Definition not verified,,,,int64,5,0,0,0,53,0,16,0,0,0,0,"1:932, 2:725, 3:252, 95:53, 99:16",Joint review pending
+493,allows_23,Sağlık sigortası,,Definition not verified,,,,int64,5,0,0,0,53,0,15,0,0,0,0,"1:1163, 2:588, 3:159, 95:53, 99:15",Joint review pending
+494,expense_23,Sağlık sigortası,,Definition not verified,,,,int64,6,0,0,0,53,0,20,0,0,0,0,"0:641, 3:614, 2:473, 1:177, 95:53",Joint review pending
+495,insurance_23,Sağlık sigortası,Indicator 3.4a: Adequate and,Provided variable directory (short label),,,,int64,3,0,0,0,0,0,10,0,0,0,0,"1:1188, 2:780, 99:10",Joint review pending
+496,OutOfPckt_23,Sağlık sigortası,Indicator 3.6: Out-of-pocket cost for,Provided variable directory (short label),,,,int64,6,0,0,0,0,0,10,0,0,0,0,"1:979, 4:406, 2:225, 3:221, 5:137",Joint review pending
+497,PrevMed_23,Sağlık hizmetlerine erişim,Indicator 4.1a: Preventive care,Provided variable directory (short label),,,,int64,3,0,0,0,0,0,18,0,0,0,0,"1:1703, 2:257, 99:18",Joint review pending
+498,VisitTime_23,Sağlık hizmetlerine erişim,Indicator 4.1b: Time with doctor during,Provided variable directory (short label),,,,int64,5,0,0,0,257,0,22,0,0,0,0,"2:997, 3:430, 1:272, 95:257, 99:22",Joint review pending
+499,DentCare_23,Sağlık hizmetlerine erişim,"Indicator 4.2: Dentist visit, age 1-17",Provided variable directory (short label),,,,int64,6,0,0,0,3,0,2,0,0,0,0,"1:1535, 4:312, 3:89, 2:37, 95:3",Joint review pending
+500,DentCare2_23,Sağlık hizmetlerine erişim,"Dentist visit, age 1-17 years",Provided variable directory (short label),,,,int64,4,0,0,0,3,0,2,0,0,0,0,"1:1661, 2:312, 95:3, 99:2",Joint review pending
+501,PrevDent_23,Sağlık hizmetlerine erişim,"Indicator 4.2a: Preventive dental care,",Provided variable directory (short label),,,,int64,4,0,0,0,3,0,2,0,0,0,0,"1:1595, 2:378, 95:3, 99:2",Joint review pending
+502,DentCheck_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,5,0,0,0,3,0,5,0,0,0,0,"1:1525, 3:378, 2:67, 99:5, 95:3",Joint review pending
+503,DentCleaning_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,5,0,0,0,3,0,6,0,0,0,0,"1:1414, 3:378, 2:177, 99:6, 95:3",Joint review pending
+504,DentInstruct_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,5,0,0,0,3,0,5,0,0,0,0,"1:940, 2:652, 3:378, 99:5, 95:3",Joint review pending
+505,DentXray_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,5,0,0,0,3,0,6,0,0,0,0,"1:945, 2:646, 3:378, 99:6, 95:3",Joint review pending
+506,fluoride_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,5,0,0,0,3,0,6,0,0,0,0,"1:1024, 2:567, 3:378, 99:6, 95:3",Joint review pending
+507,sealant_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,5,0,0,0,3,0,6,0,0,0,0,"2:1273, 3:378, 1:318, 99:6, 95:3",Joint review pending
+508,MedDentCare_23,Sağlık hizmetlerine erişim,Indicator 4.3: Received both,Provided variable directory (short label),,,,int64,3,0,0,0,0,0,20,0,0,0,0,"1:1414, 2:544, 99:20",Joint review pending
+509,MentHCare_23,Sağlık hizmetlerine erişim,Indicator 4.4: Received mental health,Provided variable directory (short label),,,,int64,5,0,0,0,84,0,4,0,0,0,0,"3:926, 1:800, 2:164, 95:84, 99:4",Joint review pending
+510,MentHDiff_23,Sağlık hizmetlerine erişim,Indicator 4.4a: Difficulties obtaining,Provided variable directory (short label),,,,int64,7,0,0,0,926,84,11,0,0,0,0,"95:926, 1:352, 2:314, 3:239, 96:84",Joint review pending
+511,EyeExam_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,4,0,0,0,0,0,10,0,0,0,0,"3:965, 1:909, 2:94, 99:10",Joint review pending
+512,EyeGlassContact_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,4,0,0,0,0,0,10,0,0,0,0,"3:965, 1:556, 2:447, 99:10",Joint review pending
+513,VisionDisorder_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,4,0,0,0,0,0,10,0,0,0,0,"3:965, 2:861, 1:142, 99:10",Joint review pending
+514,DrAskConc_23,Sağlık hizmetlerine erişim,Indicator 4.9: Doctor asked about,Provided variable directory (short label),,,,int64,5,0,0,1436,10,0,1,0,0,0,0,"90:1436, 1:422, 2:109, 95:10, 99:1",Joint review pending
+515,DevScrnng_23,Sağlık hizmetlerine erişim,Indicator 4.10: Developmental,Provided variable directory (short label),,,,int64,5,0,0,1436,460,0,1,0,0,0,0,"90:1436, 95:460, 1:52, 2:29, 99:1",Joint review pending
+516,SpecServ_23,Sağlık hizmetlerine erişim,Indicator 4.11: Special services for,Provided variable directory (short label),,,,int64,3,0,0,0,0,0,31,0,0,0,0,"1:1325, 2:622, 99:31",Joint review pending
+517,SpSerAge_23,Sağlık hizmetlerine erişim,Indicator 4.11a: Age started receiving,Provided variable directory (short label),,,,int64,5,0,0,0,0,0,59,0,0,0,0,"2:797, 1:523, 3:340, 0:259, 99:59",Joint review pending
+518,MedHome_23,Sağlık hizmetlerine erişim,Indicator 4.12: Medical home,Provided variable directory (short label),,,,int64,2,0,0,0,0,0,0,0,0,0,0,"2:1301, 1:677",Joint review pending
+519,PerDrNs_23,Sağlık hizmetlerine erişim,Indicator 4.12a: Personal doctor or,Provided variable directory (short label),,,,int64,3,0,0,0,0,0,9,0,0,0,0,"1:1567, 2:402, 99:9",Joint review pending
+520,UsualSck_23,Sağlık hizmetlerine erişim,Indicator 4.12b: Usual sources for sick,Provided variable directory (short label),,,,int64,3,0,0,0,0,0,16,0,0,0,0,"1:1631, 2:331, 99:16",Joint review pending
+521,FamCent_23,Sağlık hizmetlerine erişim,Indicator 4.12c: Family-centered care,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,15,0,0,0,0,"1:1401, 2:383, 0:179, 99:15",Joint review pending
+522,time_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,5,0,0,0,0,0,19,0,0,0,0,"1:902, 2:621, 3:257, 0:179, 99:19",Joint review pending
+523,listen_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,5,0,0,0,0,0,19,0,0,0,0,"1:1040, 2:565, 0:179, 3:175, 99:19",Joint review pending
+524,sensitiv_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,5,0,0,0,0,0,23,0,0,0,0,"1:1135, 2:501, 0:179, 3:140, 99:23",Joint review pending
+525,info_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,5,0,0,0,0,0,22,0,0,0,0,"1:1037, 2:566, 0:179, 3:174, 99:22",Joint review pending
+526,partner_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,5,0,0,0,0,0,19,0,0,0,0,"1:1084, 2:509, 3:187, 0:179, 99:19",Joint review pending
+527,NoRefPrb_23,Sağlık hizmetlerine erişim,Indicator 4.12d: Problems getting,Provided variable directory (short label),,,,int64,6,0,0,0,0,0,10,0,0,0,0,"0:1099, 1:559, 2:234, 3:69, 99:10",Joint review pending
+528,CareCoor_23,Sağlık hizmetlerine erişim,Indicator 4.12e: Effective care,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,14,0,0,0,0,"2:854, 1:668, 0:442, 99:14",Joint review pending
+529,HelpCoord_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,4,0,0,0,485,0,23,0,0,0,0,"2:869, 1:601, 95:485, 99:23",Joint review pending
+530,OtherComm_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,4,0,0,0,179,0,18,0,0,0,0,"2:1231, 1:550, 95:179, 99:18",Joint review pending
+531,SatOthComm_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,5,0,0,0,179,1231,20,0,0,0,0,"96:1231, 1:343, 2:205, 95:179, 99:20",Joint review pending
+532,DrCommR_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,5,0,0,0,0,0,27,0,0,0,0,"1:728, 2:558, 0:485, 3:180, 99:27",Joint review pending
+533,ShareDec_23,Sağlık hizmetlerine erişim,Indicator 4.14: Shared decision-,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,14,0,0,0,0,"1:905, 0:813, 2:246, 99:14",Joint review pending
+534,DiscussOpt_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,6,0,0,0,179,0,18,0,0,0,0,"1:661, 0:634, 2:312, 95:179, 3:174",Joint review pending
+535,RaiseConc_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,6,0,0,0,179,0,14,0,0,0,0,"1:665, 0:634, 2:319, 95:179, 3:167",Joint review pending
+536,BestChoice_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,6,0,0,0,179,0,15,0,0,0,0,"1:693, 0:634, 2:315, 95:179, 3:142",Joint review pending
+537,Transition_23,Sağlık hizmetlerine erişim,Indicator 4.15: Transition to adult,Provided variable directory (short label),,,,int64,4,0,0,1252,0,0,1,0,0,0,0,"90:1252, 2:589, 1:136, 99:1",Joint review pending
+538,TimeAlone_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,4,0,0,1252,0,0,3,0,0,0,0,"90:1252, 2:405, 1:318, 99:3",Joint review pending
+539,ActiveWork_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,4,0,0,1252,0,0,73,0,0,0,0,"90:1252, 1:438, 2:215, 99:73",Joint review pending
+540,InsNeeds_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,4,0,0,1252,0,0,10,0,0,0,0,"90:1252, 2:359, 1:357, 99:10",Joint review pending
+541,SystCare2_23,Sağlık hizmetlerine erişim,Indicator 4.17: Systems of care,Provided variable directory (short label),,,,int64,2,0,0,0,0,0,0,0,0,0,0,"2:1764, 1:214",Joint review pending
+542,sys0to11care2_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,3,0,0,0,726,0,0,0,0,0,0,"2:1071, 95:726, 1:181",Joint review pending
+543,ForgoneMed_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,3,0,0,0,0,0,4,0,0,0,0,"2:1916, 1:58, 99:4",Joint review pending
+544,ForgoneDent_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,4,0,0,0,3,0,4,0,0,0,0,"2:1914, 1:57, 99:4, 95:3",Joint review pending
+545,ForgoneVis_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,3,0,0,0,0,0,4,0,0,0,0,"2:1948, 1:26, 99:4",Joint review pending
+546,ForgoneHear_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,3,0,0,0,0,0,4,0,0,0,0,"2:1956, 1:18, 99:4",Joint review pending
+547,ForgoneMH_23,Sağlık hizmetlerine erişim,,Definition not verified,,,,int64,4,0,0,0,84,0,4,0,0,0,0,"2:1757, 1:133, 95:84, 99:4",Joint review pending
+548,MedBills_23,Sağlık hizmetlerine erişim,Indicator 4.19: Problem paying,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,13,0,0,0,0,"2:966, 0:665, 1:334, 99:13",Joint review pending
+549,frustrated_23,Sağlık hizmetlerine erişim,Indicator 4.20: Frustrated in efforts to,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,8,0,0,0,0,"1:833, 2:792, 3:345, 99:8",Joint review pending
+550,SpEducPln_23,Okul ve topluluk,Indicator 5.1: Special education plan,Provided variable directory (short label),,,,int64,4,0,0,0,3,0,16,0,0,0,0,"1:1346, 2:613, 99:16, 95:3",Joint review pending
+551,SpEdAge_23,Okul ve topluluk,Indicator 5.1a: Age started special,Provided variable directory (short label),,,,int64,6,0,0,0,3,0,31,0,0,0,0,"2:817, 3:386, 1:375, 0:366, 99:31",Joint review pending
+552,SchlEngage_23,Okul ve topluluk,"Indicator 5.2: School engagement,",Provided variable directory (short label),,,,int64,5,0,0,542,0,0,11,0,0,0,0,"3:814, 90:542, 2:390, 1:221, 99:11",Joint review pending
+553,grades6to11_23,Okul ve topluluk,"Indicator 5.2a: Child's grades, age 6-",Provided variable directory (short label),,,,int64,8,0,0,542,726,0,10,0,0,0,0,"95:726, 90:542, 5:315, 2:169, 3:98",Joint review pending
+554,grades12to17_23,Okul ve topluluk,"Indicator 5.2b: Child's grades, age 12-",Provided variable directory (short label),,,,int64,8,0,0,542,808,0,6,0,0,0,0,"95:808, 90:542, 2:223, 3:166, 1:123",Joint review pending
+555,AftSchAct_23,Okul ve topluluk,,Definition not verified,,,,int64,4,0,0,542,0,0,10,0,0,0,0,"1:773, 2:653, 90:542, 99:10",Joint review pending
+556,EventPart_23,Okul ve topluluk,,Definition not verified,,,,int64,6,0,0,542,0,0,21,0,0,0,0,"1:664, 90:542, 4:342, 2:257, 3:152",Joint review pending
+557,workpay_23,Okul ve topluluk,,Definition not verified,,,,int64,4,0,0,1252,0,0,10,0,0,0,0,"90:1252, 2:548, 1:168, 99:10",Joint review pending
+558,SchoolReadiness_23,Okul ve topluluk,,Definition not verified,,,,int64,4,0,0,1520,0,0,0,0,0,0,0,"90:1520, 1:280, 2:134, 3:44",Joint review pending
+559,EL_domain_23,Okul ve topluluk,,Definition not verified,,,,int64,5,0,0,1520,0,0,7,0,0,0,0,"90:1520, 1:186, 3:142, 2:123, 99:7",Joint review pending
+560,CountToR_23,Okul ve topluluk,,Definition not verified,,,,int64,7,0,0,1436,84,0,10,0,0,0,0,"90:1436, 4:135, 1:113, 3:103, 2:97",Joint review pending
+561,SE_domain_23,Okul ve topluluk,,Definition not verified,,,,int64,5,0,0,1520,0,0,7,0,0,0,0,"90:1520, 1:265, 2:95, 3:91, 99:7",Joint review pending
+562,SR_domain_23,Okul ve topluluk,,Definition not verified,,,,int64,5,0,0,1520,0,0,7,0,0,0,0,"90:1520, 1:211, 2:130, 3:110, 99:7",Joint review pending
+563,M_domain_23,Okul ve topluluk,,Definition not verified,,,,int64,5,0,0,1520,0,0,6,0,0,0,0,"90:1520, 1:235, 2:123, 3:94, 99:6",Joint review pending
+564,H_domain_23,Okul ve topluluk,,Definition not verified,,,,int64,4,0,0,1520,0,0,0,0,0,0,0,"90:1520, 3:225, 2:182, 1:51",Joint review pending
+565,MothPhyH_23,Aile ve hane koşulları,,Definition not verified,,,,int64,5,0,0,0,201,0,47,0,0,0,0,"1:919, 2:608, 3:203, 95:201, 99:47",Joint review pending
+566,FathPhyH_23,Aile ve hane koşulları,,Definition not verified,,,,int64,5,0,0,0,535,0,40,0,0,0,0,"1:833, 95:535, 2:454, 3:116, 99:40",Joint review pending
+567,MotherMH_23,Aile ve hane koşulları,,Definition not verified,,,,int64,5,0,0,0,201,0,45,0,0,0,0,"1:835, 2:625, 3:272, 95:201, 99:45",Joint review pending
+568,FatherMH_23,Aile ve hane koşulları,,Definition not verified,,,,int64,5,0,0,0,535,0,40,0,0,0,0,"1:815, 95:535, 2:438, 3:150, 99:40",Joint review pending
+569,MotherHSt_23,Aile ve hane koşulları,,Definition not verified,,,,int64,4,0,0,0,201,0,49,0,0,0,0,"2:1056, 1:672, 95:201, 99:49",Joint review pending
+570,FatherHSt_23,Aile ve hane koşulları,,Definition not verified,,,,int64,4,0,0,0,535,0,43,0,0,0,0,"2:734, 1:666, 95:535, 99:43",Joint review pending
+571,SmkInside_23,Aile ve hane koşulları,,Definition not verified,,,,int64,4,0,0,0,0,0,27,0,0,0,0,"1:1646, 2:259, 3:46, 99:27",Joint review pending
+572,EmploymentSt_23,Aile ve hane koşulları,Indicator 6.5: Caregiver(s),Provided variable directory (short label),,,,int64,4,0,0,0,0,0,53,0,0,0,0,"1:1628, 3:167, 2:130, 99:53",Joint review pending
+573,WrkngPoorR_23,Aile ve hane koşulları,Indicator 6.5a: Children living in,Provided variable directory (short label),,,,int64,3,0,0,0,0,0,53,0,0,0,0,"2:1693, 1:232, 99:53",Joint review pending
+574,ShareIdeas_23,Aile ve hane koşulları,,Definition not verified,,,,int64,5,0,0,542,0,0,17,0,0,0,0,"2:610, 90:542, 3:427, 1:382, 99:17",Joint review pending
+575,CtFamRes_23,Aile ve hane koşulları,,Definition not verified,,,,int64,6,0,0,0,0,0,46,0,0,0,0,"4:1483, 3:160, 2:117, 0:103, 1:69",Joint review pending
+576,FamResilience_23,Aile ve hane koşulları,Indicator 6.12: Family resilience,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,46,0,0,0,0,"3:1483, 2:277, 1:172, 99:46",Joint review pending
+577,TalkAbout_23,Aile ve hane koşulları,,Definition not verified,,,,int64,4,0,0,0,0,0,49,0,0,0,0,"1:942, 2:728, 3:259, 99:49",Joint review pending
+578,WrkToSolve_23,Aile ve hane koşulları,,Definition not verified,,,,int64,4,0,0,0,0,0,56,0,0,0,0,"1:947, 2:734, 3:241, 99:56",Joint review pending
+579,strengths_23,Aile ve hane koşulları,,Definition not verified,,,,int64,4,0,0,0,0,0,47,0,0,0,0,"1:965, 2:717, 3:249, 99:47",Joint review pending
+580,hopeful_23,Aile ve hane koşulları,,Definition not verified,,,,int64,4,0,0,0,0,0,50,0,0,0,0,"1:863, 2:819, 3:246, 99:50",Joint review pending
+581,ACEct_23,Aile ve hane koşulları,,Definition not verified,,,,int64,12,0,0,0,0,0,18,0,0,0,0,"0:836, 1:464, 2:266, 3:179, 4:95",Joint review pending
+582,ACE2more_23,Aile ve hane koşulları,Indicator 6.13: Adverse childhood,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,18,0,0,0,0,"1:836, 3:660, 2:464, 99:18",Joint review pending
+583,ACEincome2_23,Aile ve hane koşulları,,Definition not verified,,,,int64,3,0,0,0,0,0,21,0,0,0,0,"2:1502, 1:455, 99:21",Joint review pending
+584,ACE6ctHH_23,Aile ve hane koşulları,,Definition not verified,,,,int64,8,0,0,0,0,0,43,0,0,0,0,"0:1139, 1:399, 2:201, 3:100, 4:60",Joint review pending
+585,ACE2more6HH_23,Aile ve hane koşulları,Household-based adverse childhood,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,43,0,0,0,0,"1:1139, 2:399, 3:397, 99:43",Joint review pending
+586,ACEctComm_23,Aile ve hane koşulları,,Definition not verified,,,,int64,5,0,0,0,0,0,45,0,0,0,0,"0:1396, 1:427, 2:92, 99:45, 3:18",Joint review pending
+587,ACE1moreComm_23,Aile ve hane koşulları,,Definition not verified,,,,int64,3,0,0,0,0,0,45,0,0,0,0,"1:1396, 2:537, 99:45",Joint review pending
+588,ParAggrav_23,Aile ve hane koşulları,Indicator 6.14: Parental aggravation,Provided variable directory (short label),,,,int64,3,0,0,0,0,0,22,0,0,0,0,"2:1225, 1:731, 99:22",Joint review pending
+589,DiffCare_23,Aile ve hane koşulları,,Definition not verified,,,,int64,5,0,0,0,0,0,22,0,0,0,0,"4:690, 3:623, 2:333, 1:310, 99:22",Joint review pending
+590,bother_23,Aile ve hane koşulları,,Definition not verified,,,,int64,5,0,0,0,0,0,30,0,0,0,0,"3:680, 2:649, 1:399, 4:220, 99:30",Joint review pending
+591,angry_23,Aile ve hane koşulları,,Definition not verified,,,,int64,5,0,0,0,0,0,28,0,0,0,0,"2:833, 1:559, 3:508, 4:50, 99:28",Joint review pending
+592,ParCoping_23,Aile ve hane koşulları,Indicator 6.16: Coping with daily,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,17,0,0,0,0,"2:1094, 1:737, 3:130, 99:17",Joint review pending
+593,StopCutWork_23,Aile ve hane koşulları,"Indicator 6.18: Left job, leave of",Provided variable directory (short label),,,,int64,3,0,0,0,0,0,8,0,0,0,0,"2:1380, 1:590, 99:8",Joint review pending
+594,TimeCoord_23,Aile ve hane koşulları,Indicator 6.20b: Time spent,Provided variable directory (short label),,,,int64,6,0,0,0,975,0,13,0,0,0,0,"95:975, 1:482, 2:355, 3:79, 4:74",Joint review pending
+595,BedTime_23,Aile ve hane koşulları,Indicator 6.24: Child goes to bed at,Provided variable directory (short label),,,,int64,5,0,0,0,0,0,18,0,0,0,0,"2:991, 1:606, 3:232, 4:131, 99:18",Joint review pending
+596,HrsSleep_23,Aile ve hane koşulları,Indicator 6.25: Adequate amount of,Provided variable directory (short label),,,,int64,4,0,0,0,1,0,17,0,0,0,0,"1:1154, 2:806, 99:17, 95:1",Joint review pending
+597,FoodCash2_23,Aile ve hane koşulları,,Definition not verified,,,,int64,3,0,0,0,0,0,26,0,0,0,0,"2:1041, 1:911, 99:26",Joint review pending
+598,FoodCash_23,Aile ve hane koşulları,Indicator 6.27: Received food or cash,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,26,0,0,0,0,"1:1041, 2:701, 3:210, 99:26",Joint review pending
+599,SSIDisability_23,Aile ve hane koşulları,Indicator 6.28a: Child receives SSI for,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,25,0,0,0,0,"3:1733, 1:202, 99:25, 2:18",Joint review pending
+600,HousingInstab_23,Aile ve hane koşulları,Indicator 6.29: Housing instability,Provided variable directory (short label),,,,int64,3,0,0,0,0,0,22,0,0,0,0,"2:1493, 1:463, 99:22",Joint review pending
+601,NbhdSupp_23,Mahalle ve güvenlik,Indicator 7.1: Supportive,Provided variable directory (short label),,,,int64,3,0,0,0,0,0,49,0,0,0,0,"2:1074, 1:855, 99:49",Joint review pending
+602,NbhdSafe_23,Mahalle ve güvenlik,Indicator 7.2: Safe neighborhood,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,34,0,0,0,0,"1:1113, 2:686, 3:145, 99:34",Joint review pending
+603,SchlSafe_23,Mahalle ve güvenlik,"Indicator 7.3: Safe school, age 6-17",Provided variable directory (short label),,,,int64,5,0,0,542,0,0,29,0,0,0,0,"1:832, 90:542, 2:454, 3:121, 99:29",Joint review pending
+604,NbhdAmenities_23,Mahalle ve güvenlik,Indicator 7.4: Neighborhood amenities,Provided variable directory (short label),,,,int64,6,0,0,0,0,0,46,0,0,0,0,"4:732, 3:390, 2:380, 1:228, 0:202",Joint review pending
+605,NbhdDetract_23,Mahalle ve güvenlik,Indicator 7.5: Presence of detracting,Provided variable directory (short label),,,,int64,5,0,0,0,0,0,41,0,0,0,0,"0:1421, 1:285, 2:132, 3:99, 99:41",Joint review pending
+606,MedRiskct_23,Bütüncül risk endeksi,,Definition not verified,,,,int64,5,0,0,0,0,0,0,0,0,0,0,"3:1179, 2:540, 1:119, 4:112, 0:28",Joint review pending
+607,MedRisk2more_23,Bütüncül risk endeksi,,Definition not verified,,,,int64,3,0,0,0,0,0,0,0,0,0,0,"3:1831, 2:119, 1:28",Joint review pending
+608,MedRisk1more_23,Bütüncül risk endeksi,,Definition not verified,,,,int64,2,0,0,0,0,0,0,0,0,0,0,"1:1950, 2:28",Joint review pending
+609,SocRiskct_23,Bütüncül risk endeksi,,Definition not verified,,,,int64,6,0,0,0,0,0,21,0,0,0,0,"0:993, 1:573, 2:272, 3:99, 99:21",Joint review pending
+610,SocRisk2more_23,Bütüncül risk endeksi,,Definition not verified,,,,int64,4,0,0,0,0,0,21,0,0,0,0,"1:993, 2:573, 3:391, 99:21",Joint review pending
+611,SocRisk1more_23,Bütüncül risk endeksi,,Definition not verified,,,,int64,3,0,0,0,0,0,21,0,0,0,0,"2:993, 1:964, 99:21",Joint review pending
+612,RelHlthRiskct_23,Bütüncül risk endeksi,,Definition not verified,,,,int64,6,0,0,0,0,0,20,0,0,0,0,"0:719, 1:670, 2:365, 3:158, 4:46",Joint review pending
+613,RelHlthRisk2more_23,Bütüncül risk endeksi,,Definition not verified,,,,int64,4,0,0,0,0,0,20,0,0,0,0,"1:719, 2:670, 3:569, 99:20",Joint review pending
+614,RelHlthRisk1more_23,Bütüncül risk endeksi,,Definition not verified,,,,int64,3,0,0,0,0,0,20,0,0,0,0,"1:1239, 2:719, 99:20",Joint review pending
+615,WCRIdomains_23,Bütüncül risk endeksi,Whole Child Risk Index - domain,Provided variable directory (short label),,,,int64,5,0,0,0,0,0,22,0,0,0,0,"2:769, 3:709, 1:463, 99:22, 0:15",Joint review pending
+616,RiskCombo_23,Bütüncül risk endeksi,Whole Child Risk Index - domain,Provided variable directory (short label),,,,int64,9,0,0,0,0,0,22,0,0,0,0,"8:709, 6:520, 2:453, 5:246, 99:22",Joint review pending
+617,npmExBrstfed6mto2y_23,Ulusal performans ölçüleri,"NPM: Breastfeeding, age 6 months - 2",Provided variable directory (short label),,,,int64,5,0,0,1436,460,0,2,0,0,0,0,"90:1436, 95:460, 2:65, 1:15, 99:2",Joint review pending
+618,npmHousingInstab_23,Ulusal performans ölçüleri,"NPM: Housing Instability, 0 to 11",Provided variable directory (short label),,,,int64,4,0,0,0,726,0,14,0,0,0,0,"2:934, 95:726, 1:304, 99:14",Joint review pending
+619,npmPhysAct6to11_23,Ulusal performans ölçüleri,"NPM: Physical activity, age 6-11 years",Provided variable directory (short label),,,,int64,5,0,0,542,726,0,5,0,0,0,0,"95:726, 2:556, 90:542, 1:149, 99:5",Joint review pending
+620,npmFoodSit0to11_23,Ulusal performans ölçüleri,"NPM: Food sufficiency, age 0-11",Provided variable directory (short label),,,,int64,4,0,0,0,726,0,17,0,0,0,0,"95:726, 1:673, 2:562, 99:17",Joint review pending
+621,npmMentor12to17_23,Ulusal performans ölçüleri,NPM: Adult mentor outside of,Provided variable directory (short label),,,,int64,5,0,0,542,710,0,11,0,0,0,0,"95:710, 1:614, 90:542, 2:101, 99:11",Joint review pending
+622,npmMedHomeCSHCN_23,Ulusal performans ölçüleri,"NPM: Medical home, children with",Provided variable directory (short label),,,,int64,3,0,0,0,101,0,0,0,0,0,0,"2:1240, 1:637, 95:101",Joint review pending
+623,npmPerDrNsCSHCN_23,Ulusal performans ölçüleri,"NPM: Personal doctor or nurse,",Provided variable directory (short label),,,,int64,4,0,0,0,101,0,9,0,0,0,0,"1:1505, 2:363, 95:101, 99:9",Joint review pending
+624,npmUsualSckCSHCN_23,Ulusal performans ölçüleri,"NPM: Usual source of sick care,",Provided variable directory (short label),,,,int64,4,0,0,0,101,0,15,0,0,0,0,"1:1558, 2:304, 95:101, 99:15",Joint review pending
+625,npmFamCentCSHCN_23,Ulusal performans ölçüleri,"NPM: Family centered care, children",Provided variable directory (short label),,,,int64,5,0,0,0,101,0,14,0,0,0,0,"1:1334, 2:376, 0:153, 95:101, 99:14",Joint review pending
+626,npmNoRefPrb2_23,Ulusal performans ölçüleri,NPM: Referrals,Provided variable directory (short label),,,,int64,4,0,0,0,0,0,10,0,0,0,0,"0:1099, 1:559, 2:310, 99:10",Joint review pending
+627,npmNoRefPrb2CSHCN_23,Ulusal performans ölçüleri,"NPM: Referrals, children with special",Provided variable directory (short label),,,,int64,5,0,0,0,101,0,9,0,0,0,0,"0:1022, 1:539, 2:307, 95:101, 99:9",Joint review pending
+628,npmCareCoorRCSHCN_23,Ulusal performans ölçüleri,"NPM: Care coordination, children with",Provided variable directory (short label),,,,int64,5,0,0,0,101,0,13,0,0,0,0,"2:840, 1:632, 0:392, 95:101, 99:13",Joint review pending
+629,npmTransitionCSHCN_23,Ulusal performans ölçüleri,"NPM: Transition to adult health care,",Provided variable directory (short label),,,,int64,5,0,0,1252,50,0,1,0,0,0,0,"90:1252, 2:549, 1:126, 95:50, 99:1",Joint review pending
+630,npmBully12to17_23,Ulusal performans ölçüleri,"NPM: Bully others, adolescents, age",Provided variable directory (short label),,,,int64,5,0,0,542,710,0,8,0,0,0,0,"95:710, 2:545, 90:542, 1:173, 99:8",Joint review pending
+631,npmBully12to17CSHCN_23,Ulusal performans ölçüleri,"Bully others, adolescents with special",Provided variable directory (short label),,,,int64,5,0,0,542,760,0,8,0,0,0,0,"95:760, 90:542, 2:500, 1:168, 99:8",Joint review pending
+632,npmBullied12to17_23,Ulusal performans ölçüleri,"NPM: Bullied, adolescents, age 12-17",Provided variable directory (short label),,,,int64,5,0,0,542,710,0,7,0,0,0,0,"95:710, 90:542, 1:475, 2:244, 99:7",Joint review pending
+633,npmBullied12to17CSHCN_23,Ulusal performans ölçüleri,"NPM: Bullied, adolescents with",Provided variable directory (short label),,,,int64,5,0,0,542,760,0,7,0,0,0,0,"95:760, 90:542, 1:456, 2:213, 99:7",Joint review pending
+634,nomChHlthSt_23,Ulusal sonuç ölçüleri,NOM: Children's health status,Provided variable directory (short label),,,,int64,3,0,0,0,0,0,3,0,0,0,0,"1:1456, 2:519, 99:3",Joint review pending
+635,nomObesity6to17_23,Ulusal sonuç ölçüleri,"NOM: Obesity, age 6-17 years",Provided variable directory (short label),,,,str,4,0,74,542,0,0,0,0,0,0,0,"2:1062, 90:542, 1:300,  :74",Joint review pending
+636,nomSystCareCSHCN_23,Ulusal sonuç ölçüleri,"NOM: Systems of care, children with",Provided variable directory (short label),,,,int64,3,0,0,0,101,0,0,0,0,0,0,"2:1674, 1:203, 95:101",Joint review pending
+637,nomFlrish6mto5_23,Ulusal sonuç ölçüleri,"NOM: Flourishing for young children,",Provided variable directory (short label),,,,int64,5,0,0,1436,2,0,4,0,0,0,0,"90:1436, 2:350, 1:186, 99:4, 95:2",Joint review pending
+638,nomFlrish6to17_23,Ulusal sonuç ölçüleri,NOM: Flourishing for children and,Provided variable directory (short label),,,,int64,4,0,0,542,0,0,7,0,0,0,0,"2:1214, 90:542, 1:215, 99:7",Joint review pending
+639,nomFlrish6to17CSHCN_23,Ulusal sonuç ölçüleri,"NOM: Flourishing, children with",Provided variable directory (short label),,,,int64,5,0,0,542,80,0,7,0,0,0,0,"2:1181, 90:542, 1:168, 95:80, 99:7",Joint review pending
+640,nomACE2more_23,Ulusal sonuç ölçüleri,NOM: Adverse childhood experiences,Provided variable directory (short label),,,,int64,3,0,0,0,0,0,18,0,0,0,0,"2:1300, 1:660, 99:18",Joint review pending
+641,smPhysAct12to17_23,Standartlaştırılmış ölçüler,"SM: Physical activity, age 12-17 years",Provided variable directory (short label),,,,int64,5,0,0,542,710,0,5,0,0,0,0,"95:710, 2:663, 90:542, 1:58, 99:5",Joint review pending
