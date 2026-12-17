@@ -1,0 +1,2 @@
+# Child-level out-of-fold predictions (8 MB each); regenerate with 02_strategy_probe.py.
+02_oof_seed464_*.csv

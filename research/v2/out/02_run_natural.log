@@ -1,0 +1,13 @@
+natural: 132 features, NaN share 2.597%, rows with any NaN outside skips 18.92%
+repeat 0 M_S1_naive         width= 132   16.9s logreg=0.8479 rf=0.8472 knn=0.8177
+repeat 0 M_S2_structural    width= 483   35.8s logreg=0.8542 rf=0.8427 knn=0.8129
+repeat 0 M_S3_knn           width= 474  100.7s logreg=0.8541 rf=0.8437 knn=0.8129
+repeat 0 B0_typed_baseline  width= 238   22.9s logreg=0.8535 rf=0.8462 knn=0.8210
+repeat 0 B1_skip_level      width= 244   23.8s logreg=0.8536 rf=0.8457 knn=0.8215
+repeat 0 B2_knn             width= 238   81.0s logreg=0.8534 rf=0.8462 knn=0.8204
+repeat 0 B3_iterative       width= 238   64.8s logreg=0.8535 rf=0.8463 knn=0.8216
+repeat 0 B4_mean_const      width= 283   26.1s logreg=0.8535 rf=0.8457 knn=0.8208
+repeat 0 B5_all_onehot      width= 474   44.3s logreg=0.8543 rf=0.8435 knn=0.8127
+repeat 0 B6_robust          width= 238   24.0s logreg=0.8537 rf=0.8462 knn=0.8209
+repeat 0 B7_minmax          width= 238   24.1s logreg=0.8538 rf=0.8462 knn=0.8030
+repeat 0 B8_skip_knn        width= 244   90.8s logreg=0.8536 rf=0.8460 knn=0.8209

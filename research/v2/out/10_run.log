@@ -1,0 +1,14 @@
+all_150 271 {'logreg': 0.8535, 'rf': 0.8471, 'knn': 0.8217}
+unique_132 238 {'logreg': 0.8535, 'rf': 0.8462, 'knn': 0.821}
+no_coarse_100 195 {'logreg': 0.8535, 'rf': 0.8481, 'knn': 0.8214}
+leaders_26 63 {'logreg': 0.8438, 'rf': 0.8406, 'knn': 0.8193}
+marker_150 150 {'logreg': 0.846, 'rf': 0.8478, 'knn': 0.8172}
+                  auc                 accuracy                
+classifier        knn  logreg      rf      knn  logreg      rf
+feature_set                                                   
+all_150        0.8217  0.8535  0.8471   0.7447  0.7797  0.7720
+leaders_26     0.8193  0.8438  0.8406   0.7486  0.7721  0.7699
+marker_150     0.8172  0.8460  0.8478   0.7408  0.7735  0.7733
+no_coarse_100  0.8214  0.8535  0.8481   0.7452  0.7798  0.7736
+unique_132     0.8210  0.8535  0.8462   0.7458  0.7794  0.7718
+types on the 132 unique features: {'ordinal': 62, 'binary': 36, 'nominal': 22, 'count': 12} | on the 100: {'ordinal': 41, 'binary': 27, 'nominal': 21, 'count': 11}
