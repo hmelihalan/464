@@ -3,4 +3,6 @@
 __pycache__/
 .pytest_cache/
 data/processed/
+data/raw/nsch_2023_ml_ready_strict.csv
+data/strict_2023/
 *.pyc

@@ -4,9 +4,9 @@ This repository contains the team's exploratory data audit and preprocessing cod
 
 ## Dataset status
 
-The files currently tracked under `data/` describe the original `nsch_2023_ml_ready_full.csv` extract: **1,978 rows and 811 columns**. Its exact duplicate column audit produced 641 retained columns. The interim special code conversion is a separate copy; the original CSV is preserved.
+The files currently tracked under `data/` describe the original `nsch_2023_ml_ready_full.csv` extract: **1,978 rows and 811 columns**. Its exact duplicate column audit produced 641 retained columns. The interim special code conversion is a separate copy; the original CSV is preserved. These are now historical audits.
 
-A newer file, `nsch_2023_ml_ready_strict (1).csv`, is under review. It has not been added to this repository or used to regenerate the existing audits. Do not combine results from the two extracts.
+The team now uses `nsch_2023_ml_ready_strict.csv` for new work. Put the supplied strict CSV at `data/raw/nsch_2023_ml_ready_strict.csv` locally. It is excluded from Git. Run `python map_strict_values.py` to create a fresh observed-value mapping under `data/strict_2023/`. Do not combine results from the two extracts. The target calculation in the strict file needs source confirmation.
 
 ## Where to start
 
@@ -18,8 +18,9 @@ A newer file, `nsch_2023_ml_ready_strict (1).csv`, is under review. It has not b
 | `data/interim/README.md` | Provenance of the original extract's interim CSV files |
 | `data/interim/observed_value_meanings.csv` | Observed value meanings and verification status for the original extract |
 | `outputs/value_meanings/NSCH_2023_kod_anlamlari.xlsx` | Human readable value code workbook for the original extract |
+| `map_strict_values.py` | New extract's code-to-answer mapping from the official 2023 question lists |
 
-The original extract's source is `data/raw/nsch_2023_ml_ready_full.csv`. Its SHA-256 hash is recorded in [PREPROCESSING.md](PREPROCESSING.md). The newer file is currently only in the team's local Downloads folder. A `child_id` value is an extract-specific row index; it cannot be used to join the two files.
+The original extract's source is `data/raw/nsch_2023_ml_ready_full.csv`. Its SHA-256 hash is recorded in [PREPROCESSING.md](PREPROCESSING.md). A `child_id` value is an extract-specific row index; it cannot be used to join the two files.
 
 ## Local setup
 
@@ -40,7 +41,7 @@ To reproduce the two agreed transformations for the **original** extract:
 .venv\Scripts\python.exe special_code_policy.py
 ```
 
-`nsch_preprocess.py` contains a draft feature policy and three imputation strategies. Its feature list and exclusions were designed against the original 811-column extract. Review and update them before training on the newer 155-column extract. Fit imputation and encoding inside each cross-validation training fold.
+`nsch_preprocess.py` contains a draft feature policy and three imputation strategies. Its feature list and exclusions were designed against the original 811-column extract. Review and update them before training on the strict extract. Fit imputation and encoding inside each cross-validation training fold.
 
 ## Working rules for contributors
 
