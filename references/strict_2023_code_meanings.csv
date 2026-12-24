@@ -1,0 +1,363 @@
+column,description,code_from,code_to,meaning,code_type,source,pdf_page
+*,General special missing value codes (Table 1),95,95,"Legitimate skip: the item is not applicable to the respondent, as determined by a previous answer",skip,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,16
+*,General special missing value codes (Table 1),99,99,"Missing in error: missing due to respondent or system errors, or no valid answer",nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,16
+STRATUM,Sampling Stratum (Operational),1,1,Stratum 1,valid,Census 2023 NSCH Topical Variable List,69
+STRATUM,Sampling Stratum (Operational),2,2,Stratum 2a (the list prints this code as 2A),valid,Census 2023 NSCH Topical Variable List,69
+FIPSST,State FIPS Code (Operational),1,56,State FIPS code,valid,Census 2023 NSCH Topical Variable List,23
+DiffCare_23,Parent felt child is much harder to care for than most children during the past month,1,1,Never,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,277
+DiffCare_23,Parent felt child is much harder to care for than most children during the past month,2,2,Rarely,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,277
+DiffCare_23,Parent felt child is much harder to care for than most children during the past month,3,3,Sometimes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,277
+DiffCare_23,Parent felt child is much harder to care for than most children during the past month,4,4,Usually or always,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,277
+DiffCare_23,Parent felt child is much harder to care for than most children during the past month,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,277
+bother_23,Parent felt that their child does things that bother them during the past month,1,1,Never,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,278
+bother_23,Parent felt that their child does things that bother them during the past month,2,2,Rarely,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,278
+bother_23,Parent felt that their child does things that bother them during the past month,3,3,Sometimes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,278
+bother_23,Parent felt that their child does things that bother them during the past month,4,4,Usually or always,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,278
+bother_23,Parent felt that their child does things that bother them during the past month,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,278
+MedRiskct_23,"Count of medical health risks - 4 components, age 0-17 years",0,0,No risk,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,312
+MedRiskct_23,"Count of medical health risks - 4 components, age 0-17 years",1,1,Met 1 risk criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,312
+MedRiskct_23,"Count of medical health risks - 4 components, age 0-17 years",2,2,Met 2 risk criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,312
+MedRiskct_23,"Count of medical health risks - 4 components, age 0-17 years",3,3,Met 3 risk criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,312
+MedRiskct_23,"Count of medical health risks - 4 components, age 0-17 years",4,4,Met 4 risk criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,312
+MEDB10ScrQ5_23,"Indicator 2.10: Children with mental, emotional, developmental or behavioral problems, age 3-17 years",1,1,"Child has 1 or more MEDB problems, and/or qualifies on CSHCN Screener emotional, behavioral or developmental criteria",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,101
+MEDB10ScrQ5_23,"Indicator 2.10: Children with mental, emotional, developmental or behavioral problems, age 3-17 years",2,2,"Child does not currently have mental, emotional, developmental, or behavioral problems",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,101
+CondCnt_23,Number of current health conditions reported from a list of 24,0,23,Number of conditions,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,54
+MedRisk2more_23,Children who met 2 or more medical health risks from 4 risk components,1,1,No risk,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,312
+MedRisk2more_23,Children who met 2 or more medical health risks from 4 risk components,2,2,Met 1 risk,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,312
+MedRisk2more_23,Children who met 2 or more medical health risks from 4 risk components,3,3,Met 2-4 risk criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,312
+mhneeds_23,"Children with special health care needs who have ongoing emotional, behavioral or developmental issues for which treatment or counseling is needed",1,1,Yes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,70
+mhneeds_23,"Children with special health care needs who have ongoing emotional, behavioral or developmental issues for which treatment or counseling is needed",2,2,No,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,71
+mhneeds_23,"Children with special health care needs who have ongoing emotional, behavioral or developmental issues for which treatment or counseling is needed",3,3,Non-CSHCN,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,71
+RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",1,1,Not qualifying for all 3 risk domains,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,341
+RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",2,2,Medical Health Risk (MHR) domain only,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,341
+RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",3,3,Social Health Risk (SHR) domain only,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,341
+RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",4,4,Relational Health Risk (RHR) domain only,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,341
+RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",5,5,"MHR and SHR, not RHR",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,341
+RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",6,6,"MHR and RHR, not SHR",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,341
+RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",7,7,"SHR and RHR, not MHR",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,341
+RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",8,8,All 3 risk domains,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,341
+RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",99,99,Missing to any domain,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,341
+CSHCNComplexExp_23,Complexity of special health care needs (expanded CSHCN criteria),1,1,CSHCN with more complex needs based on the CSHCN Screener,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,73
+CSHCNComplexExp_23,Complexity of special health care needs (expanded CSHCN criteria),2,2,CSHCN with less complex needs based on the CSHCN Screener,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,73
+CSHCNComplexExp_23,Complexity of special health care needs (expanded CSHCN criteria),3,3,Does not meet CSHCN Screener criteria but has 1 or more conditions AND 1 or more functional difficulties,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,73
+CSHCNComplexExp_23,Complexity of special health care needs (expanded CSHCN criteria),4,4,Does not meet either CSHCN Screener or expanded CSHCN criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,74
+qualnum4_23,Number of CSHCN Screener criteria CSHCN met,0,0,Non-CSHCN,not_applicable,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,70
+qualnum4_23,Number of CSHCN Screener criteria CSHCN met,1,1,1 criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,70
+qualnum4_23,Number of CSHCN Screener criteria CSHCN met,2,2,2 criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,70
+qualnum4_23,Number of CSHCN Screener criteria CSHCN met,3,3,3 criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,70
+qualnum4_23,Number of CSHCN Screener criteria CSHCN met,4,4,4 or 5 criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,70
+CSHCNtype_23,Children with specific types of special health care needs based on CSHCN screening criteria,0,0,Non-CSHCN (no qualifying health needs on CSHCN Screener),valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,71
+CSHCNtype_23,Children with specific types of special health care needs based on CSHCN screening criteria,1,1,CSHCN - Functional limitations (alone or in combination with other qualifying needs),valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,71
+CSHCNtype_23,Children with specific types of special health care needs based on CSHCN screening criteria,2,2,CSHCN - Prescription medication only (no other qualifying needs on CSHCN Screener),valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,71
+CSHCNtype_23,Children with specific types of special health care needs based on CSHCN screening criteria,3,3,CSHCN - Above-routine use of services or use of specialized services (no other qualifying needs on CSHCN Screener),valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,71
+CSHCNtype_23,Children with specific types of special health care needs based on CSHCN screening criteria,4,4,CSHCN - Prescription medication AND above-routine use of services,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,71
+mhealth_23,"Children qualifying on the CSHCN Screener ongoing emotional, developmental or behavioral criteria for which treatment or counseling is needed",1,1,Yes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,69
+mhealth_23,"Children qualifying on the CSHCN Screener ongoing emotional, developmental or behavioral criteria for which treatment or counseling is needed",2,2,No,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,69
+CSHCNComplex_23,Complexity of health care needs,1,1,CSHCN with more complex health needs,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,71
+CSHCNComplex_23,Complexity of health care needs,2,2,CSHCN with less complex health needs,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,71
+CSHCNComplex_23,Complexity of health care needs,3,3,Non-CSHCN,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,71
+ShareIdeas_23,"Indicator 6.6: How well children share ideas or talk about things that really matter with their parents, age 6-17 years",1,1,Very well,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,260
+ShareIdeas_23,"Indicator 6.6: How well children share ideas or talk about things that really matter with their parents, age 6-17 years",2,2,Somewhat well,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,260
+ShareIdeas_23,"Indicator 6.6: How well children share ideas or talk about things that really matter with their parents, age 6-17 years",3,3,Not very well or Not very well at all,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,260
+ShareIdeas_23,"Indicator 6.6: How well children share ideas or talk about things that really matter with their parents, age 6-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,260
+Cond2more_23,Indicator 1.9: Number of current or lifelong health conditions reported from a list of 24 health conditions,1,1,None,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,54
+Cond2more_23,Indicator 1.9: Number of current or lifelong health conditions reported from a list of 24 health conditions,2,2,1 health condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,54
+Cond2more_23,Indicator 1.9: Number of current or lifelong health conditions reported from a list of 24 health conditions,3,3,2 or more health conditions,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,54
+WCRIdomains_23,"Whole Child Risk Index: number of risk domains - 3 domains: medical, social health and relational health risks",0,0,Not qualifying on any domains,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+WCRIdomains_23,"Whole Child Risk Index: number of risk domains - 3 domains: medical, social health and relational health risks",1,1,1 domain,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+WCRIdomains_23,"Whole Child Risk Index: number of risk domains - 3 domains: medical, social health and relational health risks",2,2,2 domains,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,322
+WCRIdomains_23,"Whole Child Risk Index: number of risk domains - 3 domains: medical, social health and relational health risks",3,3,3 domains,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,322
+WCRIdomains_23,"Whole Child Risk Index: number of risk domains - 3 domains: medical, social health and relational health risks",99,99,Missing to any domain,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,322
+MedRisk1more_23,Children who met 1 or more medical health risks from 4 risk components,1,1,Met 1-4 risk criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,312
+MedRisk1more_23,Children who met 1 or more medical health risks from 4 risk components,2,2,No risk,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,312
+behavior_23,"Children who currently have behavioral or conduct problems, age 3- 17 years",1,1,Does not have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,52
+behavior_23,"Children who currently have behavioral or conduct problems, age 3- 17 years",2,2,"Ever told, but does not currently have condition",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,52
+behavior_23,"Children who currently have behavioral or conduct problems, age 3- 17 years",3,3,Currently has condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,52
+behavior_23,"Children who currently have behavioral or conduct problems, age 3- 17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,52
+ADHDSev_23,"Parent-rated severity of child's current ADD/ADHD, age 3-17 years",1,1,Does not currently have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,62
+ADHDSev_23,"Parent-rated severity of child's current ADD/ADHD, age 3-17 years",2,2,"Current condition, rated mild",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,62
+ADHDSev_23,"Parent-rated severity of child's current ADD/ADHD, age 3-17 years",3,3,"Current condition, rated moderate/severe",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,62
+ADHDSev_23,"Parent-rated severity of child's current ADD/ADHD, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,62
+ADHDSevInd_23,"Indicator 2.7a: Parent-rated severity of current ADD/ADHD, age 3-17 years",1,1,Does not currently have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,87
+ADHDSevInd_23,"Indicator 2.7a: Parent-rated severity of current ADD/ADHD, age 3-17 years",2,2,"Current condition, rated mild",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,87
+ADHDSevInd_23,"Indicator 2.7a: Parent-rated severity of current ADD/ADHD, age 3-17 years",3,3,"Current condition, rated moderate or severe",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,87
+ADHDSevInd_23,"Indicator 2.7a: Parent-rated severity of current ADD/ADHD, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,87
+CSHCNExpanded_23,Children who meet the expanded criteria for special health care needs,1,1,Meets expanded CSHCN criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,73
+CSHCNExpanded_23,Children who meet the expanded criteria for special health care needs,2,2,Does not meet expanded CSHCN criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,73
+ADHDBehTreat_23,"Indicator 2.7c: Received behavioral treatment for ADD/ADHD, age 3-17 years",1,1,Currently has condition and received behavioral treatment,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,89
+ADHDBehTreat_23,"Indicator 2.7c: Received behavioral treatment for ADD/ADHD, age 3-17 years",2,2,Currently has condition but did not receive behavioral treatment,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,89
+ADHDBehTreat_23,"Indicator 2.7c: Received behavioral treatment for ADD/ADHD, age 3-17 years",3,3,Does not currently have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,89
+ADHDBehTreat_23,"Indicator 2.7c: Received behavioral treatment for ADD/ADHD, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,89
+ADHDind_23,"Indicator 2.7: Children who currently have Attention Deficit Disorder (ADD) or Attention-Deficit Hyperactivity Disorder (ADHD), age 3-17 years",1,1,Does not currently have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,86
+ADHDind_23,"Indicator 2.7: Children who currently have Attention Deficit Disorder (ADD) or Attention-Deficit Hyperactivity Disorder (ADHD), age 3-17 years",2,2,"Ever told, but does not currently have condition",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,86
+ADHDind_23,"Indicator 2.7: Children who currently have Attention Deficit Disorder (ADD) or Attention-Deficit Hyperactivity Disorder (ADHD), age 3-17 years",3,3,Currently has condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,86
+ADHDind_23,"Indicator 2.7: Children who currently have Attention Deficit Disorder (ADD) or Attention-Deficit Hyperactivity Disorder (ADHD), age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,86
+ADHD_23,"Children who currently have Attention Deficit Disorder (ADD) or Attention-Deficit Hyperactivity Disorder (ADHD), age 3-17 years",1,1,Does not have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,53
+ADHD_23,"Children who currently have Attention Deficit Disorder (ADD) or Attention-Deficit Hyperactivity Disorder (ADHD), age 3-17 years",2,2,"Ever told, but does not currently have condition",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,53
+ADHD_23,"Children who currently have Attention Deficit Disorder (ADD) or Attention-Deficit Hyperactivity Disorder (ADHD), age 3-17 years",3,3,Currently has condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,53
+ADHD_23,"Children who currently have Attention Deficit Disorder (ADD) or Attention-Deficit Hyperactivity Disorder (ADHD), age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,53
+ADHDMed_23,"Indicator 2.7b: Children currently taking medication for ADD/ADHD, age 3-17 years",1,1,Currently has condition and taking medication,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,88
+ADHDMed_23,"Indicator 2.7b: Children currently taking medication for ADD/ADHD, age 3-17 years",2,2,Currently has condition but not taking medication,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,88
+ADHDMed_23,"Indicator 2.7b: Children currently taking medication for ADD/ADHD, age 3-17 years",3,3,Does not currently have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,88
+ADHDMed_23,"Indicator 2.7b: Children currently taking medication for ADD/ADHD, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,88
+angry_23,Parent felt angry with child during the past month,1,1,Never,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,278
+angry_23,Parent felt angry with child during the past month,2,2,Rarely,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,278
+angry_23,Parent felt angry with child during the past month,3,3,Sometimes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,278
+angry_23,Parent felt angry with child during the past month,4,4,Usually or always,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,278
+angry_23,Parent felt angry with child during the past month,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,278
+DailyAct_23,Indicator 1.12: Children whose health conditions consistently and often greatly affect their daily activities during the past 12 months among children who have any condition,0,0,Do not have any health conditions,not_applicable,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,75
+DailyAct_23,Indicator 1.12: Children whose health conditions consistently and often greatly affect their daily activities during the past 12 months among children who have any condition,1,1,Daily activities never affected,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,75
+DailyAct_23,Indicator 1.12: Children whose health conditions consistently and often greatly affect their daily activities during the past 12 months among children who have any condition,2,2,Daily activities moderately affected some of time,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,75
+DailyAct_23,Indicator 1.12: Children whose health conditions consistently and often greatly affect their daily activities during the past 12 months among children who have any condition,3,3,"Daily activities consistently affected, often a great deal",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,75
+DailyAct_23,Indicator 1.12: Children whose health conditions consistently and often greatly affect their daily activities during the past 12 months among children who have any condition,99,99,Missing to both items,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,75
+BehavSev_23,"Parent-rated severity of child's current behavioral or conduct problems, age 3-17 years",1,1,Does not currently have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,60
+BehavSev_23,"Parent-rated severity of child's current behavioral or conduct problems, age 3-17 years",2,2,"Current condition, rated mild",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,60
+BehavSev_23,"Parent-rated severity of child's current behavioral or conduct problems, age 3-17 years",3,3,"Current condition, rated moderate/severe",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,60
+BehavSev_23,"Parent-rated severity of child's current behavioral or conduct problems, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,60
+MentHCare_23,"Indicator 4.4: Children who received needed treatment or counseling from a mental health professional during the past 12 months, age 3-17 years",1,1,"Yes, received mental health care",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,126
+MentHCare_23,"Indicator 4.4: Children who received needed treatment or counseling from a mental health professional during the past 12 months, age 3-17 years",2,2,"No, but needed to see a mental health professional",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,126
+MentHCare_23,"Indicator 4.4: Children who received needed treatment or counseling from a mental health professional during the past 12 months, age 3-17 years",3,3,"No, and did not need to see a mental health professional",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,126
+MentHCare_23,"Indicator 4.4: Children who received needed treatment or counseling from a mental health professional during the past 12 months, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,126
+cntdiff,Number of functional difficulties reported from list of 12 different difficulties asked in the survey,0,10,Number of functional difficulties,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,66
+cntdiff,Number of functional difficulties reported from list of 12 different difficulties asked in the survey,99,99,"Missing to all items (assigned in the syntax, no printed label)",nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,66
+Diff2more_23,Indicator 1.10: Number of functional difficulties reported from a list of 12 difficulties,0,0,Does not have any difficulties,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,67
+Diff2more_23,Indicator 1.10: Number of functional difficulties reported from a list of 12 difficulties,1,1,One functional difficulty,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,67
+Diff2more_23,Indicator 1.10: Number of functional difficulties reported from a list of 12 difficulties,2,2,Two or more functional difficulties,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,67
+Diff2more_23,Indicator 1.10: Number of functional difficulties reported from a list of 12 difficulties,99,99,Missing to all,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,67
+serve_23,Children qualifying on the CSHCN Screener for elevated use of services criteria,1,1,Yes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,69
+serve_23,Children qualifying on the CSHCN Screener for elevated use of services criteria,2,2,No,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,69
+TOTCSHCN,Count of Children with Special Health Care Needs in Household,0,4,Number of children,valid,Census 2023 NSCH Topical Variable List,71
+AnxietSev_23,"Parent-rated severity of child's current anxiety, age 3-17 years",1,1,Does not currently have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,60
+AnxietSev_23,"Parent-rated severity of child's current anxiety, age 3-17 years",2,2,"Current condition, rated mild",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,60
+AnxietSev_23,"Parent-rated severity of child's current anxiety, age 3-17 years",3,3,"Current condition, rated moderate/severe",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,60
+AnxietSev_23,"Parent-rated severity of child's current anxiety, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,60
+ParCoping_23,Indicator 6.16: Coping with day-to-day demands of raising children,1,1,Very well,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,280
+ParCoping_23,Indicator 6.16: Coping with day-to-day demands of raising children,2,2,Somewhat well,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,280
+ParCoping_23,Indicator 6.16: Coping with day-to-day demands of raising children,3,3,Not very well or Not very well at all,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,280
+ParCoping_23,Indicator 6.16: Coping with day-to-day demands of raising children,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,280
+anxiety_23,"Children who currently have anxiety problems, age 3-17 years",1,1,Does not have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,51
+anxiety_23,"Children who currently have anxiety problems, age 3-17 years",2,2,"Ever told, but does not currently have condition",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,51
+anxiety_23,"Children who currently have anxiety problems, age 3-17 years",3,3,Currently has condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,51
+anxiety_23,"Children who currently have anxiety problems, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,51
+MedEmotion_23,"Indicator 2.9: Children who are taking medication for ADD/ADHD, ASD, difficulties with emotions, concentration, or behavior, age 3-17 years",1,1,Yes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,96
+MedEmotion_23,"Indicator 2.9: Children who are taking medication for ADD/ADHD, ASD, difficulties with emotions, concentration, or behavior, age 3-17 years",2,2,No,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,96
+MedEmotion_23,"Indicator 2.9: Children who are taking medication for ADD/ADHD, ASD, difficulties with emotions, concentration, or behavior, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,96
+ParAggrav_23,Indicator 6.14: Children whose parents who felt stress from parenting during the past month,1,1,Parent usually/always feels aggravation from parenting,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,278
+ParAggrav_23,Indicator 6.14: Children whose parents who felt stress from parenting during the past month,2,2,Parent seldom feels aggravation from parenting,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,278
+ParAggrav_23,Indicator 6.14: Children whose parents who felt stress from parenting during the past month,99,99,Missing to all 3 items,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,278
+RelHlthRiskct_23,Number of relational health risks- among children who have at least 2 valid responses from 4 items,0,0,No risk,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+RelHlthRiskct_23,Number of relational health risks- among children who have at least 2 valid responses from 4 items,1,1,1 risk,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+RelHlthRiskct_23,Number of relational health risks- among children who have at least 2 valid responses from 4 items,2,2,2 risks,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+RelHlthRiskct_23,Number of relational health risks- among children who have at least 2 valid responses from 4 items,3,3,3 risks,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+RelHlthRiskct_23,Number of relational health risks- among children who have at least 2 valid responses from 4 items,4,4,4 risks,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+RelHlthRiskct_23,Number of relational health risks- among children who have at least 2 valid responses from 4 items,99,99,Missing to more than 2 items,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+RelHlthRisk2more_23,"Children who experience 2 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",1,1,No risks,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+RelHlthRisk2more_23,"Children who experience 2 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",2,2,1 risks,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+RelHlthRisk2more_23,"Children who experience 2 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",3,3,2-4 risks,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+RelHlthRisk2more_23,"Children who experience 2 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",99,99,Missing to more than 2 items,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+LearnSev_23,"Parent-rated severity of child's current learning disability, age 3-17 years",1,1,Does not currently have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,62
+LearnSev_23,"Parent-rated severity of child's current learning disability, age 3-17 years",2,2,"Current condition, rated mild",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,62
+LearnSev_23,"Parent-rated severity of child's current learning disability, age 3-17 years",3,3,"Current condition, rated moderate/severe",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,62
+LearnSev_23,"Parent-rated severity of child's current learning disability, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,62
+learning_23,"Children who currently have a learning disability, age 3-17 years",1,1,Does not have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,53
+learning_23,"Children who currently have a learning disability, age 3-17 years",2,2,"Ever told, but does not currently have condition",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,53
+learning_23,"Children who currently have a learning disability, age 3-17 years",3,3,Currently has condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,53
+learning_23,"Children who currently have a learning disability, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,53
+frustrated_23,Indicator 4.20: Family often frustrated in efforts to get services for their children during the past 12 months,1,1,Never frustrated,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,191
+frustrated_23,Indicator 4.20: Family often frustrated in efforts to get services for their children during the past 12 months,2,2,Sometimes frustrated,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,191
+frustrated_23,Indicator 4.20: Family often frustrated in efforts to get services for their children during the past 12 months,3,3,Always or usually frustrated,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,191
+frustrated_23,Indicator 4.20: Family often frustrated in efforts to get services for their children during the past 12 months,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,191
+hopeful_23,Family members stay hopeful even in difficult times when the family faces problems,1,1,All of the time,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,266
+hopeful_23,Family members stay hopeful even in difficult times when the family faces problems,2,2,Most of the time,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,266
+hopeful_23,Family members stay hopeful even in difficult times when the family faces problems,3,3,Some/None of the time,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,266
+hopeful_23,Family members stay hopeful even in difficult times when the family faces problems,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,266
+SpEdAge_23,"Indicator 5.1a: Age started special education or early intervention plan, age 1-17 years",0,0,Never received the services,not_applicable,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,194
+SpEdAge_23,"Indicator 5.1a: Age started special education or early intervention plan, age 1-17 years",1,1,At age less than 3 years old,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,194
+SpEdAge_23,"Indicator 5.1a: Age started special education or early intervention plan, age 1-17 years",2,2,At age 3-5 years old,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,194
+SpEdAge_23,"Indicator 5.1a: Age started special education or early intervention plan, age 1-17 years",3,3,At age 6-17 years old,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,194
+SpEdAge_23,"Indicator 5.1a: Age started special education or early intervention plan, age 1-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,194
+DevDelay_23,"Children who currently have developmental delay, age 3-17 years",1,1,Does not have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,52
+DevDelay_23,"Children who currently have developmental delay, age 3-17 years",2,2,"Ever told, but does not currently have condition",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,52
+DevDelay_23,"Children who currently have developmental delay, age 3-17 years",3,3,Currently has condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,52
+DevDelay_23,"Children who currently have developmental delay, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,52
+SpEducPln_23,"Indicator 5.1: Children currently receive a special education or early intervention plan, age 1-17 years",1,1,Yes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,193
+SpEducPln_23,"Indicator 5.1: Children currently receive a special education or early intervention plan, age 1-17 years",2,2,No,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,193
+SpEducPln_23,"Indicator 5.1: Children currently receive a special education or early intervention plan, age 1-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,193
+strengths_23,Family members know we have strengths to draw on when the family faces problems,1,1,All of the time,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,266
+strengths_23,Family members know we have strengths to draw on when the family faces problems,2,2,Most of the time,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,266
+strengths_23,Family members know we have strengths to draw on when the family faces problems,3,3,Some/None of the time,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,266
+strengths_23,Family members know we have strengths to draw on when the family faces problems,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,266
+MotherMH_23,Indicator 6.2: Mental health status of child's mother,1,1,Excellent or very good,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,245
+MotherMH_23,Indicator 6.2: Mental health status of child's mother,2,2,Good,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,245
+MotherMH_23,Indicator 6.2: Mental health status of child's mother,3,3,Fair or poor,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,245
+MotherMH_23,Indicator 6.2: Mental health status of child's mother,95,95,No mother reported in the household as a primary caregiver of the child,skip,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,245
+MotherMH_23,Indicator 6.2: Mental health status of child's mother,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,245
+TOTNONSHCN,Count of Children without Special Health Care Needs in Household,0,4,Number of children,valid,Census 2023 NSCH Topical Variable List,71
+therapy_23,Children qualifying on the CSHCN Screener specialized therapy criteria,1,1,Yes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,69
+therapy_23,Children qualifying on the CSHCN Screener specialized therapy criteria,2,2,No,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,69
+ACEct_23,"Number of adverse childhood experiences, of 10 asked about",0,0,No adverse childhood experiences,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,271
+ACEct_23,"Number of adverse childhood experiences, of 10 asked about",99,99,Missing to all 10 items,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,271
+ACEct_23,"Number of adverse childhood experiences, of 10 asked about",1,10,Number of adverse childhood experiences,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,271
+DevDelSev_23,"Parent-rated severity of child's developmental delay, age 3-17 years",1,1,Does not currently have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,61
+DevDelSev_23,"Parent-rated severity of child's developmental delay, age 3-17 years",2,2,"Current condition, rated mild",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,61
+DevDelSev_23,"Parent-rated severity of child's developmental delay, age 3-17 years",3,3,"Current condition, rated moderate/severe",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,61
+DevDelSev_23,"Parent-rated severity of child's developmental delay, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,61
+func_23,Children qualifying on the CSHCN Screener functional limitations criteria,1,1,Yes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,69
+func_23,Children qualifying on the CSHCN Screener functional limitations criteria,2,2,No,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,69
+SpSerAge_23,"Indicator 4.11a: Age start receiving special services to meet child's developmental needs such as speech, occupational or behavioral therapy",0,0,Never received the services,not_applicable,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,141
+SpSerAge_23,"Indicator 4.11a: Age start receiving special services to meet child's developmental needs such as speech, occupational or behavioral therapy",1,1,At age less than 3 years old,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,141
+SpSerAge_23,"Indicator 4.11a: Age start receiving special services to meet child's developmental needs such as speech, occupational or behavioral therapy",2,2,At age 3-5 years old,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,141
+SpSerAge_23,"Indicator 4.11a: Age start receiving special services to meet child's developmental needs such as speech, occupational or behavioral therapy",3,3,At age 6-17 years old,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,141
+SpSerAge_23,"Indicator 4.11a: Age start receiving special services to meet child's developmental needs such as speech, occupational or behavioral therapy",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,141
+rxmeds_23,Children qualifying on the CSHCN Screener prescription medication criteria,1,1,Yes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,69
+rxmeds_23,Children qualifying on the CSHCN Screener prescription medication criteria,2,2,No,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,69
+WrkToSolve_23,Family members work together to solve the problem when the family faces problems,1,1,All of the time,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,266
+WrkToSolve_23,Family members work together to solve the problem when the family faces problems,2,2,Most of the time,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,266
+WrkToSolve_23,Family members work together to solve the problem when the family faces problems,3,3,Some/None of the time,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,266
+WrkToSolve_23,Family members work together to solve the problem when the family faces problems,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,266
+MotherHSt_23,Indicator 6.3: Overall physical and mental health status of children's mothers,1,1,Physical & mental health BOTH excellent or very good,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,250
+MotherHSt_23,Indicator 6.3: Overall physical and mental health status of children's mothers,2,2,One or both of physical & mental health are NOT excellent/very good,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,250
+MotherHSt_23,Indicator 6.3: Overall physical and mental health status of children's mothers,95,95,No mother reported in the household as a primary caregiver of the child,skip,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,250
+MotherHSt_23,Indicator 6.3: Overall physical and mental health status of children's mothers,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,250
+SpecServ_23,"Indicator 4.11: Children currently receive special services to meet child's developmental needs such as speech, occupational or behavioral therapy",1,1,Yes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,140
+SpecServ_23,"Indicator 4.11: Children currently receive special services to meet child's developmental needs such as speech, occupational or behavioral therapy",2,2,No,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,140
+SpecServ_23,"Indicator 4.11: Children currently receive special services to meet child's developmental needs such as speech, occupational or behavioral therapy",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,140
+ACE2more_23,"Indicator 6.13: Children experienced two or more adverse childhood experiences, of 10 items asked about",1,1,No adverse childhood experiences,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,271
+ACE2more_23,"Indicator 6.13: Children experienced two or more adverse childhood experiences, of 10 items asked about",2,2,Experienced 1 adverse childhood experience,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,271
+ACE2more_23,"Indicator 6.13: Children experienced two or more adverse childhood experiences, of 10 items asked about",3,3,Experienced 2 or more adverse childhood experiences,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,271
+ACE2more_23,"Indicator 6.13: Children experienced two or more adverse childhood experiences, of 10 items asked about",99,99,Missing to all 10 items,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,271
+depress_23,"Children who currently have depression, age 3-17 years",1,1,Does not have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,51
+depress_23,"Children who currently have depression, age 3-17 years",2,2,"Ever told, but does not currently have condition",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,51
+depress_23,"Children who currently have depression, age 3-17 years",3,3,Currently has condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,51
+depress_23,"Children who currently have depression, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,51
+DepresSev_23,"Parent-rated severity of child's current depression, age 3-17 years",1,1,Does not currently have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,60
+DepresSev_23,"Parent-rated severity of child's current depression, age 3-17 years",2,2,"Current condition, rated mild",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,60
+DepresSev_23,"Parent-rated severity of child's current depression, age 3-17 years",3,3,"Current condition, rated moderate/severe",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,60
+DepresSev_23,"Parent-rated severity of child's current depression, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,60
+CtFamRes_23,Count of all of time and most of time responses,0,4,Number of items answered all or most of the time,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,266
+CtFamRes_23,Count of all of time and most of time responses,99,99,"Missing to all items (assigned in the syntax, no printed label)",nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,266
+TalkAbout_23,Family members talk together about what to do when the family faces problems,1,1,All of the time,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,265
+TalkAbout_23,Family members talk together about what to do when the family faces problems,2,2,Most of the time,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,265
+TalkAbout_23,Family members talk together about what to do when the family faces problems,3,3,Some/None of the time,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,265
+TalkAbout_23,Family members talk together about what to do when the family faces problems,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,265
+FamResilience_23,Indicator 6.12: Family flourishing composite measure,1,1,All or most of the time to 0-1 items,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,267
+FamResilience_23,Indicator 6.12: Family flourishing composite measure,2,2,All or most of the time to 2-3 items,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,267
+FamResilience_23,Indicator 6.12: Family flourishing composite measure,3,3,All or most of the time to all 4 items,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,267
+FamResilience_23,Indicator 6.12: Family flourishing composite measure,99,99,Missing to all 4 items,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,267
+TeethCond_23,"Indicator 1.2: Overall condition of children's teeth, age 1-17 years",1,1,Excellent or very good,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,19
+TeethCond_23,"Indicator 1.2: Overall condition of children's teeth, age 1-17 years",2,2,Good,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,19
+TeethCond_23,"Indicator 1.2: Overall condition of children's teeth, age 1-17 years",3,3,Fair or poor,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,19
+TeethCond_23,"Indicator 1.2: Overall condition of children's teeth, age 1-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,19
+RelHlthRisk1more_23,"Children who experience 1 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",1,1,1-4 risks,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+RelHlthRisk1more_23,"Children who experience 1 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",2,2,No risks,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+RelHlthRisk1more_23,"Children who experience 1 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",99,99,Missing to more than 2 items,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,321
+FatherMH_23,Indicator 6.2a: Mental health status of child's father,1,1,Excellent or very good,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,247
+FatherMH_23,Indicator 6.2a: Mental health status of child's father,2,2,Good,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,247
+FatherMH_23,Indicator 6.2a: Mental health status of child's father,3,3,Fair or poor,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,247
+FatherMH_23,Indicator 6.2a: Mental health status of child's father,95,95,No father reported in the household as a primary caregiver of the child,skip,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,247
+FatherMH_23,Indicator 6.2a: Mental health status of child's father,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,247
+ASDSevInd_23,"Indicator 2.8a: Parent-rated severity of current autism or autism spectrum disorder, age 3-17 years",1,1,Does not currently have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,91
+ASDSevInd_23,"Indicator 2.8a: Parent-rated severity of current autism or autism spectrum disorder, age 3-17 years",2,2,"Current condition, rated mild",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,91
+ASDSevInd_23,"Indicator 2.8a: Parent-rated severity of current autism or autism spectrum disorder, age 3-17 years",3,3,"Current condition, rated moderate or severe",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,91
+ASDSevInd_23,"Indicator 2.8a: Parent-rated severity of current autism or autism spectrum disorder, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,91
+AutismSev_23,"Parent-rated severity of child's current Autism/ASD, age 3-17 years",1,1,Does not currently have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,62
+AutismSev_23,"Parent-rated severity of child's current Autism/ASD, age 3-17 years",2,2,"Current condition, rated mild",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,62
+AutismSev_23,"Parent-rated severity of child's current Autism/ASD, age 3-17 years",3,3,"Current condition, rated moderate/severe",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,62
+AutismSev_23,"Parent-rated severity of child's current Autism/ASD, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,62
+nomACE2more_23,"NOM: Percent of children, ages 0 through 17, who have experienced 2 or more Adverse Childhood Experiences",1,1,Experienced 2 or more adverse childhood experiences,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,490
+nomACE2more_23,"NOM: Percent of children, ages 0 through 17, who have experienced 2 or more Adverse Childhood Experiences",2,2,Experienced 0-1 adverse childhood experience,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,490
+nomACE2more_23,"NOM: Percent of children, ages 0 through 17, who have experienced 2 or more Adverse Childhood Experiences",99,99,Missing to all 10 items,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,490
+SocRiskct_23,"Count of social health risks - 4 components, - at least 2 valid responses from 4 items",0,0,No risk,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,315
+SocRiskct_23,"Count of social health risks - 4 components, - at least 2 valid responses from 4 items",1,1,Met 1 risk criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,315
+SocRiskct_23,"Count of social health risks - 4 components, - at least 2 valid responses from 4 items",2,2,Met 2 risk criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,315
+SocRiskct_23,"Count of social health risks - 4 components, - at least 2 valid responses from 4 items",3,3,Met 3 risk criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,315
+SocRiskct_23,"Count of social health risks - 4 components, - at least 2 valid responses from 4 items",4,4,Met 4 risk criteria,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,315
+SocRiskct_23,"Count of social health risks - 4 components, - at least 2 valid responses from 4 items",99,99,Missing to more than 2 items,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,315
+ASDBehTreat_23,"Indicator 2.8c: Received behavioral treatment for autism, ASD, Asperger's Disorder or PDD, age 3-17 years",1,1,Currently has condition and received behavioral treatment,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,93
+ASDBehTreat_23,"Indicator 2.8c: Received behavioral treatment for autism, ASD, Asperger's Disorder or PDD, age 3-17 years",2,2,Currently has condition but did not receive behavioral treatment,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,93
+ASDBehTreat_23,"Indicator 2.8c: Received behavioral treatment for autism, ASD, Asperger's Disorder or PDD, age 3-17 years",3,3,Does not currently have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,93
+ASDBehTreat_23,"Indicator 2.8c: Received behavioral treatment for autism, ASD, Asperger's Disorder or PDD, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,93
+ASDMed_23,"Indicator 2.8b: Children currently taking medication for autism, ASD, Asperger's Disorder or PDD, age 3-17 years",1,1,Currently has condition and taking medication,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,92
+ASDMed_23,"Indicator 2.8b: Children currently taking medication for autism, ASD, Asperger's Disorder or PDD, age 3-17 years",2,2,Currently has condition but not taking medication,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,92
+ASDMed_23,"Indicator 2.8b: Children currently taking medication for autism, ASD, Asperger's Disorder or PDD, age 3-17 years",3,3,Does not currently have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,92
+ASDMed_23,"Indicator 2.8b: Children currently taking medication for autism, ASD, Asperger's Disorder or PDD, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,92
+AutismInd_23,"Indicator 2.8: Children who currently have autism or autism spectrum disorder including Asperger's Disorder, pervasive developmental disorder, age 3-17 years",1,1,Does not have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,90
+AutismInd_23,"Indicator 2.8: Children who currently have autism or autism spectrum disorder including Asperger's Disorder, pervasive developmental disorder, age 3-17 years",2,2,"Ever told, but does not currently have condition",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,90
+AutismInd_23,"Indicator 2.8: Children who currently have autism or autism spectrum disorder including Asperger's Disorder, pervasive developmental disorder, age 3-17 years",3,3,Currently has condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,90
+AutismInd_23,"Indicator 2.8: Children who currently have autism or autism spectrum disorder including Asperger's Disorder, pervasive developmental disorder, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,90
+autism_23,"Children who currently have autism or autism spectrum disorder including Asperger's Disorder, pervasive developmental disorder, age 3-17 years",1,1,Does not have condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,53
+autism_23,"Children who currently have autism or autism spectrum disorder including Asperger's Disorder, pervasive developmental disorder, age 3-17 years",2,2,"Ever told, but does not currently have condition",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,53
+autism_23,"Children who currently have autism or autism spectrum disorder including Asperger's Disorder, pervasive developmental disorder, age 3-17 years",3,3,Currently has condition,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,53
+autism_23,"Children who currently have autism or autism spectrum disorder including Asperger's Disorder, pervasive developmental disorder, age 3-17 years",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,53
+CareCoor_23,"Indicator 4.12e: Medical Home Component: Effective care coordination, all children",0,0,Did not need care coordination,not_applicable,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,147
+CareCoor_23,"Indicator 4.12e: Medical Home Component: Effective care coordination, all children",1,1,Received needed care coordination,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,147
+CareCoor_23,"Indicator 4.12e: Medical Home Component: Effective care coordination, all children",2,2,Did not receive needed care coordination,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,147
+CareCoor_23,"Indicator 4.12e: Medical Home Component: Effective care coordination, all children",99,99,Missing to all,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,147
+npmCareCoorR_23,"NPM: Percent of children, ages 0 through 17, who receive needed care coordination",0,0,Did not need care coordination,not_applicable,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,415
+npmCareCoorR_23,"NPM: Percent of children, ages 0 through 17, who receive needed care coordination",1,1,Received needed care coordination,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,415
+npmCareCoorR_23,"NPM: Percent of children, ages 0 through 17, who receive needed care coordination",2,2,Did not receive needed care coordination,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,415
+npmCareCoorR_23,"NPM: Percent of children, ages 0 through 17, who receive needed care coordination",99,99,Missing to all,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,415
+CareCoorR_23,"Indicator 4.12e: Medical Home Component: Effective care coordination, among who needed",0,0,Did not need care coordination,not_applicable,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,157
+CareCoorR_23,"Indicator 4.12e: Medical Home Component: Effective care coordination, among who needed",1,1,Received all needed components of care coordination,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,157
+CareCoorR_23,"Indicator 4.12e: Medical Home Component: Effective care coordination, among who needed",2,2,Did not receive needed care coordination,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,157
+CareCoorR_23,"Indicator 4.12e: Medical Home Component: Effective care coordination, among who needed",99,99,Missing to any,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,157
+BedTime_23,Indicator 6.24: Go to bed at the same time on weeknights,1,1,Always,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,286
+BedTime_23,Indicator 6.24: Go to bed at the same time on weeknights,2,2,Usually,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,286
+BedTime_23,Indicator 6.24: Go to bed at the same time on weeknights,3,3,Sometimes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,286
+BedTime_23,Indicator 6.24: Go to bed at the same time on weeknights,4,4,Rarely or never,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,286
+BedTime_23,Indicator 6.24: Go to bed at the same time on weeknights,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,286
+SocRisk2more_23,"Children who experience 2 or more social health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",1,1,No risks,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,315
+SocRisk2more_23,"Children who experience 2 or more social health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",2,2,1 risk,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,315
+SocRisk2more_23,"Children who experience 2 or more social health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",3,3,2-4 risks,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,315
+SocRisk2more_23,"Children who experience 2 or more social health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",99,99,Missing to more than 2 items,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,315
+ChHlthSt_23,Indicator 1.1: Children's overall health status,1,1,Excellent or very good,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,18
+ChHlthSt_23,Indicator 1.1: Children's overall health status,2,2,Good,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,18
+ChHlthSt_23,Indicator 1.1: Children's overall health status,3,3,Fair or poor,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,18
+ChHlthSt_23,Indicator 1.1: Children's overall health status,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,18
+ASDDrType_23,"Indicator 2.8e: Type of doctor or other health care provider who was the first to tell that this child had autism, ASD, Asperger's Disorder or PDD, age 3-17 years",1,1,Primary Care Provider,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,95
+ASDDrType_23,"Indicator 2.8e: Type of doctor or other health care provider who was the first to tell that this child had autism, ASD, Asperger's Disorder or PDD, age 3-17 years",2,2,Specialist,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,95
+ASDDrType_23,"Indicator 2.8e: Type of doctor or other health care provider who was the first to tell that this child had autism, ASD, Asperger's Disorder or PDD, age 3-17 years",3,3,Psychologist/Counselor (school or non-school),valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,95
+ASDDrType_23,"Indicator 2.8e: Type of doctor or other health care provider who was the first to tell that this child had autism, ASD, Asperger's Disorder or PDD, age 3-17 years",4,4,Psychiatrist,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,95
+ASDDrType_23,"Indicator 2.8e: Type of doctor or other health care provider who was the first to tell that this child had autism, ASD, Asperger's Disorder or PDD, age 3-17 years",5,5,Other health care provider,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,95
+ASDDrType_23,"Indicator 2.8e: Type of doctor or other health care provider who was the first to tell that this child had autism, ASD, Asperger's Disorder or PDD, age 3-17 years",96,96,Never told that child has ASD,skip,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,95
+ASDDrType_23,"Indicator 2.8e: Type of doctor or other health care provider who was the first to tell that this child had autism, ASD, Asperger's Disorder or PDD, age 3-17 years",99,99,Don't Know/Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,95
+nomChHlthSt_23,"NOM: Percent of children, ages 0 through 17, in excellent or very good health",1,1,Excellent or very good,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,455
+nomChHlthSt_23,"NOM: Percent of children, ages 0 through 17, in excellent or very good health",2,2,"Good, fair or poor",valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,455
+nomChHlthSt_23,"NOM: Percent of children, ages 0 through 17, in excellent or very good health",99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,455
+ACE6ctHH_23,Number of household-based adverse childhood experiences based on 6 household items,0,0,No adverse childhood experiences,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,274
+ACE6ctHH_23,Number of household-based adverse childhood experiences based on 6 household items,99,99,Missing to all 6 items,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,274
+ACE6ctHH_23,Number of household-based adverse childhood experiences based on 6 household items,1,6,Number of household-based adverse childhood experiences,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,274
+RaiseConc_23,Doctors made it easy for parents to raise concerns or disagree with recommendations,0,0,No decisions needed,not_applicable,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,164
+RaiseConc_23,Doctors made it easy for parents to raise concerns or disagree with recommendations,1,1,Always,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,164
+RaiseConc_23,Doctors made it easy for parents to raise concerns or disagree with recommendations,2,2,Usually,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,164
+RaiseConc_23,Doctors made it easy for parents to raise concerns or disagree with recommendations,3,3,Never/Sometimes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,164
+RaiseConc_23,Doctors made it easy for parents to raise concerns or disagree with recommendations,95,95,Did not have a health care visit,skip,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,164
+RaiseConc_23,Doctors made it easy for parents to raise concerns or disagree with recommendations,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,164
+BestChoice_23,Doctors worked with parents to decide together health care/treatment options,0,0,No decisions needed,not_applicable,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,164
+BestChoice_23,Doctors worked with parents to decide together health care/treatment options,1,1,Always,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,164
+BestChoice_23,Doctors worked with parents to decide together health care/treatment options,2,2,Usually,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,164
+BestChoice_23,Doctors worked with parents to decide together health care/treatment options,3,3,Never/Sometimes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,164
+BestChoice_23,Doctors worked with parents to decide together health care/treatment options,95,95,Did not have a health care visit,skip,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,164
+BestChoice_23,Doctors worked with parents to decide together health care/treatment options,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,164
+DiscussOpt_23,Doctors discussed range of health care/treatment options,0,0,No decisions needed,not_applicable,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,163
+DiscussOpt_23,Doctors discussed range of health care/treatment options,1,1,Always,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,163
+DiscussOpt_23,Doctors discussed range of health care/treatment options,2,2,Usually,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,163
+DiscussOpt_23,Doctors discussed range of health care/treatment options,3,3,Never/Sometimes,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,163
+DiscussOpt_23,Doctors discussed range of health care/treatment options,95,95,Did not have a health care visit,skip,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,164
+DiscussOpt_23,Doctors discussed range of health care/treatment options,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,163
+FatherHSt_23,Indicator 6.3a: Overall physical and mental health status of children's fathers,1,1,Physical & mental health BOTH excellent or very good,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,253
+FatherHSt_23,Indicator 6.3a: Overall physical and mental health status of children's fathers,2,2,One or both of physical & mental health are NOT excellent/very good,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,253
+FatherHSt_23,Indicator 6.3a: Overall physical and mental health status of children's fathers,95,95,No father reported in the household as a primary caregiver of the child,skip,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,253
+FatherHSt_23,Indicator 6.3a: Overall physical and mental health status of children's fathers,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,253
+ACE2more6HH_23,Children experienced one or more household-based adverse childhood experiences,1,1,No household-based adverse childhood experiences,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,274
+ACE2more6HH_23,Children experienced one or more household-based adverse childhood experiences,2,2,Experienced 1 household-based ACE,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,274
+ACE2more6HH_23,Children experienced one or more household-based adverse childhood experiences,3,3,Experienced 2 or more household-based ACEs,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,274
+ACE2more6HH_23,Children experienced one or more household-based adverse childhood experiences,99,99,Missing to all 6 items,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,274
+DrCommR_23,Satisfaction with communication among child's doctor and other health care providers,0,0,Did not see more than one health care provider,not_applicable,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,158
+DrCommR_23,Satisfaction with communication among child's doctor and other health care providers,1,1,Very satisfied,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,158
+DrCommR_23,Satisfaction with communication among child's doctor and other health care providers,2,2,Somewhat satisfied,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,158
+DrCommR_23,Satisfaction with communication among child's doctor and other health care providers,3,3,Somewhat dissatisfied or very dissatisfied,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,158
+DrCommR_23,Satisfaction with communication among child's doctor and other health care providers,99,99,Missing,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,158
+SocRisk1more_23,"Children who experience 1 or more social health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",1,1,1-4 risks,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,316
+SocRisk1more_23,"Children who experience 1 or more social health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",2,2,No risks,valid,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,316
+SocRisk1more_23,"Children who experience 1 or more social health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",99,99,Missing to more than 2 items,nonresponse,CAHMI/DRC 2023 NSCH SPSS Codebook v1.1,316
