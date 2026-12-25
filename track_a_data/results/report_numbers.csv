@@ -1,4 +1,5 @@
 name,printed,file,field
+sha256_start,36bf8bfc0fc0,data_quality.json,file.sha256
 children,"32,934",data_quality.json,file.rows
 columns,155,data_quality.json,file.columns
 features,131,data_quality.json,file.features
@@ -8,7 +9,7 @@ aged_6_to_17,"33,638",data_quality.json,published_sample_flow.aged_6_to_17
 without_valid_target,704,data_quality.json,published_sample_flow.removed_without_valid_answers
 candidates,150,data_quality.json,published_selection.candidate_predictors
 selection_children,"23,053",data_quality.json,published_selection.children_used
-python,3.11.0,run_info.json,versions.python
+python,3.11,run_info.json,versions.python
 scikit_learn,1.9.1,run_info.json,versions.scikit-learn
 pandas,3.1.2,run_info.json,versions.pandas
 numpy,2.4.6,run_info.json,versions.numpy
@@ -56,6 +57,7 @@ fold_sd_low,0.003,strategy_effects_context.json,fold_sd_auc.LogReg
 fold_sd_high,0.004,strategy_effects_context.json,fold_sd_auc.kNN
 LogReg_S0_S1_auc,0.0061,strategy_effects_summary.csv,contrast=S0_to_S1 classifier=LogReg mean_delta_auc
 LogReg_S0_S1_ca,0.0052,strategy_effects_summary.csv,contrast=S0_to_S1 classifier=LogReg mean_delta_ca
+LogReg_S0_S1_ca_464,0.007,strategy_effects.csv,contrast=S0_to_S1 classifier=LogReg seed=464 delta_ca
 LogReg_S0_S1_children,171,strategy_effects_summary.csv,contrast=S0_to_S1 classifier=LogReg mean_delta_children
 kNN_S0_S1_auc,0.0053,strategy_effects_summary.csv,contrast=S0_to_S1 classifier=kNN mean_delta_auc
 kNN_S0_S1_ca,0.0062,strategy_effects_summary.csv,contrast=S0_to_S1 classifier=kNN mean_delta_ca
@@ -68,3 +70,9 @@ largest_na_ca,0.0015,strategy_effects_context.json,largest_na_delta_ca
 gap_S0,0.0044,classifier_gap.csv,strategy=S0 mean_gap_auc
 gap_S1,0.0020,classifier_gap.csv,strategy=S1 mean_gap_auc
 gap_S2,0.0016,classifier_gap.csv,strategy=S2 mean_gap_auc
+stress_loss_low,0.0066,stress_mcar20.csv,strategy=S0 classifier=LogReg mean_delta_auc
+stress_loss_high,0.0152,stress_mcar20.csv,strategy=S1 classifier=kNN mean_delta_auc
+stress_LogReg_S3_auc,0.0061,stress_effects_summary.csv,contrast=S1_to_S3 classifier=LogReg mean_delta_auc
+stress_HistGB_S3_auc,0.0074,stress_effects_summary.csv,contrast=S1_to_S3 classifier=HistGB mean_delta_auc
+stress_kNN_S3_ca,0.0115,stress_effects_summary.csv,contrast=S1_to_S3 classifier=kNN mean_delta_ca
+stress_kNN_S2_ca,0.0192,stress_effects_summary.csv,contrast=S1_to_S2 classifier=kNN mean_delta_ca
