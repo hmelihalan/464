@@ -1,0 +1,158 @@
+"""C2: k-means, approximate Ward and GMM for k = 2-6 under every strategy (decision D10).
+
+The target is never read here. Clusters are numbered by size, 0 is the largest.
+"""
+from concurrent.futures import ProcessPoolExecutor
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from sklearn.cluster import AgglomerativeClustering, KMeans
+from sklearn.metrics import calinski_harabasz_score, davies_bouldin_score, silhouette_score
+from sklearn.mixture import GaussianMixture
+from sklearn.neighbors import NearestCentroid
+from threadpoolctl import threadpool_limits
+
+from flourish import STRATEGIES
+from flourish.plotstyle import STRATEGY_COLORS, save_fig
+from track_c_clustering.code import RESULTS
+from track_c_clustering.code.representation import SEED, load_features, one_blob, represent
+
+ALGORITHMS = {"kmeans": "k-means", "ward": "Approximate Ward", "gmm": "GMM"}
+KS = range(2, 7)
+SAVED_KS = (2, 3, 4)
+WARD_ROWS = 8000
+SILHOUETTE_ROWS = 5000
+MIN_SHARE = 0.05
+# +1: higher is better, -1: lower is better
+METRICS = {"silhouette": 1, "davies_bouldin": -1, "calinski_harabasz": 1}
+METRIC_NAMES = {"silhouette": "Silhouette (higher is better)", "davies_bouldin": "Davies-Bouldin (lower is better)",
+                "calinski_harabasz": "Calinski-Harabasz (higher is better)"}
+
+
+def fixed_rows(n, size):
+    """Return the same random rows for every strategy, algorithm and k."""
+    return np.sort(np.random.default_rng(SEED).choice(n, size=size, replace=False))
+
+
+def by_size(labels):
+    """Renumber the clusters from largest to smallest."""
+    order = np.argsort(-np.bincount(labels), kind="stable")
+    rank = np.empty(len(order), dtype=int)
+    rank[order] = np.arange(len(order))
+    return rank[labels]
+
+
+def cluster(scores, algorithm, k):
+    """Return one label per row and a quality note about the fit."""
+    if algorithm == "kmeans":
+        model = KMeans(n_clusters=k, n_init=10, random_state=SEED).fit(scores)
+        return by_size(model.labels_), {"iterations": model.n_iter_}
+    if algorithm == "gmm":
+        model = GaussianMixture(k, covariance_type="full", n_init=3, random_state=SEED).fit(scores)
+        certainty = model.predict_proba(scores).max(axis=1)
+        return by_size(model.predict(scores)), {
+            "iterations": model.n_iter_, "converged": model.converged_, "sure_share": (certainty >= 0.9).mean()}
+    rows = fixed_rows(len(scores), WARD_ROWS)
+    sample_labels = AgglomerativeClustering(n_clusters=k, linkage="ward").fit_predict(scores[rows])
+    labels = NearestCentroid().fit(scores[rows], sample_labels).predict(scores)
+    agreement = (labels[rows] == sample_labels).mean()
+    labels[rows] = sample_labels  # the sample keeps its real Ward labels
+    return by_size(labels), {"centroid_agreement": agreement}
+
+
+def choose_k(metrics):
+    """Return the vote of the three metrics for every strategy and algorithm.
+
+    Only solutions whose smallest cluster holds at least 5% of the children can
+    get a vote. chosen_k is empty if no k gets two of the three votes.
+    """
+    rows = []
+    for (strategy, algorithm), part in metrics.groupby(["strategy", "algorithm"], sort=False):
+        smallest = part["sizes"].map(lambda text: min(map(int, text.split("/")))) / part["n"]
+        allowed = part[smallest >= MIN_SHARE].set_index("k")
+        votes = {name: int((sign * allowed[name]).idxmax()) for name, sign in METRICS.items()}
+        counts = pd.Series(votes).value_counts()
+        rows.append(dict(strategy=strategy, algorithm=algorithm,
+                         excluded_k="/".join(map(str, part.loc[smallest < MIN_SHARE, "k"])),
+                         **{f"vote_{name}": k for name, k in votes.items()},
+                         chosen_k=counts.index[0] if counts.iloc[0] >= 2 else None))
+    return pd.DataFrame(rows).astype({"chosen_k": "Int64"})
+
+
+def draw(metrics):
+    fig, axes = plt.subplots(3, 3, figsize=(8.5, 7), sharex=True, sharey="row", layout="constrained")
+    for row, (metric, title) in zip(axes, METRIC_NAMES.items()):
+        for ax, (algorithm, name) in zip(row, ALGORITHMS.items()):
+            for strategy, marker in zip(STRATEGIES, "osD^"):
+                part = metrics[metrics["strategy"].eq(strategy) & metrics["algorithm"].eq(algorithm)]
+                ax.plot(part["k"], part[metric], color=STRATEGY_COLORS[strategy], marker=marker, markersize=5,
+                        linewidth=1.6, label=strategy)
+            ax.grid(axis="y")
+            ax.set_xticks(KS)
+            if metric == "silhouette":
+                ax.set_title(name, loc="left")
+            if metric == "calinski_harabasz":
+                ax.set_xlabel("Number of clusters (k)")
+        row[0].set_ylabel(title.replace(" (", "\n("))
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside upper right", ncols=4)
+    save_fig(fig, "c", "fig08_cluster_metrics")
+    plt.close(fig)
+
+
+def run_strategy(strategy):
+    """Return the metrics, fit notes, saved labels and one-group reference of one strategy."""
+    with threadpool_limits(limits=2):
+        X, _ = load_features()
+        scores, _, _ = represent(X, strategy)
+        sample = fixed_rows(len(X), SILHOUETTE_ROWS)
+        rows, fits, saved = [], [], {}
+        for algorithm in ALGORITHMS:
+            for k in KS:
+                labels, note = cluster(scores, algorithm, k)
+                sizes = np.bincount(labels, minlength=k)
+                if sizes.sum() != len(X) or (sizes == 0).any():
+                    raise ValueError(f"{strategy} {algorithm} k={k}: sizes {sizes}")
+                key = dict(strategy=strategy, algorithm=algorithm, k=k)
+                rows.append(key | dict(sizes="/".join(map(str, sizes)),
+                                       silhouette=silhouette_score(scores[sample], labels[sample]),
+                                       davies_bouldin=davies_bouldin_score(scores, labels),
+                                       calinski_harabasz=calinski_harabasz_score(scores, labels)))
+                fits.append(key | note)
+                if k in SAVED_KS:
+                    saved[f"{strategy}_{algorithm}_k{k}"] = labels
+        # What k-means with k = 2 scores when there is only one Gaussian group.
+        blob = one_blob(scores)
+        labels, _ = cluster(blob, "kmeans", 2)
+        reference = dict(strategy=strategy, silhouette_one_blob=silhouette_score(blob[sample], labels[sample]),
+                         davies_bouldin_one_blob=davies_bouldin_score(blob, labels),
+                         calinski_harabasz_one_blob=calinski_harabasz_score(blob, labels))
+    return rows, fits, saved, reference
+
+
+def main():
+    _, child_id = load_features()
+    with ProcessPoolExecutor(max_workers=len(STRATEGIES)) as pool:
+        parts = list(pool.map(run_strategy, STRATEGIES))
+    rows = [row for part in parts for row in part[0]]
+    fits = [fit for part in parts for fit in part[1]]
+    saved = {"child_id": child_id} | {name: labels for part in parts for name, labels in part[2].items()}
+    reference = pd.DataFrame([part[3] for part in parts])
+    reference.to_csv(RESULTS / "cluster_one_blob.csv", index=False)
+    metrics = pd.DataFrame(rows)
+    metrics.to_csv(RESULTS / "cluster_metrics.csv", index=False)
+    pd.DataFrame(fits).to_csv(RESULTS / "cluster_fit_notes.csv", index=False)
+    pd.DataFrame(saved).to_csv(RESULTS / "cluster_labels.csv.gz", index=False,
+                               compression={"method": "gzip", "mtime": 0})
+    choice = choose_k(metrics.assign(n=len(child_id)))
+    choice.to_csv(RESULTS / "cluster_choice.csv", index=False)
+    draw(metrics)
+    print(metrics.round(3).to_string(index=False))
+    print(pd.DataFrame(fits).round(3).to_string(index=False))
+    print(choice.to_string(index=False))
+    print(reference.round(3).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
