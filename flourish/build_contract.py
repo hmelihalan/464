@@ -54,7 +54,7 @@ def main() -> None:
     }
     CONTRACT.mkdir(exist_ok=True)
     for name, table in tables.items():
-        table.to_csv(CONTRACT / name, index=False, encoding="utf-8", lineterminator="\n")
+        table.to_csv(CONTRACT / name, index=False, encoding="utf-8")
         print(f"Wrote {len(table)} rows to contract/{name}")
 
 

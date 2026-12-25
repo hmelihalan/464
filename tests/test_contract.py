@@ -6,6 +6,7 @@ the file is absent. See README.md for its expected location.
 
 import csv
 import json
+import os
 import shutil
 import statistics
 import subprocess
@@ -22,9 +23,9 @@ from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.linear_model import LogisticRegression, RidgeClassifier
 from sklearn.utils.estimator_checks import check_estimator
 
-from build_strict_feature_manifest import DATA, build
-from flourish import CONTRACT, ROOT, oof, plotstyle, run_info, validate
-from flourish.build_contract import make_folds
+import map_strict_values
+from build_strict_feature_manifest import DATA
+from flourish import CONTRACT, ROOT, build_contract, oof, plotstyle, run_info, validate
 from flourish.data import COUNT_FEATURES, FEATURES, load_folds, load_xy
 from flourish.metrics import fold_metrics
 from flourish.oof import oof_predict
@@ -112,10 +113,16 @@ def test_folds_are_stratified(strict_xy):
 
 
 @needs_strict
-def test_contract_files_can_be_rebuilt(strict_xy):
-    committed = pd.read_csv(CONTRACT / "feature_manifest.csv", dtype=str, keep_default_na=False)
-    assert build().astype(str).to_dict("list") == committed.to_dict("list")
-    assert make_folds(strict_xy[1], seed=464).tolist() == load_folds().tolist()
+def test_build_contract_reproduces_the_committed_tables(tmp_path, monkeypatch):
+    map_strict_values.main(DATA, tmp_path / "mapping")
+    monkeypatch.setattr(build_contract, "DESCRIPTIONS", tmp_path / "mapping/column_summary.csv")
+    monkeypatch.setattr(build_contract, "CONTRACT", tmp_path / "contract")
+    build_contract.main()
+    for name in ("feature_manifest.csv", "folds_seed464.csv", "feature_labels.csv"):
+        rebuilt = tmp_path / "contract" / name
+        assert rebuilt.read_text(encoding="utf-8") == (CONTRACT / name).read_text(encoding="utf-8")
+        # Git checks out this line ending, so a rebuild does not show up in git status.
+        assert rebuilt.read_bytes().endswith(os.linesep.encode())
 
 
 @needs_strict
