@@ -10,6 +10,7 @@ import os
 import shutil
 import statistics
 import subprocess
+import sys
 import time
 
 import matplotlib
@@ -381,7 +382,7 @@ def write_complete_outputs(root):
     save([(name, name in not_features, "x", "") for name in not_features + absent_items],
          "column in_file reason representative", f"{A}/results/exclusions.csv")
     save([(contrast, classifier, seed, delta, 0.0)
-          for contrast, delta in {"S0-S1": 0.01, "S1-S2": 0.01, "S1-S3": 0.02}.items()
+          for contrast, delta in {"S0_to_S1": 0.01, "S1_to_S2": 0.01, "S1_to_S3": 0.02}.items()
           for classifier in ("LogReg", "HistGB", "kNN") for seed in (464, 465, 466, 467, 468)],
          "contrast classifier seed delta_auc delta_ca", f"{A}/results/strategy_effects.csv")
 
@@ -495,6 +496,66 @@ def test_validate_reports_bad_tables(project, track, path, rows):
     assert code == 1 and f"{path}: file is missing" in output
 
 
+def test_validate_accepts_eleven_algorithms_without_svm(project):
+    root, run = project
+    path = root / B / "results/fold_metrics.csv"
+    complete = pd.read_csv(path)
+    svm = complete["algorithm"].eq("SVM-RBF")
+
+    complete[~svm].to_csv(path, index=False)
+    code, output = run("--track", "b")
+    assert code == 0, output
+
+    complete[~svm | complete["fold"].ne(4)].to_csv(path, index=False)
+    code, output = run("--track", "b")
+    assert code == 1 and "fold_metrics.csv: 4 expected rows are missing" in output
+
+    complete[complete["algorithm"].ne("MLP")].to_csv(path, index=False)
+    code, output = run("--track", "b")
+    assert code == 1 and "fold_metrics.csv: 20 expected rows are missing" in output
+
+
+@pytest.mark.parametrize("track, path, column, value, message", [
+    ("a", f"{A}/results/data_dictionary.csv", "label_en", None, "label_en has 1 empty cell"),
+    ("a", f"{A}/results/strategy_effects.csv", "delta_auc", None, "delta_auc has 1 empty cell"),
+    ("a", f"{A}/results/strategy_effects.csv", "delta_ca", "0,01", "delta_ca has values that are not numbers"),
+    ("b", f"{B}/results/fold_metrics.csv", "auc", "nan", "auc has values that are not numbers"),
+    ("b", f"{B}/results/oof_logreg.csv.gz", "y_score", None, "y_score has 1 empty cell"),
+    ("c", f"{C}/results/cluster_metrics.csv", "silhouette", "x", "silhouette has values that are not numbers"),
+    ("c", f"{C}/results/cluster_labels.csv.gz", "S2_ward_k3", None, "S2_ward_k3 has 1 empty cell"),
+    ("c", f"{C}/results/e3_membership.csv", "always_wrong", 2, "always_wrong has values other than 0 and 1"),
+])
+def test_validate_reports_cells_without_a_usable_value(project, track, path, column, value, message):
+    root, run = project
+    edit_table(root / path, lambda table: table.assign(
+        **{column: table[column].astype(object).where(table.index > 0, value)}))
+    code, output = run("--track", track)
+    assert code == 1 and f"{path}: {message}" in output
+
+
+def test_validate_does_not_take_the_text_na_for_an_empty_cell(project):
+    root, run = project
+    edit_table(root / A / "results/data_dictionary.csv", lambda table: table.assign(valid_codes="NA"))
+    code, output = run("--track", "a")
+    assert code == 0, output
+
+
+def test_validate_reports_always_wrong_that_does_not_follow_from_the_errors(project):
+    root, run = project
+    edit_table(root / C / "results/e3_membership.csv", lambda table: table.assign(
+        always_wrong=table["always_wrong"].mask(table.index == 0, 1 - table["always_wrong"])))
+    code, output = run("--track", "c")
+    assert code == 1 and "always_wrong differs from the four err_ columns for 1 child" in output
+
+
+@pytest.mark.parametrize("text", ["", "[]", "{}", '{"versions": null}'])
+def test_validate_reports_a_broken_run_info(project, text):
+    root, run = project
+    (root / B / "results/run_info.json").write_text(text, encoding="utf-8")
+    code, output = run("--track", "b")
+    assert code == 1 and "run_info.json: cannot be read" in output
+
+
 @pytest.mark.parametrize("field, value", [
     ("data_sha256", "0" * 64), ("contract_version", "2"), ("scikit-learn", "1.8.0"),
 ])
@@ -524,19 +585,17 @@ def test_validate_reports_another_data_file(project):
     assert code == 1 and "nsch_2023_ml_ready_strict.csv: SHA-256" in output
 
 
-def test_validate_reports_a_changed_contract(project):
+@pytest.mark.parametrize("name, change", [
+    ("folds_seed464.csv", lambda folds: folds.iloc[:1978]),  # size of the first extract
+    ("folds_seed464.csv", lambda folds: folds.assign(fold=folds["fold"].sample(frac=1, random_state=0).to_numpy())),
+    ("feature_manifest.csv", lambda manifest: manifest.assign(zero_code_rule="none")),
+    ("feature_labels.csv", lambda labels: labels.assign(label_en="Same label")),
+])
+def test_validate_reports_a_changed_contract(project, name, change):
     root, run = project
-    edit_table(root / "contract/folds_seed464.csv", lambda folds: folds.iloc[:1978])  # size of the first extract
-    edit_table(root / "contract/feature_manifest.csv", lambda manifest: manifest.assign(
-        proposed_action=manifest["proposed_action"].mask(manifest["column"].eq("flourishing_all4"), "include_candidate")))
-    edit_table(root / "contract/feature_labels.csv", lambda labels: labels.assign(
-        label_en=labels["label_en"].mask(labels["column"].eq("K8Q31"))))
-    code, output = run("--contract")
-    assert code == 1
-    assert "folds_seed464.csv: expected 32934 rows, found 1978" in output
-    assert "feature_manifest.csv: expected 131 features, found 132" in output
-    assert "feature_manifest.csv: not allowed as features: ['flourishing_all4']" in output
-    assert "feature_labels.csv: no label for ['K8Q31']" in output
+    edit_table(root / "contract" / name, change)
+    code, output = run("--track", "b")
+    assert code == 1 and f"contract/{name}: SHA-256" in output
 
 
 def disagree(count):
@@ -560,10 +619,7 @@ def test_validate_allows_33_different_predictions_but_not_34(project):
 @pytest.mark.parametrize("path, change, message", [
     (f"{A}/results/strategy_effects.csv",
      lambda table: table.assign(delta_auc=table["delta_auc"].mask(table.index == 0, 0.012)),
-     "S0-S1 with LogReg"),
-    (f"{A}/results/strategy_effects.csv",
-     lambda table: table.assign(delta_auc=table["delta_auc"].mask(table.index == 0)),
-     "S0-S1 with LogReg"),
+     "S0_to_S1 with LogReg"),
     (f"{C}/results/e3_membership.csv",
      lambda table: table.assign(always_wrong=table["always_wrong"].where(table.index > 3000, 0)),
      "wrong under all four strategies"),
@@ -593,6 +649,20 @@ def test_validate_all_reports_missing_figures_and_personal_paths(project):
     assert "no file starts with fig02b" in output and "no file starts with table09" in output
     assert "fig02a" not in output
     assert f"{B}/code/run_all.py:2" in output
+
+
+def test_validate_lists_every_problem_on_a_console_with_few_characters(project):
+    root = project[0]
+    shutil.copytree(ROOT / "flourish", root / "flourish", ignore=shutil.ignore_patterns("__pycache__"))
+    for name in ("build_strict_feature_manifest.py", "special_code_policy.py"):
+        shutil.copy(ROOT / name, root)
+    edit_table(root / A / "results/strategy_effects.csv", lambda table: table.assign(
+        contrast=table["contrast"].replace("S0_to_S1", "S0\u2192S1")))
+    done = subprocess.run([sys.executable, "-m", "flourish.validate", "--track", "a"], cwd=root,
+                          capture_output=True, env=os.environ | {"PYTHONIOENCODING": "cp1254"})
+    assert done.returncode == 1
+    assert b"S0\\u2192S1" in done.stdout
+    assert done.stdout.decode("cp1254").splitlines()[-1].endswith("problem(s) found"), done.stderr
 
 
 def test_save_fig_writes_a_300_dpi_png_for_the_track(tmp_path, monkeypatch):

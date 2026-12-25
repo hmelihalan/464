@@ -16,11 +16,13 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 from itertools import product
 from pathlib import Path
 from typing import NamedTuple
 
 import pandas as pd
+from pandas.api.types import is_numeric_dtype
 
 from build_strict_feature_manifest import DATA, EXPECTED_SHA256
 from flourish import CONTRACT_VERSION, ROOT, STRATEGIES, TRACK_DIRS
@@ -31,12 +33,17 @@ class Table(NamedTuple):
     columns: str
     key: dict = {}  # allowed values per key column; every combination occurs once
     binary: str = ""  # columns that hold only 0 and 1
+    numbers: str = ""  # columns that hold only numbers
 
 
+# SHA-256 with LF line endings. A contract change replaces these values.
+CONTRACT_SHA256 = {
+    "feature_manifest.csv": "5d19a023efccc05b0ae7ea575160fc2f64df73b6273a37e2bc1bc2aff094af7e",
+    "folds_seed464.csv": "78158a28f4d06c534c9c2469d1e1d25b6b14089085b87684851526bb70d1467d",
+    "feature_labels.csv": "40f72389f8b48c90559ca2acbe8ab263170ce15f713688c7d6b5fb02e0c42301",
+}
 CHILDREN = range(32_934)
-FOLD_SIZES = {0: 6587, 1: 6587, 2: 6587, 3: 6587, 4: 6586}
 TARGET_ITEMS = {"K6Q71_R", "K7Q84_R", "K7Q85_R", "K7Q82_R", "K7Q83_R"}
-NEVER_FEATURES = TARGET_ITEMS | {"flourishing_all4", "child_id", "FWC", "STRATUM", "FIPSST"}
 LIBRARY_VERSIONS = {"numpy": "2.4.6", "pandas": "3.1.2", "scikit-learn": "1.9.1", "scipy": "1.17.1"}
 ALGORITHMS = (
     "LogReg", "LDA", "GaussianNB", "kNN", "DecisionTree", "RandomForest",
@@ -44,39 +51,33 @@ ALGORITHMS = (
 )
 CLUSTERERS = ("kmeans", "ward", "gmm")
 CLUSTER_LABELS = " ".join(f"{s}_{name}_k{k}" for s, name, k in product(STRATEGIES, CLUSTERERS, (2, 3, 4)))
+MAY_BE_EMPTY = {"representative", "special_codes", "source_page", "error_type", "e3_cluster"}
 
-CONTRACT_TABLES = {
-    "feature_manifest.csv": Table(
-        155,
-        "position column description_tr semantic_type proposed_action representative reason zero_code_rule "
-        "observed_zero_rows observed_95_rows observed_96_rows observed_99_rows type_evidence type_source "
-        "code_meaning_reference review_state",
-    ),
-    "folds_seed464.csv": Table(32_934, "child_id fold", {"child_id": CHILDREN}),
-    "feature_labels.csv": Table(155, "column label_en"),
-}
 TRACK_TABLES = {
     "a": {
         "data_dictionary.csv": Table(
-            155, "column label_en role semantic_type valid_codes special_codes na_share source source_page"),
+            155, "column label_en role semantic_type valid_codes special_codes na_share source source_page",
+            numbers="na_share"),
         "exclusions.csv": Table(29, "column in_file reason representative"),
         "strategy_effects.csv": Table(
             45, "contrast classifier seed delta_auc delta_ca",
-            {"contrast": ("S0-S1", "S1-S2", "S1-S3"), "classifier": ("LogReg", "HistGB", "kNN"),
-             "seed": range(464, 469)}),
+            {"contrast": ("S0_to_S1", "S1_to_S2", "S1_to_S3"), "classifier": ("LogReg", "HistGB", "kNN"),
+             "seed": range(464, 469)}, numbers="delta_auc delta_ca"),
     },
     "b": {
         "fold_metrics.csv": Table(
             240, "strategy algorithm fold tn fp fn tp ca f1 precision recall gps auc fit_seconds",
-            {"strategy": STRATEGIES, "algorithm": ALGORITHMS, "fold": range(5)}),
+            {"strategy": STRATEGIES, "algorithm": ALGORITHMS, "fold": range(5)},
+            numbers="tn fp fn tp ca f1 precision recall gps auc fit_seconds"),
         "oof_logreg.csv.gz": Table(
             131_736, "strategy child_id fold y_true y_score y_pred",
-            {"strategy": STRATEGIES, "child_id": CHILDREN}, "y_true y_pred"),
+            {"strategy": STRATEGIES, "child_id": CHILDREN}, "y_true y_pred", "y_score"),
     },
     "c": {
         "cluster_metrics.csv": Table(
             60, "strategy algorithm k sizes silhouette davies_bouldin calinski_harabasz",
-            {"strategy": STRATEGIES, "algorithm": CLUSTERERS, "k": range(2, 7)}),
+            {"strategy": STRATEGIES, "algorithm": CLUSTERERS, "k": range(2, 7)},
+            numbers="silhouette davies_bouldin calinski_harabasz"),
         "cluster_labels.csv.gz": Table(32_934, f"child_id {CLUSTER_LABELS}", {"child_id": CHILDREN}),
         "e3_membership.csv": Table(
             32_934, "child_id y_true err_S0 err_S1 err_S2 err_S3 always_wrong error_type e3_cluster",
@@ -94,7 +95,7 @@ PERSONAL_PATH = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]|/(?:home|Users)/\w")
 def read_table(root: Path, path: str, table: Table, errors: list[str]) -> pd.DataFrame | None:
     """Return the table at root/path, or None after adding its problems to errors."""
     try:
-        frame = pd.read_csv(root / path)
+        frame = pd.read_csv(root / path, keep_default_na=False, na_values=[""])
     except FileNotFoundError:
         errors.append(f"{path}: file is missing")
         return None
@@ -107,6 +108,13 @@ def read_table(root: Path, path: str, table: Table, errors: list[str]) -> pd.Dat
     if absent or unknown:
         errors.append(f"{path}: missing columns {absent}, unexpected columns {unknown}")
         return None
+
+    algorithms = table.key.get("algorithm", ())
+    if "SVM-RBF" in algorithms and not frame["algorithm"].eq("SVM-RBF").any():
+        # The plan lets track b leave SVM-RBF out if it does not finish in time.
+        others = [name for name in algorithms if name != "SVM-RBF"]
+        rows = table.rows // len(algorithms) * len(others)
+        table = table._replace(rows=rows, key=table.key | {"algorithm": others})
 
     problems = []
     if len(frame) != table.rows:
@@ -121,9 +129,15 @@ def read_table(root: Path, path: str, table: Table, errors: list[str]) -> pd.Dat
                             f"for example {absent[0]}")
         if unknown:
             problems.append(f"{len(unknown)} rows have an unexpected {' / '.join(table.key)}, for example {unknown[0]}")
+    for name, empty in frame[[name for name in columns if name not in MAY_BE_EMPTY]].isna().sum().items():
+        if empty:
+            problems.append(f"{name} has {empty} empty {'cell' if empty == 1 else 'cells'}")
     for name in table.binary.split():
         if not frame[name].isin([0, 1]).all():
             problems.append(f"{name} has values other than 0 and 1")
+    for name in table.numbers.split():
+        if not is_numeric_dtype(frame[name]):
+            problems.append(f"{name} has values that are not numbers")
     errors.extend(f"{path}: {problem}" for problem in problems)
     return None if problems else frame
 
@@ -139,36 +153,20 @@ def check_data_file(root: Path, errors: list[str]) -> None:
 
 
 def check_contract(root: Path, errors: list[str]) -> dict[str, pd.DataFrame]:
-    """Check the tables in contract/ and return the usable ones.
-
-    They are compared by content. A hash of the file would change with the
-    line endings that Git writes on Windows.
-    """
-    tables = {name: read_table(root, f"contract/{name}", table, errors) for name, table in CONTRACT_TABLES.items()}
-    manifest = tables["feature_manifest.csv"]
-    folds = tables["folds_seed464.csv"]
-    labels = tables["feature_labels.csv"]
-    if manifest is not None:
-        features = manifest[manifest["proposed_action"].eq("include_candidate")]
-        counts = int(features["semantic_type"].eq("documented_count").sum())
-        banned = sorted(NEVER_FEATURES & set(features["column"]))
-        if len(features) != 131:
-            errors.append(f"contract/feature_manifest.csv: expected 131 features, found {len(features)}")
-        if counts != 11:
-            errors.append(f"contract/feature_manifest.csv: expected 11 count features, found {counts}")
-        if banned:
-            errors.append(f"contract/feature_manifest.csv: not allowed as features: {banned}")
-    if folds is not None:
-        sizes = folds["fold"].value_counts().sort_index().to_dict()
-        if sizes != FOLD_SIZES:
-            errors.append(f"contract/folds_seed464.csv: fold sizes are {sizes}, expected {FOLD_SIZES}")
-    if labels is not None:
-        unlabelled = labels.loc[labels["label_en"].isna(), "column"].tolist()
-        if unlabelled:
-            errors.append(f"contract/feature_labels.csv: no label for {unlabelled}")
-        if manifest is not None and labels["column"].tolist() != manifest["column"].tolist():
-            errors.append("contract/feature_labels.csv: columns differ from feature_manifest.csv")
-    return {name: table for name, table in tables.items() if table is not None}
+    """Check the tables in contract/ and return the unchanged ones."""
+    tables = {}
+    for name, expected in CONTRACT_SHA256.items():
+        path = root / "contract" / name
+        if not path.is_file():
+            errors.append(f"contract/{name}: file is missing")
+            continue
+        # Git writes CRLF on Windows, so the line endings must not count.
+        digest = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        if digest == expected:
+            tables[name] = pd.read_csv(path)
+        else:
+            errors.append(f"contract/{name}: SHA-256 is {digest}, contract version {CONTRACT_VERSION} says {expected}")
+    return tables
 
 
 def check_track(root: Path, track: str, manifest: pd.DataFrame | None, errors: list[str]) -> dict[str, pd.DataFrame]:
@@ -176,12 +174,12 @@ def check_track(root: Path, track: str, manifest: pd.DataFrame | None, errors: l
     folder = f"{TRACK_DIRS[track]}/results"
     try:
         info = json.loads((root / folder / "run_info.json").read_text(encoding="utf-8"))
+        found = info | info["versions"]
     except FileNotFoundError:
         errors.append(f"{folder}/run_info.json: file is missing")
-    except ValueError as error:
-        errors.append(f"{folder}/run_info.json: cannot be read: {error}")
+    except (ValueError, TypeError, KeyError) as error:
+        errors.append(f"{folder}/run_info.json: cannot be read: {error!r}")
     else:
-        found = info | info.get("versions", {})
         expected = {"data_sha256": EXPECTED_SHA256, "contract_version": CONTRACT_VERSION} | LIBRARY_VERSIONS
         for field, value in expected.items():
             if found.get(field) != value:
@@ -196,6 +194,12 @@ def check_track(root: Path, track: str, manifest: pd.DataFrame | None, errors: l
                               "exclusions.csv": TARGET_ITEMS | set(not_features)}.items():
             expected_tables[name] = expected_tables[name]._replace(key={"column": columns})
     tables = {name: read_table(root, f"{folder}/{name}", table, errors) for name, table in expected_tables.items()}
+    e3 = tables.get("e3_membership.csv")
+    if e3 is not None:
+        different = int(e3["always_wrong"].ne(e3.filter(like="err_").all(axis=1)).sum())
+        if different:
+            errors.append(f"{folder}/e3_membership.csv: always_wrong differs from the four err_ columns "
+                          f"for {different} {'child' if different == 1 else 'children'}")
     return {name: table for name, table in tables.items() if table is not None}
 
 
@@ -221,9 +225,9 @@ def compare_auc(metrics: pd.DataFrame, effects: pd.DataFrame, errors: list[str])
     """The seed 464 differences of track a must follow from the AUC values of track b."""
     auc = metrics.groupby(["strategy", "algorithm"])["auc"].mean()
     for row in effects[effects["seed"].eq(464)].itertuples():
-        first, second = row.contrast.split("-")
+        first, second = row.contrast.split("_to_")
         expected = auc[second, row.classifier] - auc[first, row.classifier]
-        if not abs(row.delta_auc - expected) <= 0.001:  # also true for NaN
+        if abs(row.delta_auc - expected) > 0.001:
             errors.append(f"{row.contrast} with {row.classifier}: the AUC difference is {row.delta_auc:.4f} "
                           f"in track a and {expected:.4f} in track b")
 
@@ -232,8 +236,8 @@ def compare_tracks(root: Path, tables: dict[str, pd.DataFrame], errors: list[str
     """Run the remaining checks of section 9.1.
 
     The data hash, contract version and library versions are compared with the
-    contract in check_track. The 131 features without the target are checked in
-    check_contract; no output table shows which features a track really used.
+    contract in check_track. check_contract compares the feature list and the
+    folds; no output table shows which features a track really used.
     """
     for compare, names in [
         (compare_predictions, ("oof_logreg.csv.gz", "e3_membership.csv", "folds_seed464.csv")),
@@ -284,4 +288,6 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
 
 
 if __name__ == "__main__":
+    # A console code page may lack a character that a table contains.
+    sys.stdout.reconfigure(errors="backslashreplace")
     raise SystemExit(main())
