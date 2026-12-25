@@ -53,7 +53,8 @@ def cluster(scores, algorithm, k, seed=SEED):
         certainty = model.predict_proba(scores).max(axis=1)
         return by_size(model.predict(scores)), {
             "iterations": model.n_iter_, "converged": model.converged_, "sure_share": (certainty >= 0.9).mean()}
-    rows = fixed_rows(len(scores), WARD_ROWS, seed)
+    # Up to WARD_ROWS rows, Ward uses all of them and nothing is approximated.
+    rows = fixed_rows(len(scores), min(len(scores), WARD_ROWS), seed)
     sample_labels = AgglomerativeClustering(n_clusters=k, linkage="ward").fit_predict(scores[rows])
     labels = NearestCentroid().fit(scores[rows], sample_labels).predict(scores)
     agreement = (labels[rows] == sample_labels).mean()

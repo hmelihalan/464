@@ -2,12 +2,14 @@
 from time import perf_counter
 
 from flourish.run_info import write_run_info
-from track_c_clustering.code import RESULTS, cluster_grid, cluster_profiles, representation, strategy_stability
+from track_c_clustering.code import (RESULTS, cluster_grid, cluster_profiles, error_profiles, representation,
+                                     shared_errors, strategy_stability)
 
 
 def main():
     RESULTS.mkdir(parents=True, exist_ok=True)
-    for step in (representation, cluster_grid, strategy_stability, cluster_profiles):
+    for step in (representation, cluster_grid, strategy_stability, cluster_profiles,
+                 shared_errors, error_profiles):
         start = perf_counter()
         step.main()
         print(f"{step.__name__}: {perf_counter() - start:.1f}s", flush=True)
