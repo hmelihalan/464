@@ -89,8 +89,6 @@ def main():
     members["error_type"] = kind.where(members["always_wrong"].eq(1))
     members["e3_cluster"] = pd.NA  # C6 fills this column
     members.to_csv(RESULTS / "e3_membership.csv", index=False)
-    pd.DataFrame({"child_id": first["child_id"]} | {s: part["y_score"] for s, part in predictions.items()}).to_csv(
-        RESULTS / "e3_scores.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
 
     wrong = members[ERRORS].sum(axis=1)
     # How far the predicted probability is from the 0.5 threshold, averaged over the strategies.
