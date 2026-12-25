@@ -2,6 +2,7 @@
 
 --resume keeps the finished pairs in results/grid_progress.csv after an interrupted run.
 Use it only if the classifiers and the contract did not change in between.
+--skip-grid keeps the finished grid and makes only the tables and figures.
 """
 import argparse
 import logging
@@ -52,11 +53,22 @@ def finished_rows(progress):
             for row in part.to_dict("records")]
 
 
+def make_outputs():
+    """Make the tables and figures from the finished grid."""
+    from track_b_classification.code import main_results, strategy_comparison, table_02
+    for step in (table_02, main_results, strategy_comparison):
+        step.main()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--resume", action="store_true", help="run only the missing pairs")
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--skip-grid", action="store_true", help="only make the tables and figures")
     options = parser.parse_args()
+    if options.skip_grid:
+        make_outputs()
+        return
     start = perf_counter()
     PARTS.mkdir(parents=True, exist_ok=True)
     progress = RESULTS / "grid_progress.csv"
@@ -97,6 +109,7 @@ def main():
     write_run_info(RESULTS, seed=464)
     progress.unlink()
     print(f"{len(frame)} folds, {len(pred)} predictions, {perf_counter()-start:.1f}s, failures={failures}")
+    make_outputs()
 
 
 if __name__ == "__main__":

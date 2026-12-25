@@ -142,7 +142,7 @@ def main():
     top = list(table.algorithm[:5])
     parts = {name: load_part(strategy, name, folds) for name in top}
     pd.concat(parts.values(), keys=parts, names=["algorithm"]).reset_index("algorithm").to_csv(
-        RESULTS / "oof_top5.csv.gz", index=False)
+        RESULTS / "oof_top5.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     summary.to_csv(RESULTS / "metrics_summary.csv", index=False)
     write_markdown(REPORT / "table_06_results.md", f"Table 6. Classification results under {strategy}", table,
                    ["algorithm"], [
