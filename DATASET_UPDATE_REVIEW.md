@@ -1,5 +1,7 @@
 # Review of the candidate strict dataset
 
+> **Resolved, 25 December 2026.** The strict file was adopted as the final dataset, and its source and target rule are verified; see [README.md](README.md). The column and code audit requested at the end is in `data/strict_2023/` and `contract/`.
+
 Compared local `nsch_2023_ml_ready_strict (1).csv` (SHA-256 `36bf8bfc0fc020435106f2d718cb7e5262c26fba12827854fd6228042adc4eab`) with the repository's `data/raw/nsch_2023_ml_ready_full.csv`. Both were read as text so response codes were not silently converted.
 
 | Check | Repository extract | Candidate strict extract |

@@ -23,7 +23,7 @@ from special_code_policy import MISSING_CODES, STRUCTURAL_CODES
 
 DEFAULT_INPUT = Path("data/raw/nsch_2023_ml_ready_strict.csv")
 DEFAULT_OUTPUT = Path("data/strict_2023")
-OLD_INVENTORY = Path("data/interim/column_inventory_641.csv")
+COLUMN_DESCRIPTIONS = Path("references/strict_2023_column_descriptions.csv")
 CODE_MEANINGS = Path("references/strict_2023_code_meanings.csv")
 FIELDS = [
     "column", "description", "form", "source_variable", "duplicate_of", "meaning_inherited_from",
@@ -86,7 +86,7 @@ def main(input_path: Path, output_dir: Path) -> None:
 
     duplicates = exact_duplicates(frame)
     duplicate_of = {item["column"]: item["duplicate_of"] for item in duplicates}
-    old_inventory = pd.read_csv(OLD_INVENTORY, dtype="string", keep_default_na=False).set_index("column")
+    old_inventory = pd.read_csv(COLUMN_DESCRIPTIONS, dtype="string", keep_default_na=False).set_index("column")
     groups: dict[str, list[str]] = {}
     for item in duplicates:
         groups.setdefault(item["duplicate_of"], [item["duplicate_of"]]).append(item["column"])

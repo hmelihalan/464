@@ -1,5 +1,7 @@
 # Yaş, form ve atlama kodu tutarlılığı denetimi
 
+> **Arşiv, 25 Aralık 2026.** Bu denetim ilk veri setine (1.978 × 811) aittir ve yeni veriye aktarılamaz. Güncel durum [README.md](README.md) dosyasındadır. Ayrıntı dosyaları ve betiğin okuduğu sütun envanteri Git'ten çıkarıldı. Bu yüzden `audit_form_skip_integrity.py` temiz bir klonda çalışmaz; eski çıktılar `git show ff259e3:<yol>` ile okunabilir.
+
 ## Kullanılan kaynaklar
 
 Bu denetim yalnız proje veri setini (`data/raw/nsch_2023_ml_ready_full.csv` ve birebir kopya sütunları kaldırılmış `data/interim/nsch_2023_unique_columns.csv`) ve Census'un [2023 topical](https://www2.census.gov/programs-surveys/nsch/technical-documentation/codebook/2023-NSCH-Topical-Variable-List.pdf) ile [screener](https://www2.census.gov/programs-surveys/nsch/technical-documentation/codebook/2023-NSCH-Screener-Variable-List.pdf) soru listelerini kullanır. Sonradan sağlanan `.dta` dosyası ve ondan üretilen eşleştirme dosyaları **kullanılmadı**. Ham proje CSV'si, temizlikte kaldırılmış bir önceki sorunun atlama koşulunu değerlendirmek için okunur; değiştirilmez.

@@ -1,5 +1,7 @@
 # NSCH 2023 proje veri seti: ortak inceleme notu
 
+> **Arşiv, 25 Aralık 2026.** Bu belge ilk veri setini (1.978 × 811) anlatır. Proje `nsch_2023_ml_ready_strict.csv` ile yürür. Güncel durum [README.md](README.md), geçerli kararlar [contract/DECISIONS.md](contract/DECISIONS.md) dosyasındadır. Aşağıda adı geçen `data/interim/` dosyaları Git'ten çıkarıldı; `git show ff259e3:<yol>` ile okunabilir.
+
 ## Dosyalar ve kapsam
 
 - Ham dosya: `data/raw/nsch_2023_ml_ready_full.csv`; 1.978 satır × 811 sütun. Ham dosya korunuyor.

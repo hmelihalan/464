@@ -1,5 +1,7 @@
 # RQ2 + E3: PR #1 sonrası çalışma rotası
 
+> **Güncelleme, 25 Aralık 2026.** Bu rotanın yerini [docs/EKIP_CALISMA_PLANI.md](docs/EKIP_CALISMA_PLANI.md) aldı; çelişen yerde plan geçerlidir. Aşağıdaki 1-3. adımlar tamamlandı; pilot olarak LogReg dört stratejide çalıştırıldı ([contract/DECISIONS.md](contract/DECISIONS.md), bölüm 2). Üç strateji yerine dört strateji (S0-S3) kullanılır ve veri giriş noktası `nsch_preprocess.py` değil `flourish/data.py` dosyasıdır. En altta anılan `PROJECT_REVIEW_TR.md` ve `COLUMN_TYPES_ROLES_TR.md` Git'te yoktur.
+
 Durum: 24 Aralık 2026. Bu plan, `nsch_2023_ml_ready_strict.csv` (32.934 kayıt, 155 sütun; SHA-256 `36bf8bfc0fc020435106f2d718cb7e5262c26fba12827854fd6228042adc4eab`) içindir. Eski extract çıktıları yeni deneylerin girdisi değildir. Ekip kararları birlikte inceleyecek.
 
 Uygulama durumu: özellik manifesti donduruldu; 18 tam kopya ve `ASDDrType_23` dışlandı. `prepare_strict_selected.py` 131 özellikli çalışma kopyasını, özel kod NA dönüşümünü ve denetim tablosunu üretiyor. Metadata/hedef aynı değerlerle korunuyor. İmputation ve modelleme henüz yapılmadı.
