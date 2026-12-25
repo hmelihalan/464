@@ -10,6 +10,7 @@ import os
 import shutil
 import statistics
 import subprocess
+import time
 
 import matplotlib
 import numpy as np
@@ -287,6 +288,22 @@ def test_oof_predict_returns_one_prediction_per_child(small_oof):
     assert result["y_true"].tolist() == y.tolist()
     assert ((result["y_score"] > 0.5) == (result["y_pred"] == 1)).all()  # probability of class 1
     assert not hasattr(estimator, "coef_")  # only clones are fitted
+
+
+class SlowPredictor(MatrixRecorder):
+    def fit(self, X, y):
+        time.sleep(0.05)
+        return super().fit(X, y)
+
+    def predict(self, X):
+        time.sleep(0.3)
+        return super().predict(X)
+
+
+def test_fit_seconds_measures_only_the_fit_of_the_classifier(small_oof):
+    seconds = oof_predict("S0", SlowPredictor()).attrs["fit_seconds"]
+    assert len(seconds) == 5
+    assert all(0.04 < value < 0.3 for value in seconds)
 
 
 def test_model_without_predict_proba_is_scored_by_decision_function(small_oof):
