@@ -10,8 +10,9 @@ from track_a_data.code import run_all
 NEEDS = {
     "quality": ["exclusions"],
     "delivery": ["dictionary", "exclusions", "quality"],
-    "numbers": ["dictionary", "quality", "effects", "run_info"],
-    "figures": ["dictionary", "exclusions", "quality", "strategy_summary", "effects", "numbers"],
+    "stress": ["effects"],
+    "numbers": ["dictionary", "quality", "effects", "stress", "run_info"],
+    "figures": ["dictionary", "exclusions", "quality", "strategy_summary", "effects", "stress", "numbers"],
     "report": ["figures", "numbers"],
     "slides": ["figures", "numbers"],
 }
@@ -42,4 +43,4 @@ def test_only_the_fresh_option_repeats_finished_runs(monkeypatch):
     run_all.main()
     assert not any(any(args) for args in options.values())
     run_all.main(fresh=True)
-    assert {name for name, args in options.items() if any(args)} == {"effects", "delivery"}
+    assert {name for name, args in options.items() if any(args)} == {"effects", "stress", "delivery"}

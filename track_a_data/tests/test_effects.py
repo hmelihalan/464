@@ -8,11 +8,10 @@ import pytest
 from flourish import STRATEGIES
 from flourish.metrics import fold_metrics
 from flourish.oof import oof_predict
-from track_a_data.code import common, effects
+from track_a_data.code import common, effects, runs
 
 
 CONTRASTS = ("S0_to_S1", "S1_to_S2", "S1_to_S3")
-SEEDS = range(464, 469)
 
 
 def made_up_metrics(auc):
@@ -20,7 +19,7 @@ def made_up_metrics(auc):
     rows = [
         {"strategy": strategy, "classifier": classifier, "seed": seed, "fold": fold,
          "auc": auc[seed - 464] if strategy == "S1" else 0.8, "ca": 0.7}
-        for strategy, classifier, seed, fold in itertools.product(STRATEGIES, effects.CLASSIFIERS, SEEDS, range(5))
+        for strategy, classifier, seed, fold in itertools.product(STRATEGIES, runs.CLASSIFIERS, runs.SEEDS, range(5))
     ]
     return pd.DataFrame(rows)
 
@@ -33,15 +32,6 @@ def verdict_of(auc):
 @pytest.fixture(scope="module")
 def stored_metrics():
     return pd.read_csv(common.RESULTS / "strategy_fold_metrics.csv")
-
-
-def test_classifiers_are_the_shared_ones():
-    assert {name: str(model) for name, model in effects.CLASSIFIERS.items()} == {
-        "LogReg": "LogisticRegression(C=0.05, max_iter=2000)",
-        "HistGB": "HistGradientBoostingClassifier(learning_rate=0.08, max_iter=150,\n"
-                  "                               random_state=464)",
-        "kNN": "KNeighborsClassifier(n_neighbors=25)",
-    }
 
 
 def test_contrast_is_the_second_strategy_minus_the_first():
@@ -84,17 +74,6 @@ def test_classifier_gap_shows_whether_the_leading_model_changes():
     assert gap["mean_gap_ca"].eq(0).all()
 
 
-def test_finished_runs_are_kept_until_an_input_changes(tmp_path, monkeypatch):
-    calls = []
-    monkeypatch.setattr(effects, "CACHE", tmp_path)
-    monkeypatch.setattr(effects, "evaluate", lambda *cell: calls.append(cell) or [{"fold": 0, "auc": 0.5}])
-    cell = ("S1", "kNN", 464)
-    assert effects.load_or_run(cell, "first") == effects.load_or_run(cell, "first") == [{"fold": 0, "auc": 0.5}]
-    assert calls == [cell]
-    effects.load_or_run(cell, "second")
-    assert calls == [cell, cell]
-
-
 def test_context_summarises_the_missing_value_contrasts_and_the_fold_variation():
     metrics = made_up_metrics([0.81] * 5)
     metrics.loc[metrics["fold"].eq(0), "auc"] += 0.05
@@ -109,7 +88,7 @@ def test_context_summarises_the_missing_value_contrasts_and_the_fold_variation()
 
 
 def test_stored_metrics_cover_every_run(stored_metrics):
-    expected = set(itertools.product(STRATEGIES, effects.CLASSIFIERS, SEEDS, range(5)))
+    expected = set(itertools.product(STRATEGIES, runs.CLASSIFIERS, runs.SEEDS, range(5)))
     found = list(stored_metrics[["strategy", "classifier", "seed", "fold"]].itertuples(index=False, name=None))
     assert len(found) == len(expected) == 300
     assert set(found) == expected
@@ -139,7 +118,7 @@ def test_seed_464_agrees_with_the_values_measured_for_the_contract(stored_metric
 
 @pytest.mark.parametrize("strategy, classifier", [("S0", "LogReg")])
 def test_a_stored_run_can_be_repeated(stored_metrics, strategy, classifier):
-    oof = oof_predict(strategy, effects.CLASSIFIERS[classifier])
+    oof = oof_predict(strategy, runs.CLASSIFIERS[classifier])
     again = [fold_metrics(part["y_true"], part["y_pred"], part["y_score"]) for _, part in oof.groupby("fold")]
     stored = stored_metrics.query("strategy == @strategy and classifier == @classifier and seed == 464")
     assert stored["auc"].tolist() == pytest.approx([row["auc"] for row in again], abs=1e-4)
