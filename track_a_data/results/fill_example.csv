@@ -1,0 +1,7 @@
+strategy,column,written_code,meaning,children
+S0,SpEdAge_23,3,At age 6-17 years old,26552
+S1,SpEdAge_23,3,At age 6-17 years old,26552
+S2,SpEdAge_23,MISSING,"Own level, no answer is written",26552
+S3,SpEdAge_23,1,At age less than 3 years old,3096
+S3,SpEdAge_23,2,At age 3-5 years old,10012
+S3,SpEdAge_23,3,At age 6-17 years old,13444

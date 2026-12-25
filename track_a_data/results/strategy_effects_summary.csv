@@ -1,0 +1,10 @@
+contrast,classifier,mean_delta_auc,sd_delta_auc,seeds_with_same_sign_auc,verdict_auc,mean_delta_ca,sd_delta_ca,seeds_with_same_sign_ca,verdict_ca,mean_delta_children
+S0_to_S1,LogReg,0.00607274,0.00011882,5,effect,0.00519829,0.00133313,5,effect,171
+S0_to_S1,HistGB,-0.00028616,0.0003002,4,no measurable effect,-0.00058902,0.00124472,3,no measurable effect,-19
+S0_to_S1,kNN,-0.00525161,0.0008118,5,effect,-0.00618815,0.00082076,5,effect,-204
+S1_to_S2,LogReg,0.00028974,9.12e-05,5,negligible,0.00095342,0.00081293,4,no measurable effect,31
+S1_to_S2,HistGB,0.00063225,0.00015062,5,negligible,0.00062547,0.00091139,4,no measurable effect,21
+S1_to_S2,kNN,-0.00053789,0.00095616,4,no measurable effect,0.00153034,0.0015292,4,no measurable effect,50
+S1_to_S3,LogReg,-0.00060693,9.252e-05,5,negligible,-0.00035829,0.000523,4,no measurable effect,-12
+S1_to_S3,HistGB,-0.00027935,0.00012514,5,negligible,0.00056472,0.00080182,4,no measurable effect,19
+S1_to_S3,kNN,-0.00080508,0.00051214,5,negligible,0.00059514,0.00068757,4,no measurable effect,20

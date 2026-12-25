@@ -1,0 +1,70 @@
+name,printed,file,field
+children,"32,934",data_quality.json,file.rows
+columns,155,data_quality.json,file.columns
+features,131,data_quality.json,file.features
+excluded,24,data_quality.json,file.other_columns
+survey_records,"55,162",data_quality.json,published_sample_flow.raw_nsch_2023_records
+aged_6_to_17,"33,638",data_quality.json,published_sample_flow.aged_6_to_17
+without_valid_target,704,data_quality.json,published_sample_flow.removed_without_valid_answers
+candidates,150,data_quality.json,published_selection.candidate_predictors
+selection_children,"23,053",data_quality.json,published_selection.children_used
+python,3.11.0,run_info.json,versions.python
+scikit_learn,1.9.1,run_info.json,versions.scikit-learn
+pandas,3.1.2,run_info.json,versions.pandas
+numpy,2.4.6,run_info.json,versions.numpy
+flourishing,"18,990",data_quality.json,target.flourishing
+not_flourishing,"13,944",data_quality.json,target.not_flourishing
+flourishing_share,57.7%,data_quality.json,target.flourishing_share
+flourishing_share_weighted,59.7%,data_quality.json,target.flourishing_share_weighted
+majority_accuracy,0.577,data_quality.json,target.flourishing_share
+largest_fold,"6,587",data_quality.json,target.per_fold.0.children
+smallest_fold,"6,586",data_quality.json,target.per_fold.4.children
+flourishing_per_fold,"3,798",data_quality.json,target.per_fold.0.flourishing
+same_answers,20,data_quality.json,duplicate_rows.same_answers_to_all_features
+duplicate_columns,18,data_quality.json,duplicate_columns
+observed_codes,728,data_quality.json,codes.distinct_column_value_pairs
+na_cells,"249,155",data_quality.json,missing.cells
+na_share,5.8%,data_quality.json,missing.share_of_cells
+na_children,97.1%,data_quality.json,missing.share_of_children_with_any
+na_median,seven,data_quality.json,missing.median_cells_per_child
+complete_children,945,data_quality.json,missing.children_without_any
+not_applicable,"167,708",data_quality.json,missing.by_cause.not_applicable
+legitimate_skip,"40,760",data_quality.json,missing.by_cause.legitimate_skip
+nonresponse,"40,687",data_quality.json,missing.by_cause.nonresponse
+not_nonresponse,83.7%,data_quality.json,missing.share_not_nonresponse
+never_special_education,"26,552",data_quality.json,missing.never_received_special_education
+highest_na_share,81.2%,data_quality.json,missing.highest_feature.na_share
+nominal,42,data_quality.json,features.types.nominal
+ordinal,36,data_quality.json,features.types.ordinal
+binary,36,data_quality.json,features.types.binary
+counts,11,data_quality.json,features.types.count
+mixed,six,data_quality.json,features.types.mixed
+zero_features,nine,data_quality.json,features.where_zero_means_not_applicable
+structural_features,14,data_quality.json,features.with_structural_na
+other_features,117,data_quality.json,features.without_structural_na
+other_features_na_share,0.9%,data_quality.json,features.mean_na_share_without_structural_na
+revealed_features,four,data_quality.json,features.revealed_by_another_question
+blocks,25,data_quality.json,features.blocks
+largest_block,40,data_quality.json,features.largest_block
+removed_by_authors,13,data_quality.json,leakage.target_variables_removed_by_the_authors
+sparse_feature_na_share,95.5%,data_dictionary.csv,column=ASDDrType_23 na_share
+best_single_auc,0.712,data_quality.json,leakage.best_single_feature.auc
+smallest_group,30,data_quality.json,leakage.smallest_group_of_children
+lowest_rate,4.2%,data_quality.json,leakage.lowest_target_rate_of_an_answer
+highest_rate,77.0%,data_quality.json,leakage.highest_target_rate_of_an_answer
+fold_sd_low,0.003,strategy_effects_context.json,fold_sd_auc.LogReg
+fold_sd_high,0.004,strategy_effects_context.json,fold_sd_auc.kNN
+LogReg_S0_S1_auc,0.0061,strategy_effects_summary.csv,contrast=S0_to_S1 classifier=LogReg mean_delta_auc
+LogReg_S0_S1_ca,0.0052,strategy_effects_summary.csv,contrast=S0_to_S1 classifier=LogReg mean_delta_ca
+LogReg_S0_S1_children,171,strategy_effects_summary.csv,contrast=S0_to_S1 classifier=LogReg mean_delta_children
+kNN_S0_S1_auc,0.0053,strategy_effects_summary.csv,contrast=S0_to_S1 classifier=kNN mean_delta_auc
+kNN_S0_S1_ca,0.0062,strategy_effects_summary.csv,contrast=S0_to_S1 classifier=kNN mean_delta_ca
+kNN_S0_S1_children,204,strategy_effects_summary.csv,contrast=S0_to_S1 classifier=kNN mean_delta_children
+smallest_steady_auc,0.0003,strategy_effects_summary.csv,contrast=S1_to_S3 classifier=HistGB mean_delta_auc
+na_contrasts,six,strategy_effects_context.json,na_contrasts
+na_steady_contrasts,five,strategy_effects_context.json,na_contrasts_with_consistent_sign_auc
+largest_na_auc,0.0008,strategy_effects_context.json,largest_na_delta_auc
+largest_na_ca,0.0015,strategy_effects_context.json,largest_na_delta_ca
+gap_S0,0.0044,classifier_gap.csv,strategy=S0 mean_gap_auc
+gap_S1,0.0020,classifier_gap.csv,strategy=S1 mean_gap_auc
+gap_S2,0.0016,classifier_gap.csv,strategy=S2 mean_gap_auc

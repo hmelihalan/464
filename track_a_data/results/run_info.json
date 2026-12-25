@@ -1,0 +1,13 @@
+{
+  "data_sha256": "36bf8bfc0fc020435106f2d718cb7e5262c26fba12827854fd6228042adc4eab",
+  "contract_version": "1",
+  "commit": "1b5b21d2e6131236ea7558cf8bec05994471ea3d",
+  "seed": 464,
+  "versions": {
+    "python": "3.11.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  }
+}
