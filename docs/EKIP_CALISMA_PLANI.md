@@ -61,7 +61,7 @@ Nedenler commit mesajlarından ve repo belgelerinden çıkarılmıştır.
 1. **`main` temiz klonda çalışmıyor.** `build_strict_feature_manifest.py` ve `prepare_strict_selected.py`, tür tablosu bulunamadığı için `FileNotFoundError` veriyor. Dosya yerine konunca hat 131 özellik ve 249.155 NA hücresi üretiyor.
 2. **Araştırma dalı yalnızca Göktuğ'un bilgisayarında duruyor.** Bu dalda literatür notları, özellik blokları ve strateji kodu bulunuyor.
 3. **Yol haritasındaki S1 ile S3 neredeyse aynı sonucu veriyor.** Üçlüde en büyük sınıflandırma farkı 0,0014 AUC, S1 ile S3 arasındaki küme benzerliği k=3'te 0,93 ARI. S0'ın eklenmesi LogReg'de 0,006 AUC'lik ölçülebilir bir fark sağlıyor.
-4. **NA hücrelerinin %84'ü cevapsızlık değil, çocuğa uygulanmamış sorudur.** S0, S1 ve S3 bu hücrelere bir cevap yazar; örneğin özel eğitim almamış 26.552 çocuğa bir başlama yaşı atanır. Yalnızca S2 bu durumu ayrı tutar. Raporun bu farkı açıkça anlatması gerekir.
+4. **NA hücrelerinin yaklaşık %84'ü yapısal kod veya "uygulanamaz" 0'dan gelir.** Seçilen 131 özellikte 249.155 NA hücresinin 40.760'ı yapısal kod, 167.708'i "uygulanamaz" 0 dönüşümüdür: (40.760 + 167.708) / 249.155 = %83,7. S0, S1 ve S3 bu hücrelere bir cevap yazar; örneğin özel eğitim almamış 26.552 çocuğa bir başlama yaşı atanır. S2 eksikliği ayrı düzey olarak tutar. Raporun bu farkı açıkça anlatması gerekir.
 5. **`data/processed/folds.csv` eski veriye aittir (1.978 satır).** Yeni veriyle kullanılırsa çocuklar yanlış katlara düşer.
 6. **Hesaplama darboğaz değil.** 12 algoritma × 4 strateji × 5 kat, 2 çekirdekte yaklaşık 75 dakika sürer; bunun 51 dakikası RBF-SVM'e gider. Bu süre, S2'nin tek katında ölçülen sürelerden hesaplandı. Asıl zaman yorum ve yazıma ayrılmalıdır.
 7. **Sunum yönergesi dosyaları eksik.** Ödevin istediği "How to Create Great Presentations" dosyaları repoda ve `docs/odev/` içinde yok.
@@ -104,14 +104,14 @@ Nedenler commit mesajlarından ve repo belgelerinden çıkarılmıştır.
 | --- | --- | --- |
 | D1 | Veri | `data/raw/nsch_2023_ml_ready_strict.csv`, 32.934 × 155, SHA-256 `36bf8bfc0fc020435106f2d718cb7e5262c26fba12827854fd6228042adc4eab`. Eski dosyadan sütun eklenmez. |
 | D2 | Özellik seti | Manifestteki 131 özellik kullanılır. Dışarıda kalan 24 sütun: 18 birebir kopya, `child_id`, `FWC`, `STRATUM`, `FIPSST`, hedef ve `ASDDrType_23`. Son sütun için kural şudur: NA payı %90'ı aşan özellik çıkarılır (bu sütunda %95,5). |
-| D3 | Özel kodlar | 95, 99 ve dokuz sütundaki "uygulanamaz" 0 değeri NA olur. `CSHCNtype_23` içindeki 0 geçerli bir düzeydir. |
+| D3 | Özel kodlar | Sütun anlamına göre 90/95/995/9990 yapısal, 96/99/999/9999 eksik kod olarak NA olur; geçerli sayısal değerler korunur. Strict özelliklerde 95, 96 ve 99 gözlenir. Dokuz özellikteki "uygulanamaz" 0 da NA olur; `CSHCNtype_23` içindeki 0 geçerlidir. |
 | D4 | Stratejiler | S0, S1, S2 ve S3 (bölüm 4.1). |
 | D5 | Katlar | `StratifiedKFold(n_splits=5, shuffle=True, random_state=464)`. Tek kaynak `contract/folds_seed464.csv` dosyasıdır. Doldurma, kodlama ve ölçekleme yalnızca eğitim katında fit edilir. |
 | D6 | Algoritmalar | LogReg, LDA, GaussianNB, kNN, Decision Tree, Random Forest, Extra Trees, Bagging, AdaBoost, HistGradientBoosting, MLP, SVM-RBF. Hepsi scikit-learn içindedir. |
-| D7 | Metrikler | Pozitif sınıf 1'dir. CA, F1, Precision, Recall, GPS ve AUC kat ortalaması ± standart sapma olarak verilir. |
+| D7 | Metrikler | Pozitif sınıf 1'dir. CA, F1, Precision, Recall, GPS ve AUC kat ortalaması ± standart sapma olarak verilir. GPS formülü hoca teyidine kadar çalışma varsayımıdır; karmaşıklık matrisi sayıları saklanır. |
 | D8 | En iyi algoritma | CA değeri en yüksek olan algoritmadır. Bu ölçüt rapor şablonunda yazar. ROC için ilk beş de CA'ya göre seçilir. |
 | D9 | E3 sınıflandırıcısı | `LogisticRegression(C=0.05, max_iter=2000)`. Ana ızgaradan önce sabitlenir. Sonucu rastgele tohuma bağlı değildir ve denemede S1, S2 ve S3'te üç sınıflandırıcının en yüksek CA değerini vermiştir. |
-| D10 | Kümeleme | Dönüştürücü bütün satırlarda hedefsiz fit edilir, ardından PCA ile 20 bileşene inilir. Algoritmalar: k-means, Ward, GMM. k = 2-6. k, üç iç metriğin çoğunluğuyla seçilir ve en küçük küme satırların en az %5'ini içerir. Ayarlar: k-means `n_init=10`; GMM `covariance_type="full", n_init=3`; silhouette 5.000 satırlık, Hopkins 1.000 satırlık örneklemde hesaplanır; bütün tohumlar 464'tür. |
+| D10 | Kümeleme | Dönüştürücü bütün satırlarda hedefsiz fit edilir, ardından PCA ile 20 bileşene inilir. k-means ve GMM bütün satırlarda; yaklaşık Ward sabit 8.000 satırlık örneklemde fit edilir ve kalan satırlar en yakın merkeze atanır. k = 2-6. k, üç iç metriğin çoğunluğuyla seçilir ve en küçük küme satırların en az %5'ini içerir. Ayarlar: k-means `n_init=10`; GMM `covariance_type="full", n_init=3`; silhouette 5.000 satırlık, Hopkins 1.000 satırlık örneklemde hesaplanır; bütün tohumlar 464'tür. |
 | D11 | Rapor | Dil İngilizcedir, çünkü ödev metni ve şablon İngilizcedir. Şablon `Course Project - Report - v00g` dosyasıdır. |
 | D12 | Sürümler | Python 3.11, numpy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1, scipy 1.17.1. |
 
@@ -125,6 +125,8 @@ Nedenler commit mesajlarından ve repo belgelerinden çıkarılmıştır.
 | S3 | Eğitim katındaki dağılımdan tohumlu rastgele örnek | One-hot | 392 |
 
 On bir sayım sütunu dört stratejide de medyanla doldurulur ve standartlaştırılır. Böylece her karşılaştırma tek bir kararı ölçer: S0→S1 kodlamayı, S1→S2 eksik değerin gösterimini, S1→S3 doldurma yöntemini.
+
+S0, nominal yanıt kodlarını sayı kabul eden deneysel bir başlangıçtır. Kod numaralarının doğal uzaklığı olduğu varsayımı sonuç yorumuna taşınmaz; kategorilerin anlamı için ham veri sözlüğü kullanılır.
 
 Dört strateji ödevle uyumludur. Ödev en az üç strateji ve aynı sabit özellik seti ister. Dört strateji de aynı 131 özelliği kullanır ve eksik değerlerin tamamını doldurur. S2 raporda "constant-category imputation" olarak adlandırılır.
 

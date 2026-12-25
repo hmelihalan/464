@@ -14,14 +14,14 @@ Kararların gerekçesi `docs/EKIP_CALISMA_PLANI.md` dosyasındadır. `RQ2_E3_ROA
 | --- | --- | --- |
 | D1 | Veri | `data/raw/nsch_2023_ml_ready_strict.csv`, 32.934 × 155, SHA-256 `36bf8bfc0fc020435106f2d718cb7e5262c26fba12827854fd6228042adc4eab`. Eski dosyadan sütun eklenmez. |
 | D2 | Özellik seti | `contract/feature_manifest.csv` içindeki 131 özellik. Dışarıda kalan 24 sütun: 18 birebir kopya, `child_id`, `FWC`, `STRATUM`, `FIPSST`, hedef ve `ASDDrType_23`. Son sütun, NA payı %90'ı aşan özellik çıkarılır kuralıyla dışarıdadır (%95,5). İçeride kalanlarda en yüksek pay %81,2'dir (`SpEdAge_23`). |
-| D3 | Özel kodlar | 95, 99 ve dokuz sütundaki "uygulanamaz" 0 değeri NA olur. `CSHCNtype_23` içindeki 0 geçerli bir düzeydir. |
+| D3 | Özel kodlar | Kaynak ve sütun anlamı kontrol edilerek 90/95/995/9990 yapısal, 96/99/999/9999 eksik kod olarak NA olur; gerçek sayısal değerler korunur. Strict dosyada özellikler üzerinde gözlenenler 95, 96 ve 99'dur. Ayrıca dokuz özellikteki "uygulanamaz" 0 değeri NA olur; `CSHCNtype_23` içindeki 0 geçerli bir düzeydir. NA nedenleri `data/processed/strict_2023/selection_and_code_audit.csv` dosyasında ayrıdır. |
 | D4 | Stratejiler | S0, S1, S2 ve S3 (bölüm 2). |
 | D5 | Katlar | `StratifiedKFold(n_splits=5, shuffle=True, random_state=464)`. Tek kaynak `contract/folds_seed464.csv` dosyasıdır. Doldurma, kodlama ve ölçekleme yalnızca eğitim katında fit edilir. |
 | D6 | Algoritmalar | LogReg, LDA, GaussianNB, kNN, Decision Tree, Random Forest, Extra Trees, Bagging, AdaBoost, HistGradientBoosting, MLP, SVM-RBF. |
-| D7 | Metrikler | Pozitif sınıf 1'dir. CA, F1, Precision, Recall, GPS ve AUC kat ortalaması ± standart sapma olarak verilir. |
+| D7 | Metrikler | Pozitif sınıf 1'dir. CA, F1, Precision, Recall, GPS ve AUC kat ortalaması ± standart sapma olarak verilir. `flourish.metrics` içindeki GPS formülü, hocanın kastettiği tanım teyit edilene kadar çalışma varsayımıdır; TP/TN/FP/FN saklanır. |
 | D8 | En iyi algoritma | CA değeri en yüksek olan algoritma. ROC için ilk beş de CA'ya göre seçilir. |
 | D9 | E3 sınıflandırıcısı | `LogisticRegression(C=0.05, max_iter=2000)`. Ana ızgaradan önce sabitlenir. |
-| D10 | Kümeleme | Dönüştürücü bütün satırlarda hedefsiz fit edilir, ardından PCA ile 20 bileşene inilir. k-means (`n_init=10`), Ward ve GMM (`covariance_type="full"`, `n_init=3`), k = 2-6. k, üç iç metriğin çoğunluğuyla seçilir ve en küçük küme satırların en az %5'ini içerir. Silhouette 5.000, Hopkins 1.000 satırlık örneklemde hesaplanır. Bütün tohumlar 464'tür. |
+| D10 | Kümeleme | Dönüştürücü bütün satırlarda hedefsiz fit edilir, ardından PCA ile 20 bileşene inilir. k-means (`n_init=10`) ve GMM (`covariance_type="full"`, `n_init=3`) bütün satırlarda fit edilir. Ward, sabit 8.000 satırlık örneklemde fit edilir; kalan satırlara en yakın merkez etiketi atanır. Bu yaklaşık Ward çözümü raporda açıkça adlandırılır. k = 2-6. k, üç iç metriğin çoğunluğuyla seçilir ve en küçük küme satırların en az %5'ini içerir. Silhouette 5.000, Hopkins 1.000 satırlık örneklemde hesaplanır. Bütün tohumlar 464'tür. |
 | D11 | Rapor | Dil İngilizcedir. Şablon `Course Project - Report - v00g` dosyasıdır. |
 | D12 | Sürümler | Python 3.11, numpy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1, scipy 1.17.1. Tam liste `requirements-lock.txt` dosyasındadır. |
 
@@ -47,6 +47,8 @@ HistGB'de `random_state` yazılmazsa sonuç her koşuda değişir. Yalnızca bu 
 | S3 | Eğitim değerlerinden tohumlu rastgele örnek | One-hot | 392 |
 
 On bir sayım sütunu dört stratejide de medyanla doldurulur ve `StandardScaler` ile ölçeklenir. S0→S1 kodlamayı, S1→S2 eksik değerin gösterimini, S1→S3 doldurma yöntemini ölçer.
+
+S0, nominal kategorilerin sayısal kodlarına aritmetik uzaklık verir. Bu bir deneysel kodlama karşılaştırmasıdır; nominal kodların sıralı veya eşit aralıklı olduğu iddia edilmez. S0 katsayıları kategori etkisi olarak yorumlanmaz; yorumlanabilir değişken profilleri için ham yanıt anlamları kullanılır.
 
 Aşağıdaki değerler 25 Aralık'ta `oof_predict` ve D9 sınıflandırıcısıyla ölçüldü. Beş katın birleştirilmiş tahminlerinden hesaplandı; parantez içi plandaki deneme değeridir.
 
