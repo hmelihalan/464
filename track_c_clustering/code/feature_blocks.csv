@@ -1,0 +1,27 @@
+block,n,best_feature,best_auc,members
+6,7,K8Q32,0.7122,K8Q31 DiffCare_23 K8Q32 bother_23 K8Q34 angry_23 K7Q70_R
+22,14,RiskCombo_23,0.7052,RiskCombo_23 WCRIdomains_23 RelHlthRiskct_23 RelHlthRisk2more_23 ACEct_23 ACE2more_23 RelHlthRisk1more_23 nomACE2more_23 SocRiskct_23 SocRisk2more_23 ACE6ctHH_23 ACE2more6HH_23 ACE1 SocRisk1more_23
+19,40,MedRiskct_23,0.6972,MedRiskct_23 MEDB10ScrQ5_23 CondCnt_23 MedRisk2more_23 mhneeds_23 CSHCNComplexExp_23 SC_K2Q22 qualnum4_23 CSHCNtype_23 mhealth_23 CSHCNComplex_23 MEMORYCOND Cond2more_23 MedRisk1more_23 behavior_23 K2Q34A ADHDSev_23 CSHCNExpanded_23 ADHDBehTreat_23 ADHDind_23 CSHCN_23 K2Q31A ADHDMed_23 DailyAct_23 HCABILITY BehavSev_23 K4Q22_R SC_K2Q13 cntdiff Diff2more_23 serve_23 TOTCSHCN AnxietSev_23 anxiety_23 MedEmotion_23 K2Q33A K4Q23 TOTNONSHCN rxmeds_23 SC_K2Q10
+25,1,GRADES,0.6875,GRADES
+5,4,K8Q21,0.6713,K8Q21 ShareIdeas_23 K8Q30 ParCoping_23
+20,1,MakeFriend_23,0.6592,MakeFriend_23
+3,7,A1_MENTHEALTH,0.6422,A1_MENTHEALTH MotherMH_23 A2_MENTHEALTH MotherHSt_23 FatherMH_23 A1_PHYSHEALTH FatherHSt_23
+10,2,bullied_23,0.6401,bullied_23 BULLY
+21,1,K7Q04R_R,0.6347,K7Q04R_R
+23,2,K2Q01_D,0.6296,K2Q01_D TeethCond_23
+24,3,K2Q01,0.6284,K2Q01 ChHlthSt_23 nomChHlthSt_23
+4,10,HOPEFUL,0.6219,HOPEFUL hopeful_23 STRENGTHS strengths_23 WKTOSOLVE WrkToSolve_23 CtFamRes_23 TALKABOUT TalkAbout_23 FamResilience_23
+11,2,frustrated_23,0.6053,C4Q04 frustrated_23
+2,1,ScreenTime_23,0.6044,ScreenTime_23
+14,16,K6Q15,0.5965,LearnSev_23 learning_23 K2Q30A K6Q15 SpEdAge_23 DevDelay_23 SpEducPln_23 K2Q36A therapy_23 DevDelSev_23 K4Q36 SC_K2Q16 func_23 SpSerAge_23 SpecServ_23 SC_K2Q19
+8,1,ENGAGE_PICKY,0.5879,ENGAGE_PICKY
+26,1,SchlMiss_23,0.5869,SchlMiss_23
+1,2,BEDTIME,0.5838,BEDTIME BedTime_23
+13,2,CareCoor_23,0.5838,CareCoor_23 DrCommR_23
+12,3,DiscussOpt_23,0.5836,RaiseConc_23 BestChoice_23 DiscussOpt_23
+17,2,ARRANGEHC,0.5693,ARRANGEHC ATHOMEHC
+7,1,ParAggrav_23,0.5625,ParAggrav_23
+9,1,ENGAGE_INTEREST,0.5607,ENGAGE_INTEREST
+18,3,K2Q32A,0.5582,depress_23 K2Q32A DepresSev_23
+15,4,AutismInd_23,0.5391,ASDSevInd_23 ASDBehTreat_23 ASDMed_23 AutismInd_23
+16,1,ASDDrType_23,0.5391,ASDDrType_23
