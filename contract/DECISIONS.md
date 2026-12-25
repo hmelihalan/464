@@ -1,0 +1,168 @@
+# Sözleşme kararları
+
+Sözleşme sürümü 1, 25 Aralık 2026.
+
+`contract/` ve `flourish/` üç kolun ortak girdisidir. K0 PR'ı birleşip `contract-v1` etiketi atılınca ikisi de donar: herkes okur, kimse değiştirmez. Donmuş bir dosyada hata bulunursa `contract-change` adlı ayrı bir PR açılır ve üç kişi onaylar. Ardından `flourish/__init__.py` içindeki `CONTRACT_VERSION` artırılır ve herkes `run_all.py` dosyasını yeniden çalıştırır.
+
+Kararların gerekçesi `docs/EKIP_CALISMA_PLANI.md` dosyasındadır. `RQ2_E3_ROADMAP.md` ile çelişen yerde plan geçerlidir.
+
+## 1. Kararlar
+
+| No | Konu | Karar |
+| --- | --- | --- |
+| D1 | Veri | `data/raw/nsch_2023_ml_ready_strict.csv`, 32.934 × 155, SHA-256 `36bf8bfc0fc020435106f2d718cb7e5262c26fba12827854fd6228042adc4eab`. Eski dosyadan sütun eklenmez. |
+| D2 | Özellik seti | `contract/feature_manifest.csv` içindeki 131 özellik. Dışarıda kalan 24 sütun: 18 birebir kopya, `child_id`, `FWC`, `STRATUM`, `FIPSST`, hedef ve `ASDDrType_23`. Son sütun, NA payı %90'ı aşan özellik çıkarılır kuralıyla dışarıdadır (%95,5). İçeride kalanlarda en yüksek pay %81,2'dir (`SpEdAge_23`). |
+| D3 | Özel kodlar | 95, 99 ve dokuz sütundaki "uygulanamaz" 0 değeri NA olur. `CSHCNtype_23` içindeki 0 geçerli bir düzeydir. |
+| D4 | Stratejiler | S0, S1, S2 ve S3 (bölüm 2). |
+| D5 | Katlar | `StratifiedKFold(n_splits=5, shuffle=True, random_state=464)`. Tek kaynak `contract/folds_seed464.csv` dosyasıdır. Doldurma, kodlama ve ölçekleme yalnızca eğitim katında fit edilir. |
+| D6 | Algoritmalar | LogReg, LDA, GaussianNB, kNN, Decision Tree, Random Forest, Extra Trees, Bagging, AdaBoost, HistGradientBoosting, MLP, SVM-RBF. |
+| D7 | Metrikler | Pozitif sınıf 1'dir. CA, F1, Precision, Recall, GPS ve AUC kat ortalaması ± standart sapma olarak verilir. |
+| D8 | En iyi algoritma | CA değeri en yüksek olan algoritma. ROC için ilk beş de CA'ya göre seçilir. |
+| D9 | E3 sınıflandırıcısı | `LogisticRegression(C=0.05, max_iter=2000)`. Ana ızgaradan önce sabitlenir. |
+| D10 | Kümeleme | Dönüştürücü bütün satırlarda hedefsiz fit edilir, ardından PCA ile 20 bileşene inilir. k-means (`n_init=10`), Ward ve GMM (`covariance_type="full"`, `n_init=3`), k = 2-6. k, üç iç metriğin çoğunluğuyla seçilir ve en küçük küme satırların en az %5'ini içerir. Silhouette 5.000, Hopkins 1.000 satırlık örneklemde hesaplanır. Bütün tohumlar 464'tür. |
+| D11 | Rapor | Dil İngilizcedir. Şablon `Course Project - Report - v00g` dosyasıdır. |
+| D12 | Sürümler | Python 3.11, numpy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1, scipy 1.17.1. Tam liste `requirements-lock.txt` dosyasındadır. |
+
+## 2. Stratejiler ve kabul ölçümü
+
+| Strateji | NA hücresine yazılan değer | Kodlama | Çıktı sütunu |
+| --- | --- | --- | ---: |
+| S0 | En sık değer | Kod sayı olarak kalır, `StandardScaler` | 131 |
+| S1 | En sık değer | One-hot | 392 |
+| S2 | Ayrı `MISSING` düzeyi | One-hot | 497 |
+| S3 | Eğitim değerlerinden tohumlu rastgele örnek | One-hot | 392 |
+
+On bir sayım sütunu dört stratejide de medyanla doldurulur ve `StandardScaler` ile ölçeklenir. S0→S1 kodlamayı, S1→S2 eksik değerin gösterimini, S1→S3 doldurma yöntemini ölçer.
+
+Aşağıdaki değerler 25 Aralık'ta `oof_predict` ve D9 sınıflandırıcısıyla ölçüldü. Beş katın birleştirilmiş tahminlerinden hesaplandı; parantez içi plandaki deneme değeridir.
+
+| Ölçüm | S0 | S1 | S2 | S3 |
+| --- | ---: | ---: | ---: | ---: |
+| AUC | 0,8479 (0,8479) | 0,8539 (0,8539) | 0,8541 (0,8541) | 0,8533 (0,8527) |
+| CA | 0,7738 (0,7739) | 0,7806 (0,7805) | 0,7805 (0,7807) | 0,7801 (0,7801) |
+| GPS | 0,7588 (0,7590) | 0,7664 (0,7662) | 0,7663 (0,7665) | 0,7658 (0,7658) |
+| Hatalı çocuk | 7.451 (7.445) | 7.227 (7.230) | 7.230 (7.224) | 7.242 (7.242) |
+
+Dört stratejide de yanlış sınıflanan çocuk 6.242 (6.233), en az birinde yanlış sınıflanan 8.447 (8.438). Birkaç çocukluk farklar LogReg çözücüsünün durma toleransından gelir. S3'ün AUC'si başka doldurma tohumlarıyla 0,8528 ile 0,8537 arasında değişir.
+
+## 3. Doğrulayıcının beklediği adlar
+
+Plan dosya adlarını, sütunları ve satır sayılarını sabitler (bölüm 4.4), sütunlardaki değerleri sabitlemez. Aşağıdaki adlar K0'da seçildi. Farklı yazım hata üretir.
+
+| Dosya | Sütun | Değerler |
+| --- | --- | --- |
+| `strategy_effects.csv` | `contrast` | `S0-S1`, `S1-S2`, `S1-S3`. `delta_auc` ve `delta_ca`, ikinci strateji eksi birinci stratejidir. |
+| `strategy_effects.csv` | `classifier`, `seed` | `LogReg`, `HistGB`, `kNN`; 464-468 |
+| `fold_metrics.csv` | `algorithm` | `LogReg`, `LDA`, `GaussianNB`, `kNN`, `DecisionTree`, `RandomForest`, `ExtraTrees`, `Bagging`, `AdaBoost`, `HistGB`, `MLP`, `SVM-RBF` |
+| `cluster_metrics.csv` | `algorithm` | `kmeans`, `ward`, `gmm` |
+| `cluster_labels.csv.gz` | etiket sütunları | `S0_kmeans_k2` biçiminde; k = 2, 3, 4 |
+| `e3_membership.csv`, `oof_logreg.csv.gz` | `y_true`, `y_pred`, `err_S0`-`err_S3`, `always_wrong` | 0 ya da 1 |
+| `exclusions.csv` | `column` | Dosyadaki 24 sütun ve dosyada bulunmayan `K6Q71_R`, `K7Q84_R`, `K7Q85_R`, `K7Q82_R`, `K7Q83_R` |
+
+`figures/` klasöründeki dosya adları rapor numarasıyla başlar: `fig05_roc.png`, `fig02a_target.png`, `table06_results.png`. Numaraların sahipleri planın 4.5 bölümündedir.
+
+`--track` bir kolun `run_info.json` dosyasını ve tablolarını denetler. Şekiller, kişisel bilgisayar yolları ve kollar arası karşılaştırmalar yalnızca `--all` ile denetlenir.
+
+## 4. Yeni bilgisayarda kurulum
+
+`nsch_2023_ml_ready_strict.csv` git'te yoktur. Elinizde yoksa [NSCH-CuratedDataSet](https://github.com/miguelarcosa/NSCH-CuratedDataSet) deposundaki `NSCH-flourishing.zip` içinde birebir aynısı bulunur.
+
+```powershell
+git clone https://github.com/hmelihalan/464.git
+cd 464
+# nsch_2023_ml_ready_strict.csv dosyasını data\raw\ klasörüne kopyalayın
+py -3.11 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+.venv\Scripts\python.exe -m pytest tests
+.venv\Scripts\python.exe -m flourish.validate --contract
+```
+
+Testler yaklaşık bir dakika sürer ve hiçbiri atlanmamalıdır; atlanan test, veri dosyasının yerinde olmadığını gösterir. Son komut `OK` yazmalıdır. Düz `pytest` modülleri bulamaz. macOS ve Linux'ta Python yolu `.venv/bin/python` olur.
+
+Repo sizde zaten varsa `git clone` yerine `git pull` yeterlidir. Eski `data/processed/folds.csv` dosyası ilk veri setine aittir (1.978 satır) ve kullanılmaz.
+
+`contract/` tabloları şu iki komutla yeniden üretilir; sonuç git'teki dosyalarla aynı olmalıdır:
+
+```powershell
+.venv\Scripts\python.exe map_strict_values.py
+.venv\Scripts\python.exe -m flourish.build_contract
+```
+
+## 5. Kollarda kullanım
+
+Komutlar repo kökünden ve modül olarak çalıştırılır. `python track_a_data/code/run_all.py` yazımı `flourish` paketini bulamaz.
+
+```powershell
+.venv\Scripts\python.exe -m track_a_data.code.run_all
+.venv\Scripts\python.exe -m flourish.validate --track a
+```
+
+```python
+from sklearn.linear_model import LogisticRegression
+
+from flourish import ROOT, STRATEGIES, TRACK_DIRS
+from flourish.data import FEATURES, load_folds, load_xy
+from flourish.metrics import fold_metrics
+from flourish.oof import oof_predict
+from flourish.plotstyle import STRATEGY_COLORS, save_fig
+from flourish.run_info import write_run_info
+from flourish.strategies import encoded_feature_source, make_preprocessor
+
+oof = oof_predict("S1", LogisticRegression(C=0.05, max_iter=2000))
+rows = [fold_metrics(part["y_true"], part["y_pred"], part["y_score"]) for _, part in oof.groupby("fold")]
+
+X, y, child_id = load_xy()                              # kümeleme yalnızca X'i kullanır
+encoded = make_preprocessor("S2").fit_transform(X)      # numpy dizisi, NaN yok
+
+write_run_info(ROOT / TRACK_DIRS["a"] / "results", seed=464)
+```
+
+`oof_predict` 464 dışında bir tohumla çağrılırsa hem katlar hem S3'ün doldurma değerleri değişir. Bunu yalnızca A4 kullanır.
+
+## 6. Tür tablosu notu
+
+Plan, Melih'in tür tablosu gelmezse araştırma dalındaki sözlükten üretilecek bir yedek tanımlar (K0.1). Tablo 25 Aralık'ta `c8b5f6d` ile `data/strict_2023/column_types_roles.csv` yoluna eklendi. Bu yüzden yedek kullanılmadı ve `build_strict_feature_manifest.py` değiştirilmedi.
+
+İki tablo karşılaştırıldı:
+
+- 155 sütunun 36'sında tür farklıdır. Melih'in tablosu 29 sütunu sıralı yerine nominal, yedi sütunu karma sayar.
+- On bir sayım sütunu iki tabloda aynıdır. Stratejiler yalnızca sayım sütunlarını ayırdığı için tür farkı model girdisini değiştirmez. Etkisi Table 3 ve veri sözlüğüyle sınırlıdır.
+- Beş kopya grubunda temsilci farklıdır (bölüm 7, madde 1).
+
+## 7. Kollar başlamadan bilinmesi gerekenler
+
+1. **Beş özellik, araştırma dalında ve planda başka adla geçer.** Araştırma dalındaki `05_feature_blocks.csv` dosyasını özellik listesiyle doğrudan birleştirmek bu beş özelliği düşürür (A3, B5). B6'da `CSHCN_23` yerine `SC_CSHCN` kullanılır. Değerler birebir aynıdır.
+
+   | Özellik setindeki ad | Eski ad |
+   | --- | --- |
+   | `SC_CSHCN` | `CSHCN_23` |
+   | `MAKEFRIEND` | `MakeFriend_23` |
+   | `BULLIED_R` | `bullied_23` |
+   | `SCREENTIME` | `ScreenTime_23` |
+   | `K7Q02R_R` | `SchlMiss_23` |
+
+2. **`oof_predict` süre döndürmez.** Donmuş çıktısında `fit_seconds` yoktur; B2 bu sütunu kendisi ölçer.
+3. **Doğrulayıcı 12 algoritma bekler.** SVM-RBF yetişmez ve 11 algoritmayla devam edilirse `fold_metrics.csv` 220 satıra iner. Bu, bir sözleşme değişikliği gerektirir.
+4. **Doğrulayıcı, bir kolun gerçekten hangi özellikleri kullandığını göremez.** Çıktı tablolarında bu bilgi yoktur. Kümeleme girdisinde hedef bulunmadığı, kodu denetleyen kişi tarafından kontrol edilir.
+
+## 8. Bekleyen dış bilgiler (K0.6)
+
+| No | Konu | Cevap gelmezse | Cevap |
+| ---: | --- | --- | --- |
+| 1 | "GPS" hangi metriktir? | General Performance Score kullanılır (De Diego ve ark. 2022, DOI 10.1007/s10489-021-03041-7). TP, TN, FP ve FN saklandığı için tanım değişirse model yeniden koşmaz. | |
+| 2 | "Final research paper", "project report" dosyasından ayrı mıdır? | Tek belge teslim edilir. | |
+| 3 | Ödevde duyurulan ek gereksinim belli oldu mu? | Pazar akşamındaki tampon kullanılır. | |
+| 4 | "How to Create Great Presentations" dosyaları nerede? | | |
+| 5 | WebOnline yükleme sınırı nedir? | `Data.xlsx` büyük gelirse `modelling_data` sayfası çıkarılır. | |
+| 6 | Grup numarası ve adı nedir? | | |
+| 7 | Hocaya bilgi: `ASDDrType_23` artık sızıntı nedeniyle değil, değerlerinin %95,5'i NA olduğu için dışarıda. | | |
+
+## 9. Onay (K0.7)
+
+Üç kişi onaylayınca PR birleştirilir ve `contract-v1` etiketi atılır.
+
+| Kişi | Kol | Onay | Tarih |
+| --- | --- | --- | --- |
+| | A | | |
+| | B | | |
+| | C | | |
