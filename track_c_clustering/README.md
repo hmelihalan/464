@@ -102,4 +102,4 @@ The section files are drafts for the final report. HTML comments after the parag
 | `section_5_4_clustering_results.md` | `appendix_c1_representation.png`, `fig08_cluster_metrics.png`, `fig09_cluster_profiles.png`, `fig10_strategy_stability.png`, `table08_clusters.png` |
 | `section_6_shared_errors.md` | `fig11_shared_errors.png`, `fig12_error_profiles.png`, `table09_shared_errors.png`, `table10_error_clusters.png` |
 | `table_08_clusters.md`, `table_09_shared_errors.md`, `table_10_error_clusters.md` | written by the code |
-| `references_track_c.csv` | six method references to add to the shared list |
+| `references_track_c.csv` | five method references to add to the shared list |

@@ -9,13 +9,13 @@
 **Algorithms.** We compare three algorithms from scikit-learn 1.9.1 [Pedregosa2011]:
 
 - *k-means* with ten starts.
-- *Ward's method*, which merges the two groups that increase the within-group sum of squares the least [Ward1963]. A full distance matrix would need about 8.7 GB of memory. We therefore fit it on a fixed random sample of 8,000 children and give every other child the label of the nearest cluster centre. We call this *approximate Ward*.
+- *Ward's method*, a hierarchical grouping that merges, at each step, the pair of groups with the best value of a chosen criterion [Ward1963]. The scikit-learn version merges the pair that increases the within-group sum of squares the least. A full distance matrix would need about 8.7 GB of memory. We therefore fit it on a fixed random sample of 8,000 children and give every other child the label of the nearest cluster centre. We call this *approximate Ward*.
 - *Gaussian mixture model (GMM)* with full covariance matrices and three starts.
 
 All random seeds are 464. Three algorithms, four strategies and k = 2 to 6 give 60 solutions.
 
 **Number of clusters.** Three internal metrics each vote for one k: silhouette [Rousseeuw1987], Davies-Bouldin [Davies1979] and Calinski-Harabasz [Calinski1974]. Silhouette is computed on a fixed sample of 5,000 children. We take the k with at least two votes. A solution is not eligible if its smallest cluster holds less than 5% of the children. The metrics favour compact, convex clusters, and they cannot test whether there are any clusters at all. As a reference, we also run k-means with k = 2 on the simulated single group.
 
-**Effect of the strategy (RQ2).** Each strategy has its own encoded space, so its internal metrics cannot be compared with those of another strategy. We compare the labels of the same children instead, with the adjusted Rand index (ARI) [Hubert1985]. It is 1 for identical groupings and about 0 for unrelated ones. Three algorithms, k = 2, 3 and 4, and six pairs of strategies give 54 comparisons. To see how much of a difference comes from the algorithm itself, we repeat every solution with three other seeds. For approximate Ward, the seed changes the sample.
+**Effect of the strategy (RQ2).** Each strategy has its own encoded space, so its internal metrics cannot be compared with those of another strategy. We compare the labels of the same children instead, with the adjusted Rand index (ARI), computed with scikit-learn, which corrects the Rand index for chance. It is 1 for identical groupings and about 0 for unrelated ones. Three algorithms, k = 2, 3 and 4, and six pairs of strategies give 54 comparisons. To see how much of a difference comes from the algorithm itself, we repeat every solution with three other seeds. For approximate Ward, the seed changes the sample.
 
 **Profiles.** The target is read only after the clusters are final. We rank the features by Cramér's V with the cluster and keep the strongest feature of each block of related features. The profiles use the original answers, not the encoded values. All percentages are unweighted and count children without an answer in the denominator.
