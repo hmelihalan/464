@@ -1,0 +1,21 @@
+{
+  "source": "data\\raw\\nsch_2023_ml_ready_strict.csv",
+  "source_sha256": "36bf8bfc0fc020435106f2d718cb7e5262c26fba12827854fd6228042adc4eab",
+  "source_rows": 32934,
+  "source_columns": 155,
+  "selected_columns": 136,
+  "selected_features": 131,
+  "exact_duplicates_excluded": 18,
+  "sparse_asd_excluded": true,
+  "target_and_metadata_preserved": true,
+  "structural_to_na": 40760,
+  "missing_code_to_na": 40687,
+  "not_applicable_zero_to_na": 167708,
+  "blank_to_na": 0,
+  "feature_na_cells": 249155,
+  "outputs": [
+    "data\\processed\\strict_2023\\selected_raw_codes.csv",
+    "data\\processed\\strict_2023\\selected_with_missing.csv",
+    "data\\processed\\strict_2023\\selection_and_code_audit.csv"
+  ]
+}
