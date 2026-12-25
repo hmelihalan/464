@@ -153,6 +153,16 @@ def test_duplicates_constants_and_invalid_codes(report):
     assert report["identifier"] == {"column": "child_id", "unique_values": 32_934, "minimum": 0, "maximum": 32_933}
 
 
+def test_a_code_without_an_official_meaning_counts_as_undocumented(raw):
+    """map_strict_values.py writes a row for every observed code, also for one that no document explains."""
+    meanings = dictionary.code_meanings()
+    assert quality.undocumented_codes(raw, meanings) == set()
+    code = meanings["column"].eq("K8Q31") & meanings["observed_value"].eq("5")
+    unverified = meanings.assign(evidence=meanings["evidence"].mask(code, "unverified"))
+    assert quality.undocumented_codes(raw, unverified) == {("K8Q31", "5")}
+    assert quality.undocumented_codes(raw, meanings[~code]) == {("K8Q31", "5")}
+
+
 def test_missing_values(report):
     missing = report["missing"]
     assert missing["cells"] == 249_155

@@ -31,10 +31,10 @@ SLIDES = {
         },
         "Our data come from the 2023 National Survey of Children's Health in the United States. Each row is one child "
         "aged 6 to 17, and a parent or another caregiver answered the questions. The target is 1 only if all four "
-        "items were answered always or usually. {flourishing_share} of the children meet this. So a model that always says "
-        "yes already reaches an accuracy of {majority_accuracy}. Every model has to beat this value. The target is not "
-        "the national index, which uses only three of the four items, so we do not compare our rate with national "
-        "figures.",
+        "items were answered always or usually. {flourishing_share} of the children meet this. So a model that always "
+        "says yes already reaches an accuracy of {majority_accuracy}. Every model has to beat this value. The target "
+        "is not the national index, which uses only three of the four items, so we do not compare our rate with "
+        "national figures.",
         "results/data_quality.json"),
     6: Slide(
         "{features} of the {columns} columns are valid predictors",
@@ -85,19 +85,20 @@ SLIDES = {
                 "Codes become NA", "{na_cells} cells",
                 "Five folds", "stratified, seed 464",
             ],
-            "strategies": ["Four strategies", "fitted on the training folds only"],
+            "strategies": ["Four strategies", "fitted on the training folds,\nfor clustering on all children"],
             "analyses": [
                 "One decision at a time", "Sect. 5.1",
                 "Classification", "Sects. 5.2, 5.3",
-                "Clustering", "Sect. 5.4, target left out",
+                "Clustering", "Sect. 5.4, without folds",
                 "Extension E3", "Sect. 6, shared errors",
             ],
             "question": "RQ2: Do preprocessing choices change performance, clusters and conclusions?",
         },
-        "Every analysis starts from the same file, the same {features} features and the same five folds. The code "
-        "checks the file with a checksum before it starts. The four preprocessing strategies are fitted on the "
-        "training folds only, so a held-out child never influences its own preparation. From here the work splits into "
-        "four analyses. Clustering is the only one that uses all children at once, and it never sees the target.",
+        "Every analysis starts from the same file and the same {features} features. The code checks the file with a "
+        "checksum before it starts. For classification and for the extension E3, all models use the same five folds. "
+        "The strategies are fitted on the training folds only, so a held-out child never influences its own "
+        "preparation. Clustering has no held-out fold. There the strategies are fitted on all children, and the "
+        "target is read only after the clusters are final.",
         "results/data_quality.json, results/run_info.json"),
     9: Slide(
         "Four strategies, one decision changed at a time",
@@ -111,11 +112,11 @@ SLIDES = {
                 "S1 → S3", "measures the fill method",
             ],
         },
-        "The strategies form a chain of single changes. S0 and S1 both write the most frequent answer. S0 keeps the "
-        "code as a number, S1 turns every code into its own column. S2 gives missing values a level of their own, and "
-        "S3 draws a random answer from the training children. So each comparison changes exactly one decision. The "
-        "last column shows the consequence for a child who never had special education. S0, S1 and S3 write a starting age "
-        "that does not exist. Only S2 does not.",
+        "S0, S2 and S3 each differ from S1 in one decision. S0 and S1 both write the most frequent answer. S0 keeps "
+        "the code as a standardized number, S1 turns every code into its own column. S2 gives missing values a level "
+        "of their own, and S3 draws a random answer from the training children. So each comparison measures one "
+        "decision. The last column shows the consequence for a child who never had special education. S0, S1 and S3 "
+        "write a starting age that does not exist. Only S2 does not.",
         "results/strategy_outputs.csv, results/fill_example.csv"),
     10: Slide(
         "Encoding changes the scores, filling hardly does",
@@ -125,28 +126,37 @@ SLIDES = {
                 "One-hot instead of code numbers: LogReg +{LogReg_S0_S1_auc} AUC, kNN −{kNN_S0_S1_auc}, HistGB no "
                 "effect.",
                 "Missing values: no practical difference",
-                "None of the {na_contrasts} comparisons has an effect. The largest AUC change is {largest_na_auc}.",
+                "None of the {na_contrasts} comparisons has an effect. The largest mean AUC change is "
+                "{largest_na_auc}.",
                 "The better model changes",
                 "HistGB beats LogReg with S0. LogReg beats HistGB with S1, S2 and S3.",
+                "With many more gaps, filling matters",
+                "After 20% of the answers were deleted, S3 scores lower than S1: LogReg −{stress_LogReg_S3_auc} AUC, "
+                "HistGB −{stress_HistGB_S3_auc}.",
             ],
             "picture_alt": "Dot plot of the change in AUC and CA for each decision and classifier. Only the change "
                            "from S0 to S1 has effects.",
-            "source": "Mean and SD over five seeds. Effect: mean above SD, same sign in all seeds, at least 0.001.",
+            "source": "Mean and SD over five seeds. Effect: size of the mean above the SD and at least 0.001, same "
+                      "sign in all seeds.",
         },
-        "Each row compares two strategies on the same folds, repeated with five seeds. Filled markers are effects: the "
-        "mean exceeds the deviation over the seeds, all seeds agree, and the size is at least 0.001. We added the last "
-        "condition after the first run, and it only removes effects. The encoding is the only decision that matters, "
-        "and it helps logistic regression but hurts kNN. The way we fill missing values makes no practical difference. "
-        "So we can choose the filling by its meaning, and S2 does not invent answers. Note the last point: with S0 we "
-        "would have picked HistGB, with the other strategies logistic regression.",
-        "results/strategy_effects_summary.csv, results/classifier_gap.csv, results/strategy_effects_context.json"),
+        "Each row compares two strategies on the same folds, repeated with five seeds. Filled markers are effects: "
+        "the size of the mean exceeds the deviation over the seeds, all seeds agree, and the size is at least 0.001. "
+        "We added the last condition after the first run, and it only removes effects. For these scores, the encoding "
+        "is the only decision with an effect, and it helps logistic regression but hurts kNN. The way we fill missing "
+        "values makes no practical difference. So we can choose the filling by its meaning, and S2 writes no answer "
+        "where a question does not apply. The choice of the model also depends on the encoding: with S0 we would have "
+        "picked HistGB, with the other strategies logistic regression. The last point is a stress test. We deleted "
+        "20% of all answers at random. Then the filling matters: the random draw loses the most for LogReg and "
+        "HistGB, and S2 scores highest of the three strategies with one-hot encoding.",
+        "results/strategy_effects_summary.csv, results/classifier_gap.csv, results/strategy_effects_context.json, "
+        "results/stress_effects_summary.csv, results/stress_mcar20.csv"),
     23: Slide(
         "Plan for groups, do not judge single children",
         {
             "limits": [
                 "What limits the results",
                 "Candidate features were chosen with the target",
-                "The same parent reports target and predictors",
+                "One caregiver reports target and most predictors",
                 "No age, sex, race, income or insurance data",
                 "No hyperparameter tuning",
                 "One survey year: associations, not causes",
@@ -161,8 +171,8 @@ SLIDES = {
             ],
         },
         "Five limits matter most. The dataset authors chose the {candidates} candidate features by looking at the "
-        "target, so our scores may be slightly too high. The same parent answers the questions about the target and "
-        "the predictors. The file has no age, sex, race, income or insurance, so we cannot check fairness for these "
+        "target, so our scores may be too high. One caregiver answers the questions behind the target and behind most "
+        "predictors. The file has no age, sex, race, income or insurance, so we cannot check fairness for these "
         "groups. We did not tune the models. And one survey year shows associations, not causes. For the agency this "
         "means: use the results to plan programs for groups, and never to decide about a single child.",
         "results/data_quality.json"),

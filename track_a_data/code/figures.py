@@ -271,6 +271,7 @@ IMAGES = {
     "table03_feature_blocks": lambda: table_image(tables.blocks()),
     "table04_exclusions": lambda: table_image(tables.exclusion_groups()),
     "table05_strategy_effects": lambda: table_image(tables.effects()),
+    "table_a2_after_deletion": lambda: table_image(tables.effects_after_deletion()),
 }
 
 

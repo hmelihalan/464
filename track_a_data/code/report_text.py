@@ -1,4 +1,4 @@
-"""The text of the report sections of Track A: 3.1, 3.2, 4, 5.1, 7.1 and the appendix.
+"""The text of the report sections of Track A: 3.1, 3.2, 4, 5.1, 7.1 and the appendices.
 
 Results appear only as names such as {children}; numbers.py replaces them. Keys
 such as [Bethell2019] stand for the entries of report/references.csv. The
@@ -41,21 +41,22 @@ CONTENT = [
     Heading(2, "3.1", "Pipeline"),
     Paragraph(
         "Figure 1 shows the pipeline of the project. It starts from one file, the strict extract of the public "
-        "dataset NSCH-Flourishing-ML [ArcosArgudo2026], with {children} children and {columns} columns. Before the "
-        "code uses the data, it compares the SHA-256 checksum of this file with a stored value. After {excluded} "
-        "columns are set aside (Table 4), {features} valid features remain, and every experiment uses all of them. "
-        "The special survey codes in these features then become missing values (NA).", first=True),
+        "dataset NSCH-Flourishing-ML [Arcos2026], with {children} children and {columns} columns (Sect. 4.1). "
+        "Before the code uses the data, it compares the SHA-256 checksum of this file with a stored value. After "
+        "{excluded} columns are set aside (Table 4), {features} valid features remain, and every experiment uses "
+        "all of them. The special survey codes in these features then become missing values (NA).", first=True),
     Figure(
         "1", "fig01_pipeline",
-        "The pipeline of the project. Dashed boxes mark the steps that never see the target.",
+        "The pipeline of the project. Dashed boxes mark the clustering branch, which uses all children and reads "
+        "the target only after the clusters are final.",
         "Flow chart from the strict extract through column selection, the conversion of special codes, the "
         "five-fold split and the four strategies S0 to S3 to the four analyses and the answer to RQ2.", 10.6),
     Paragraph(
-        "All experiments share one split. The children are divided into five stratified folds with random seed "
-        "464, and a file in the repository records the fold of each child. Filling, encoding and scaling are "
-        "fitted on four folds and applied to the fifth. A held-out child therefore influences neither the "
-        "preparation of the data nor the classifier. Only the analysis in Sect. 5.1 repeats the split with four "
-        "further seeds, to show how much a result moves by chance.", first=True),
+        "All classification experiments share one split. The children are divided into five stratified folds with "
+        "random seed 464, and a file in the repository records the fold of each child. Filling, encoding and "
+        "scaling are fitted on four folds and applied to the fifth. A held-out child therefore influences neither "
+        "the preparation of the data nor the classifier. Only the analysis in Sect. 5.1 repeats the split with "
+        "four further seeds, to show how much a result moves by chance.", first=True),
     Paragraph(
         "Four analyses build on the prepared data. Section 5.1 changes one preprocessing decision at a time and "
         "measures the consequence for three classifiers. Sections 5.2 and 5.3 compare the classification "
@@ -71,26 +72,27 @@ CONTENT = [
         "scikit-learn {scikit_learn}, pandas {pandas}, NumPy {numpy})."),
     Heading(2, "3.2", "Preprocessing Strategies"),
     Paragraph(
-        "RQ2 asks for at least three strategies; we compare four, which Table 1 defines. Two neighboring "
-        "strategies differ in exactly one decision, so each comparison measures this decision alone: S0 against S1 "
-        "measures the encoding, S1 against S2 the representation of missing values, and S1 against S3 the fill "
-        "method. All four strategies use the same {features} features and leave no cell empty. The reasons for "
-        "each step follow.", first=True),
+        "RQ2 asks for at least three strategies; we compare four, which Table 1 defines. S0, S2 and S3 each differ "
+        "from S1 in one decision. S0 against S1 measures the encoding together with the scaling that belongs to "
+        "it: standardized code numbers against unscaled columns of zeros and ones. S1 against S2 measures the "
+        "representation of missing values, and S1 against S3 the fill method. All four strategies use the same "
+        "{features} features and leave no cell empty. The reasons for each step follow.", first=True),
     TableItem(tables.strategies),
     Paragraph(
         "In the 2023 data, code 95 marks a legitimate skip: another answer, for example that the child had no "
         "medical visit in the past year, shows that the question does not apply. Code 99 marks a question without "
         "a valid answer [CAHMI2026]. Both codes explain why an answer is absent and say nothing about its content, "
         "so both become NA. In {zero_features} derived features, code 0 means that the item does not apply, for "
-        "example because the child never received special education. It becomes NA for the same reason. Code 0 "
-        "stays a valid answer where it names a group or a count of zero. In CSHCNtype_23, for example, it marks "
-        "the children without special health care needs.", lead="Special codes.", first=True),
+        "example because the child never received special education. The codebook declares this code as missing "
+        "(for CareCoor_23 in its identical copy CareCoorR_23) [CAHMI2026], so it becomes NA as well. Where the "
+        "codebook keeps code 0 as an answer, we keep it too. In CSHCNtype_23, for example, it marks the children "
+        "without special health care needs.", lead="Special codes.", first=True),
     Paragraph(
         "Almost every child has at least one NA (Sect. 4.3), so removing incomplete rows is not an option, and "
         "most algorithms cannot handle an empty cell. S0 and S1 write the most frequent code of the feature, a "
         "common baseline for categorical data. S2 gives NA a level of its own (constant-category imputation) and "
         "thus claims nothing about the answer. The official guide to the survey advises against this for "
-        "unanswered questions, because their true answer belongs to one of the existing categories [HRSA2026]. We "
+        "unanswered questions, because their true answer belongs to one of the existing categories [HRSAGuide]. We "
         "still test it, because most missing cells in this dataset are not unanswered questions (Sect. 4.3). S3 "
         "draws a random answer from the answers of the training children. This keeps the distribution of the "
         "feature, which the most frequent code would narrow.", lead="Filling."),
@@ -107,35 +109,39 @@ CONTENT = [
     Paragraph(
         "Count features, and in S0 all features, are standardized to mean 0 and standard deviation (SD) 1, because "
         "k-nearest neighbors, penalized logistic regression and principal component analysis depend on the scale "
-        "of the columns. One-hot columns keep the values 0 and 1.", lead="Scaling."),
+        "of the columns. One-hot columns keep the values 0 and 1. They already share one range, and standardizing "
+        "them would give rare answers a large weight.", lead="Scaling."),
     Paragraph(
-        "Two neighboring strategies are scored on the same folds, and the five differences are averaged. This "
-        "pairing removes the variation between folds, which matters because the AUC of a single run varies over "
-        "its folds with an SD of {fold_sd_low} to {fold_sd_high}. The comparison uses three classifiers that work "
-        "in different ways: logistic regression (LogReg), histogram gradient boosting (HistGB) and k-nearest "
-        "neighbors (kNN). It runs with five seeds (464 to 468), which change the folds and the random values of S3 "
-        "but not the random state of HistGB. We call a difference an effect only if its mean exceeds its SD over "
-        "the seeds, all five seeds agree on its sign, and its size is at least 0.001. The first two conditions "
-        "were set before the runs. We added the third after the first run, because the SDs were so small that a "
-        "difference of {smallest_steady_auc} met the first two. It can only remove effects, never add one, and its "
-        "value is the tolerance that the project accepts between two computers.", lead="Judging a difference."),
+        "The two strategies of a comparison are scored on the same folds, and the five differences are averaged. "
+        "This pairing removes the variation between folds. It matters because the area under the ROC curve (AUC) "
+        "of a single run varies over its folds with an SD of {fold_sd_low} to {fold_sd_high}. The comparison uses "
+        "three classifiers that work in different ways: logistic regression (LogReg), histogram gradient boosting "
+        "(HistGB) and k-nearest neighbors (kNN). It runs with five seeds (464 to 468), which change the folds and "
+        "the random values of S3 but not the random state of HistGB. We call a difference an effect only if the "
+        "size of its mean exceeds its SD over the seeds, all five seeds agree on its sign, and its size is at "
+        "least 0.001. The first two conditions were set before the runs. We added the third after the first run, "
+        "because the SDs were so small that a difference of {smallest_steady_auc} met the first two. It can only "
+        "remove effects, never add one, and its value is the tolerance that the project accepts between two "
+        "computers.", lead="Judging a difference."),
     Heading(1, "4", "Data"),
     Heading(2, "4.1", "Source and Target"),
     Paragraph(
         "The data come from the 2023 National Survey of Children’s Health (NSCH), which the U.S. Census Bureau "
         "conducts every year. The survey selects one child per household at random, and a parent or another "
         "caregiver answers the questions about this child [Census2025]. Arcos-Argudo et al. turned the public file "
-        "into the machine-learning dataset NSCH-Flourishing-ML [ArcosArgudo2026]. Of {survey_records} records, "
+        "into the machine-learning dataset NSCH-Flourishing-ML [Arcos2026]. Of {survey_records} records, "
         "{aged_6_to_17} belong to children aged 6 to 17, and {children} of these have a valid answer to all four "
-        "target items. We use the strict extract of this dataset. It has {children} rows, one per child, and "
-        "{columns} columns.", first=True),
+        "target items. We use the final file of the authors’ public repository (its name is in Table 4) and call "
+        "it the strict extract. Its SHA-256 checksum starts with {sha256_start}. It has one row per child and "
+        "{columns} columns: {candidates} candidate predictors, the target, a row number and three survey design "
+        "columns.", first=True),
     Paragraph(
         "The target, flourishing_all4, states whether a child meets four criteria. It is 1 if the respondent "
         "answered “always” or “usually” to all four items: the child shows interest and curiosity in learning new "
         "things, works to finish tasks, stays calm and in control when faced with a challenge, and cares about "
         "doing well in school. Otherwise it is 0. The national index for this age group uses only the first three "
-        "items [Bethell2019], so the rates in this report must not be compared with published national rates. We "
-        "use the target as stored and do not recompute it."),
+        "items [Bethell2019, CAHMI2026], so the rates in this report must not be compared with published national "
+        "rates. We use the target as stored and do not recompute it."),
     Paragraph(
         "The classes are mildly imbalanced (Fig. 2a): {flourishing} children ({flourishing_share}) meet all four "
         "criteria and {not_flourishing} do not. With the survey weights, the share is "
@@ -157,14 +163,14 @@ CONTENT = [
     Paragraph(
         "Four checks support this division. First, the file contains neither the four target items nor K7Q83_R, a "
         "related item on homework. The {removed_by_authors} further flourishing variables that the dataset authors "
-        "removed [ArcosArgudo2026] are absent as well. Second, no single feature gives the target away. We scored "
+        "removed [Arcos2026] are absent as well. Second, no single feature gives the target away. We scored "
         "each feature alone, using the target rate of each answer among the training children. The strongest "
         "feature, K8Q32 (how often the respondent felt that the child does things that bother them a lot), reaches "
         "an AUC of {best_single_auc}. Third, no answer settles the target: among answers given by at least "
-        "{smallest_group} children, the smallest group recommended for this survey [HRSA2026], the target rate "
-        "lies between {lowest_rate} and {highest_rate}. Fourth, one label needs an explanation. FamResilience_23 "
-        "is documented as a “family flourishing” measure, but it counts positive answers to four questions about "
-        "how the family faces problems [CAHMI2026] and contains no target item.", first=True),
+        "{smallest_group} children, the smallest group recommended for this survey [HRSAGuide], the target rate "
+        "lies between {lowest_rate} and {highest_rate}. Fourth, FamResilience_23 is documented as a “family "
+        "flourishing” measure, but it counts positive answers to four questions about how the family faces "
+        "problems [CAHMI2026] and contains no target item.", first=True),
     Paragraph(
         "One further column, ASDDrType_23, is excluded by a general rule: a feature with more than 90% NA would "
         "consist mostly of filled values. This column names the type of doctor who first diagnosed autism. It is "
@@ -175,9 +181,11 @@ CONTENT = [
         "We checked the file for duplicates, constant columns and invalid codes. The row number child_id is "
         "unique, and no two rows are equal when it is ignored. For {same_answers} children, the answers to all "
         "features equal those of an earlier child, but other columns differ, so we keep them. No column is "
-        "constant, but {duplicate_columns} columns repeat another column exactly and are excluded (Table 4). All "
-        "{observed_codes} combinations of column and code in the file appear in the official documentation, and no "
-        "cell is blank, so the file contains no invalid code.", first=True),
+        "constant, but {duplicate_columns} columns repeat another column exactly. We exclude them (Table 4), "
+        "because a copy adds no information and would count the same answer twice, for example in the distances of "
+        "kNN. All {observed_codes} combinations of column and code in the file are documented, the two target "
+        "values by the dataset authors and all others by the official survey documents. No cell is blank, so the "
+        "file contains no invalid code.", first=True),
     Paragraph(
         "Missing values need more attention. After the special codes are converted, {na_cells} feature cells "
         "({na_share}) are NA. They are spread over almost all children: {na_children} have at least one, with a "
@@ -210,15 +218,18 @@ CONTENT = [
         "The {features} features are answers to single questions or indicators that the data providers derived "
         "from several answers. Of these, {nominal} are nominal, {ordinal} ordinal, {binary} binary and {counts} "
         "counts. The remaining {mixed} are mixed: they combine an ordered scale with one answer outside the order, "
-        "such as “this child’s school does not give these grades”. No feature is continuous.", first=True),
+        "such as “this child’s school does not give these grades”. No feature is continuous. The types follow the "
+        "type table of the project, which counts some features with a natural order, such as MotherMH_23, as "
+        "nominal. This changes no model input, because the strategies only separate the count features from all "
+        "others.", first=True),
     Paragraph(
         "Table 3 groups the features into {blocks} blocks of related questions. The blocks come from the rank "
         "correlations between the features (average linkage on one minus the absolute correlation, cut at 0.6); "
         "the target was not used. They show that many features repeat the same information. The largest block "
-        "holds {largest_block} features on health conditions and special health care needs. The strongest single "
-        "features belong to the blocks on parenting strain, adverse experiences and health conditions. Table A1 in "
-        "the appendix lists all {columns} attributes with description, type and role. The meaning of every answer "
-        "code is in the data dictionary of the submitted workbook."),
+        "holds {largest_block} features on health conditions and care needs. The strongest single features belong "
+        "to the blocks on parenting strain, social and relational risks, and health conditions. Table A1 in the "
+        "appendix lists all {columns} attributes with description, type and role. The meaning of every answer code "
+        "is in the data dictionary of the submitted workbook."),
     TableItem(tables.blocks),
     Heading(1, "5", "Analysis and Results"),
     Heading(2, "5.1", "Effect of Preprocessing Decisions"),
@@ -236,46 +247,62 @@ CONTENT = [
         "numbers with one-hot columns raises the AUC of LogReg by {LogReg_S0_S1_auc} and its CA by "
         "{LogReg_S0_S1_ca}, which is about {LogReg_S0_S1_children} more correctly classified children. The same "
         "change lowers the AUC of kNN by {kNN_S0_S1_auc} and its CA by {kNN_S0_S1_ca}, or about "
-        "{kNN_S0_S1_children} children. HistGB shows no measurable effect. We see a likely explanation in how the "
-        "models work, although we did not test it. A linear model can weight each answer separately only after "
-        "one-hot encoding, whereas a tree model can already split the code numbers where it needs to. For kNN, "
-        "one-hot encoding removes the order of the answers: “never” is then as far from “rarely” as from “always”.",
+        "{kNN_S0_S1_children} children. HistGB shows no measurable effect. One split can mislead: with seed 464, "
+        "the split of Sect. 5.2, the CA of LogReg rises by {LogReg_S0_S1_ca_464}, more than with any other seed.",
         first=True),
     Paragraph(
-        "The treatment of missing values makes no practical difference. Replacing the most frequent code with a "
-        "separate level (S2) or a random draw (S3) changes the AUC by at most {largest_na_auc}, and none of the "
-        "{na_contrasts} comparisons meets the three conditions. In {na_steady_contrasts} of them all seeds agree "
-        "on the sign of the AUC difference, so a very small difference may exist, but it stays below 0.001. The "
-        "largest change in CA ({largest_na_ca}, kNN) is about as large as its SD, and the seeds disagree on its "
-        "sign. The step from S1 to S2 also shows that knowing which answers are missing adds almost nothing to the "
-        "prediction once the other features are known."),
+        "We see a likely explanation in how the models work, although we did not test it. A linear model can weight "
+        "each answer separately only after one-hot encoding, whereas a tree model can already split the code numbers "
+        "where it needs to. For kNN, one-hot encoding removes the order of the answers: “never” is then as far from "
+        "“rarely” as from “always”. The change of scale may also play a part, because distances depend on it."),
+    Paragraph(
+        "The treatment of missing values makes no practical difference to these scores; Sect. 5.4 examines the "
+        "clusters separately. Replacing the most frequent code with a separate level (S2) or a random draw (S3) "
+        "changes the mean AUC by at most {largest_na_auc}, and none of the {na_contrasts} comparisons meets the "
+        "three conditions. In {na_steady_contrasts} of them all seeds agree on the sign of the AUC difference, so a "
+        "very small difference may exist, but its mean stays below 0.001. The largest change in CA "
+        "({largest_na_ca}, kNN) is about as large as its SD, and the seeds disagree on its sign. The step from S1 "
+        "to S2 also shows that knowing which answers are missing adds almost nothing to the prediction once the "
+        "other features are known."),
+    Paragraph(
+        "This result holds for the gaps in this dataset, not in general. Outside the {structural_features} features "
+        "of Fig. 2b, only {other_features_na_share} of the cells are NA. As a stress test, we deleted each answer "
+        "with a probability of 20%, whatever its content, and repeated all comparisons. The AUC then falls by "
+        "{stress_loss_low} to {stress_loss_high}, and the treatment of missing values matters (Table A2). Compared "
+        "with S1, the random draw (S3) lowers the AUC of LogReg by {stress_LogReg_S3_auc} and that of HistGB by "
+        "{stress_HistGB_S3_auc}; for kNN, it raises the CA by {stress_kNN_S3_ca}. All three are effects. The "
+        "separate level (S2) scores higher than S1 for every classifier in both AUC and CA. Three of these six "
+        "differences are effects, the largest in the CA of kNN ({stress_kNN_S2_ca}). Real nonresponse can also "
+        "depend on the answer itself, which this test does not cover."),
     Paragraph(
         "The encoding also changes a conclusion, which is the stability aspect of RQ2. With S0, HistGB has a "
         "higher AUC than LogReg by {gap_S0}. With S1, S2 and S3, LogReg leads by {gap_S2} to {gap_S1}. CA shows "
         "the same reversal, and all five seeds agree in every case. A team that had tried only S0 would have "
         "preferred another model than a team that had tried only S1. The choice among S1, S2 and S3 would not have "
-        "mattered."),
+        "changed this preference."),
     Paragraph(
         "Two practical conclusions follow. First, the encoding should be chosen together with the classifier, and "
-        "both should be reported. Second, the treatment of missing values can be chosen for its meaning, because "
-        "it costs no measurable performance. S2 is then the natural choice for profiles and explanations, since it "
-        "is the only strategy that writes no answer where a question did not apply. One caution concerns the SDs. "
-        "The seeds change the folds but not the children, so the SDs describe the randomness of the procedure and "
-        "not the uncertainty of a new survey."),
+        "both should be reported. Second, with the gaps of this dataset, the treatment of missing values can be "
+        "chosen for its meaning, because it costs no measurable performance. S2 is then the natural choice for "
+        "profiles and explanations, since it is the only strategy that writes no answer where a question did not "
+        "apply. In the stress test, it also scored highest among the strategies with one-hot encoding. One caution "
+        "concerns the SDs. The seeds change the folds but not the children, so the SDs describe the randomness of "
+        "the procedure and not the uncertainty of a new survey."),
     Heading(1, "7", "Conclusions"),
     Heading(2, "7.1", "Limitations and Responsible Use"),
     Paragraph("The following limitations apply to all results in this report.", first=True),
     Paragraph(
         "The dataset authors selected the {candidates} candidate predictors by their mutual information with the "
-        "target, computed on {selection_children} of the children [ArcosArgudo2026]. In our cross-validation, each "
+        "target, computed on {selection_children} of the children [Arcos2026]. In our cross-validation, each "
         "of these children is held out once, although the list of candidates already contains information about "
-        "them. Our scores may therefore be slightly too optimistic. Comparisons between strategies are affected "
-        "less, because all strategies use the same features.", lead="Candidates chosen with the target."),
+        "them. Our scores may therefore be too optimistic. We cannot measure by how much, because the file "
+        "contains only the selected candidates. Comparisons between strategies should be affected less, because "
+        "all strategies use the same features.", lead="Candidates chosen with the target."),
     Paragraph(
-        "The same person reports the target and the predictors at the same time. A parent who finds the care of a "
-        "child difficult may also judge the behavior of the child more severely, so a part of every association "
-        "may describe the respondent rather than the child. Parents also tend to report positively, which can "
-        "overstate flourishing [Bethell2019].", lead="One respondent."),
+        "One caregiver answers the questions behind the target and behind most predictors. A parent who finds the "
+        "care of a child difficult may also judge the behavior of the child more severely, so a part of these "
+        "associations may describe the respondent rather than the child. Parents also tend to report positively, "
+        "which can overstate flourishing [Bethell2019].", lead="One respondent."),
     Paragraph(
         "The file has no columns for age, sex, race, income or insurance. We therefore cannot check whether the "
         "models work equally well for these groups, and we cannot adjust for them. The subgroup analysis in Sect. "
@@ -301,16 +328,22 @@ CONTENT = [
 APPENDIX = [
     Heading(1, "", "Appendix A: Data Dictionary"),
     Paragraph(
-        "Table A1 lists every attribute of the file with the pages of the source document that describe it. "
-        "The sheet data_dictionary of the submitted workbook adds the answer codes and the full source names.",
-        first=True),
+        "Table A1 lists every attribute of the file and the pages that describe it. The sheet data_dictionary of "
+        "the submitted workbook adds the answer codes.", first=True),
     TableItem(tables.dictionary),
-    Heading(1, "", "Appendix B: Program Output of the Data and Preprocessing Steps"),
+    Heading(1, "", "Appendix B: Stress Test with Deleted Answers"),
+    Paragraph(
+        "Table A2 repeats the comparisons of Table 5 on data in which each answer of a child was deleted with a "
+        "probability of 20%, whatever the answer was. For a given seed, all strategies and classifiers receive the "
+        "same gaps, in the training folds and in the held-out fold. Section 5.1 discusses the result.", first=True),
+    TableItem(tables.effects_after_deletion),
+    Heading(1, "", "Appendix C: Program Output of the Data and Preprocessing Steps"),
     Paragraph(
         "The figures below are screenshots of the program runs behind Sects. 3, 4 and 5.1. Figure A1 belongs to "
         "the data dictionary (Table A1), Fig. A2 to the excluded columns (Table 4), Fig. A3 to the data quality "
-        "checks (Sect. 4.3) and Fig. A4 to the comparison of the strategies (Table 5). Figure A5 shows the "
-        "submitted workbook, and Fig. A6 the check that compares it with the source file.", first=True),
+        "checks (Sect. 4.3), Fig. A4 to the comparison of the strategies (Table 5) and Fig. A5 to the stress test "
+        "(Table A2). Figure A6 shows the submitted workbook, and Fig. A7 the check that compares it with the source "
+        "file.", first=True),
     Figure(
         "A1", "run_a1_dictionary",
         "Building the data dictionary.",
@@ -325,14 +358,18 @@ APPENDIX = [
         "Console window with the counts of duplicates, constant columns, codes and missing cells."),
     Figure(
         "A4", "run_a4_effects",
-        "Comparing neighboring strategies over five seeds.",
+        "Comparing the strategies over five seeds.",
         "Console window with the mean change, SD and verdict for every decision and classifier."),
     Figure(
-        "A5", "run_a6_workbook",
+        "A5", "run_a5_stress",
+        "Repeating the comparison after 20% of the answers were deleted.",
+        "Console window with the scores before and after the deletion and the verdict for every comparison."),
+    Figure(
+        "A6", "run_a6_workbook",
         "The submitted workbook in Excel, sheet modelling_data.",
         "Excel window with the first rows of the sheet modelling_data."),
     Figure(
-        "A6", "run_a6_delivery",
+        "A7", "run_a6_delivery",
         "Writing the workbook and comparing it with the source file.",
         "Console window with rows, columns and the number of different cells per sheet."),
 ]

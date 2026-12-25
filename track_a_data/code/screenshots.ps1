@@ -1,4 +1,4 @@
-# Takes the screenshots of Appendix B from real windows. Windows and Excel only.
+# Takes the screenshots of Appendix C from real windows. Windows and Excel only.
 #
 #   powershell -File track_a_data\code\screenshots.ps1
 #   powershell -File track_a_data\code\screenshots.ps1 -Only run_a3_quality
@@ -109,6 +109,7 @@ $consoles = @(
     @{ Name = 'run_a2_exclusions'; Module = 'track_a_data.code.exclusions'; Lines = 18 },
     @{ Name = 'run_a3_quality'; Module = 'track_a_data.code.quality'; Lines = 20 },
     @{ Name = 'run_a4_effects'; Module = 'track_a_data.code.effects'; Lines = 34 },
+    @{ Name = 'run_a5_stress'; Module = 'track_a_data.code.stress'; Lines = 47 },
     @{ Name = 'run_a6_delivery'; Module = 'track_a_data.code.delivery'; Lines = 12; Options = '--fresh' }
 )
 foreach ($console in $consoles) {

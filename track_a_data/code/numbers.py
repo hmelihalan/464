@@ -50,6 +50,11 @@ def text(value) -> str:
     return str(value)
 
 
+def minor_version(value) -> str:
+    """Return 3.11 for 3.11.0. The tracks used different patch releases of Python."""
+    return ".".join(value.split(".")[:2])
+
+
 def _quality(field: str, form=whole) -> Source:
     return Source("data_quality.json", field, form)
 
@@ -58,12 +63,21 @@ def _effect(contrast: str, classifier: str, column: str, form=size) -> Source:
     return Source("strategy_effects_summary.csv", f"contrast={contrast} classifier={classifier} {column}", form)
 
 
+def _stress_effect(contrast: str, classifier: str, column: str) -> Source:
+    return Source("stress_effects_summary.csv", f"contrast={contrast} classifier={classifier} {column}", size)
+
+
+def _stress_loss(strategy: str, classifier: str) -> Source:
+    return Source("stress_mcar20.csv", f"strategy={strategy} classifier={classifier} mean_delta_auc", size)
+
+
 def _gap(strategy: str) -> Source:
     return Source("classifier_gap.csv", f"strategy={strategy} mean_gap_auc", size)
 
 
 SOURCES = {
     # The file and its origin
+    "sha256_start": _quality("file.sha256", lambda value: value[:12]),
     "children": _quality("file.rows"),
     "columns": _quality("file.columns"),
     "features": _quality("file.features"),
@@ -73,7 +87,7 @@ SOURCES = {
     "without_valid_target": _quality("published_sample_flow.removed_without_valid_answers"),
     "candidates": _quality("published_selection.candidate_predictors"),
     "selection_children": _quality("published_selection.children_used"),
-    "python": Source("run_info.json", "versions.python", text),
+    "python": Source("run_info.json", "versions.python", minor_version),
     "scikit_learn": Source("run_info.json", "versions.scikit-learn", text),
     "pandas": Source("run_info.json", "versions.pandas", text),
     "numpy": Source("run_info.json", "versions.numpy", text),
@@ -126,6 +140,8 @@ SOURCES = {
     "fold_sd_high": Source("strategy_effects_context.json", "fold_sd_auc.kNN", three),
     "LogReg_S0_S1_auc": _effect("S0_to_S1", "LogReg", "mean_delta_auc"),
     "LogReg_S0_S1_ca": _effect("S0_to_S1", "LogReg", "mean_delta_ca"),
+    "LogReg_S0_S1_ca_464": Source(
+        "strategy_effects.csv", "contrast=S0_to_S1 classifier=LogReg seed=464 delta_ca", three),
     "LogReg_S0_S1_children": _effect("S0_to_S1", "LogReg", "mean_delta_children", lambda value: whole(abs(value))),
     "kNN_S0_S1_auc": _effect("S0_to_S1", "kNN", "mean_delta_auc"),
     "kNN_S0_S1_ca": _effect("S0_to_S1", "kNN", "mean_delta_ca"),
@@ -138,6 +154,13 @@ SOURCES = {
     "gap_S0": _gap("S0"),
     "gap_S1": _gap("S1"),
     "gap_S2": _gap("S2"),
+    # After 20% of the answers were deleted
+    "stress_loss_low": _stress_loss("S0", "LogReg"),
+    "stress_loss_high": _stress_loss("S1", "kNN"),
+    "stress_LogReg_S3_auc": _stress_effect("S1_to_S3", "LogReg", "mean_delta_auc"),
+    "stress_HistGB_S3_auc": _stress_effect("S1_to_S3", "HistGB", "mean_delta_auc"),
+    "stress_kNN_S3_ca": _stress_effect("S1_to_S3", "kNN", "mean_delta_ca"),
+    "stress_kNN_S2_ca": _stress_effect("S1_to_S2", "kNN", "mean_delta_ca"),
 }
 
 

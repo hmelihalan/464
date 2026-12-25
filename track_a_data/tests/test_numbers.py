@@ -12,7 +12,7 @@ TEXTS = {"report": report_text.all_texts(), "slides": slides_text.all_texts()}
 PLACEHOLDER = re.compile(r"\{(\w*)\}")
 # Digits that are names or fixed settings and not results.
 NAMES = re.compile(
-    r"\[[A-Z]\w+\d{4}(?:, [A-Z]\w+\d{4})*\]"  # citation keys
+    r"\[[A-Z]\w+(?:, [A-Z]\w+)*\]"  # citation keys
     r"|\b(?:Tables?|Figs?\.|Figures?|Sects?\.|Sections?) [A-Z]?\d+(?:\.\d+)?[a-z]?"
     r"(?:(?:, | and | to )[A-Z]?\d+(?:\.\d+)?[a-z]?)*"
     r"|\b[\w-]*[A-Za-z][\w-]*\b"  # S0, RQ2, K8Q32, SHA-256
@@ -24,6 +24,7 @@ SETTINGS = {
     "464 to 468", "464",  # seeds
     "0.001",  # tolerance, contract/DECISIONS.md section 2
     "90%",  # rule for sparse features, D2
+    "20%",  # share of answers deleted in A5
     "0.6",  # distance at which the feature blocks were cut
 }
 
@@ -34,8 +35,13 @@ SETTINGS = {
     ("LogReg_S0_S1_auc", "0.0061"),
     ("kNN_S0_S1_auc", "0.0053"),
     ("LogReg_S0_S1_children", "171"),
+    ("LogReg_S0_S1_ca_464", "0.007"),
+    ("stress_HistGB_S3_auc", "0.0074"),
+    ("stress_kNN_S2_ca", "0.0192"),
     ("best_single_auc", "0.712"),
     ("na_contrasts", "six"),
+    ("python", "3.11"),  # the other tracks ran another patch release
+    ("sha256_start", "36bf8bfc0fc0"),
 ])
 def test_number_is_read_from_its_file(name, printed):
     assert numbers.printed()[name] == printed

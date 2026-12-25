@@ -7,12 +7,11 @@ import pandas as pd
 import pytest
 from docx.oxml.ns import qn
 
-from track_a_data.code import common, report, report_text
+from track_a_data.code import common, report, report_text, tables
 
 
 REPORT = common.REPORT / "report_sections.docx"
 LABEL = re.compile(r"(Table|Fig\.) ([A-Z]?\d+[a-z]?)\.")
-KEY = re.compile(r"[A-Z][A-Za-z]+\d{4}")
 
 
 @pytest.fixture(scope="module")
@@ -54,7 +53,7 @@ def test_sections_carry_the_reserved_numbers(document):
             subsection += 1
             numbers.append((f"{section}.{subsection}", paragraph.text))
     assert [number for number, _ in numbers] == [
-        "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "4.4", "5", "5.1", "7", "7.1", "", ""]
+        "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "4.4", "5", "5.1", "7", "7.1", "", "", ""]
     expected = [item for item in [*report_text.CONTENT, *report_text.APPENDIX] if isinstance(item, report_text.Heading)]
     assert numbers == [(item.number, item.title) for item in expected]
 
@@ -72,7 +71,7 @@ def test_captions_stand_above_tables_and_below_figures(body):
 
 def test_reserved_tables_and_figures_are_present_and_cited(body):
     captions = [LABEL.match(text).groups() for style, text, *_ in body if style in ("tablecaption", "figurecaption")]
-    assert {("Table", "1"), ("Table", "3"), ("Table", "4"), ("Table", "5"), ("Table", "A1"),
+    assert {("Table", "1"), ("Table", "3"), ("Table", "4"), ("Table", "5"), ("Table", "A1"), ("Table", "A2"),
             ("Fig.", "1"), ("Fig.", "2a"), ("Fig.", "2b"), ("Fig.", "3")} <= set(captions)
     assert len(captions) == len(set(captions))
     prose = " ".join(text for style, text, _, is_table in body
@@ -90,7 +89,7 @@ def test_tables_are_word_tables_with_a_repeated_header(document):
 
 def test_pictures_have_an_alternative_text_and_fit_the_column(document):
     pictures = list(document.element.body.iter(qn("wp:inline")))
-    assert len(pictures) == 10
+    assert len(pictures) == 11
     for picture in pictures:
         assert len(picture.docPr.get("descr")) > 20
         assert picture.extent.cx <= report.TEXT_WIDTH
@@ -103,6 +102,15 @@ def test_column_names_are_never_hyphenated(document):
     assert all(run.font.no_proof for run in runs)
 
 
+def test_pages_in_the_attribute_list_name_their_document():
+    pages = {row[1]: row[6] for row in tables.dictionary().rows}
+    assert pages["K8Q31"] == "T56; C16"  # topical variable list, codebook
+    assert pages["mhneeds_23"] == "C70; C71"
+    assert pages["SC_CSHCN"] == "S2"  # screener variable list
+    assert pages["child_id"] == "Sect. 2.3"  # paper of the dataset authors
+    assert all(re.fullmatch(r"[CST]\d+(?:; [CST]\d+)*|Sect\. .+", page) for page in pages.values())
+
+
 def test_no_placeholder_or_personal_data_is_left(document, body):
     assert not any("{" in text or "}" in text for _, text, *_ in body)
     properties = document.core_properties
@@ -110,7 +118,45 @@ def test_no_placeholder_or_personal_data_is_left(document, body):
 
 
 def test_every_citation_key_has_a_checked_reference(body):
-    cited = {key for _, text, *_ in body for group in re.findall(r"\[([^\]]+)\]", text) for key in KEY.findall(group)}
+    cited = {key for _, text, *_ in body for group in re.findall(r"\[([^\]]+)\]", text) for key in group.split(", ")}
     references = pd.read_csv(common.REPORT / "references.csv").set_index("key")
     assert cited == set(references.index)
+    assert {"Arcos2026", "Bethell2019", "Census2025", "HRSAGuide"} < cited  # the keys of Track B's reference list
     assert references[["reference", "url", "supports", "checked"]].notna().all().all()
+
+
+def test_findings_in_words_agree_with_the_results():
+    """Sect. 5.1 and slide 10 state these findings without quoting a number."""
+    summary = pd.read_csv(common.RESULTS / "strategy_effects_summary.csv").set_index(["contrast", "classifier"])
+    effect = summary[["verdict_auc", "verdict_ca"]].eq("effect")
+    assert effect.index[effect.all(axis=1)].tolist() == [("S0_to_S1", "LogReg"), ("S0_to_S1", "kNN")]
+    assert effect.any(axis=1).sum() == 2
+    missing_values = summary.drop(index="S0_to_S1", level="contrast")
+    largest = missing_values.loc[missing_values["mean_delta_ca"].abs().idxmax()]
+    assert largest.name[1] == "kNN" and largest["seeds_with_same_sign_ca"] < 5
+    assert largest["mean_delta_ca"] / largest["sd_delta_ca"] == pytest.approx(1, abs=0.2)
+    gap = pd.read_csv(common.RESULTS / "classifier_gap.csv").set_index("strategy")
+    for metric in ("auc", "ca"):
+        assert gap[f"mean_gap_{metric}"].gt(0).to_dict() == {"S0": False, "S1": True, "S2": True, "S3": True}
+        assert gap[f"seeds_with_same_sign_{metric}"].eq(5).all()
+    deltas = pd.read_csv(common.RESULTS / "strategy_effects.csv")
+    encoding = deltas[deltas["contrast"].eq("S0_to_S1") & deltas["classifier"].eq("LogReg")]
+    assert encoding.set_index("seed")["delta_ca"].idxmax() == 464
+
+
+def test_findings_of_the_stress_test_agree_with_the_results():
+    """Sect. 5.1 and slide 10 state these findings in words. The quoted range belongs to the two named rows."""
+    summary = pd.read_csv(common.RESULTS / "stress_effects_summary.csv").set_index(["contrast", "classifier"])
+    own_level, random_draw = summary.loc["S1_to_S2"], summary.loc["S1_to_S3"].loc[["LogReg", "HistGB"]]
+    means = own_level[["mean_delta_auc", "mean_delta_ca"]]
+    assert means.gt(0).all(axis=None)
+    assert means.stack().idxmax() == ("kNN", "mean_delta_ca")
+    assert own_level[["verdict_auc", "verdict_ca"]].eq("effect").to_numpy().sum() == 3
+    assert random_draw["mean_delta_auc"].lt(0).all() and random_draw["verdict_auc"].eq("effect").all()
+    draw_for_knn = summary.loc[("S1_to_S3", "kNN")]
+    assert draw_for_knn["mean_delta_ca"] > 0 and draw_for_knn["verdict_ca"] == "effect"
+    change = pd.read_csv(common.RESULTS / "stress_mcar20.csv").set_index(["strategy", "classifier"])
+    assert change["mean_delta_auc"].max() < 0
+    assert (change["mean_delta_auc"].idxmax(), change["mean_delta_auc"].idxmin()) == (("S0", "LogReg"), ("S1", "kNN"))
+    for metric in ("auc_after", "ca_after"):
+        assert change.loc[["S1", "S2", "S3"], metric].unstack("strategy").idxmax(axis=1).eq("S2").all()

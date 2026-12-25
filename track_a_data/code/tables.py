@@ -29,7 +29,14 @@ CONTRAST_NAMES = {
 }
 
 
-VERDICTS = {"effect": "yes", "negligible": "< 0.001", "no measurable effect": "no"}
+VERDICTS = {"effect": "yes", "negligible": "too small", "no measurable effect": "no"}
+# Initials of the documents behind the page numbers of Table A1
+DOCUMENTS = {
+    "CAHMI/DRC 2023 NSCH SPSS Codebook v1.1": "C",
+    "Census 2023 NSCH Screener Variable List": "S",
+    "Census 2023 NSCH Topical Variable List": "T",
+    "Arcos-Argudo et al. 2026, Data 11(5):103": "",  # its pages are given as sections
+}
 
 
 def result(name: str) -> pd.DataFrame:
@@ -55,7 +62,7 @@ def strategies() -> Table:
         ["S3", "Random draw from the training answers", "One-hot", CONTRAST_NAMES["S1_to_S3"]],
     ]
     return Table(
-        "Table 1", "The four preprocessing strategies. Neighboring strategies differ in one decision.",
+        "Table 1", "The four preprocessing strategies. S0, S2 and S3 each differ from S1 in one decision.",
         ["Strategy", "Value written into an NA cell", "Encoding", "Columns", "Decision measured"],
         [[name, fill, encoding, str(columns[name]), decision] for name, fill, encoding, decision in rows],
         [0.115, 0.245, 0.26, 0.12, 0.26], "lllrl",
@@ -73,7 +80,8 @@ def blocks() -> Table:
         "The {features} features in {blocks} blocks of related questions, ordered by their strongest feature.",
         ["Block", "Features", "Types", "NA cells", "Strongest feature", "AUC"],
         rows, [0.255, 0.105, 0.225, 0.105, 0.235, 0.075], "lrlrlr",
-        "AUC: the strongest feature is used alone and scored on the held-out folds.")
+        "AUC: the strongest feature is used alone and scored on the held-out folds. ACEs: adverse childhood "
+        "experiences.")
 
 
 def exclusion_groups() -> Table:
@@ -103,21 +111,38 @@ def exclusion_groups() -> Table:
         "The first five groups are the {excluded} excluded columns; {features} + {excluded} = {columns}.")
 
 
-def effects() -> Table:
+def _contrasts(number: str, title: str, file: str, note: str) -> Table:
     rows = []
-    for row in result("strategy_effects_summary.csv").itertuples():
+    for row in result(file).itertuples():
         cells = [CONTRAST_NAMES[row.contrast], row.classifier]
         for metric in ("auc", "ca"):
             mean, sd = getattr(row, f"mean_delta_{metric}"), getattr(row, f"sd_delta_{metric}")
             verdict = getattr(row, f"verdict_{metric}")
             cells += [f"{signed(mean)} ± {sd:.4f}", VERDICTS[verdict]]
         rows.append(cells)
-    return Table(
+    return Table(number, title, ["Decision", "Classifier", "Δ AUC", "Effect", "Δ CA", "Effect"],
+                 rows, [0.32, 0.11, 0.1825, 0.1025, 0.1825, 0.1025], "llrcrc", note)
+
+
+def effects() -> Table:
+    return _contrasts(
         "Table 5", "Change in AUC and CA when one preprocessing decision changes: mean ± SD over five seeds.",
-        ["Decision", "Classifier", "Δ AUC", "Effect", "Δ CA", "Effect"],
-        rows, [0.32, 0.115, 0.195, 0.0875, 0.195, 0.0875], "llrcrc",
-        "Second strategy minus first, on the same folds. Effect = yes: the mean exceeds the SD, all five seeds agree "
-        "on the sign, and the size is at least 0.001. Effect = < 0.001: only the size condition fails.")
+        "strategy_effects_summary.csv",
+        "Second strategy minus first, on the same folds. Effect = yes: the size of the mean exceeds the SD, all five "
+        "seeds agree on the sign, and the size is at least 0.001. Effect = too small: only the last condition fails.")
+
+
+def effects_after_deletion() -> Table:
+    return _contrasts(
+        "Table A2", "The comparisons of Table 5 after 20% of the answers were deleted at random.",
+        "stress_effects_summary.csv", "Mean ± SD over five seeds. The column Effect is explained below Table 5.")
+
+
+def _pages(source: str, pages: str) -> str:
+    """Return "T56; C16" for the pages of two documents."""
+    if source.count("; ") != pages.count("; "):
+        raise ValueError(f"The pages {pages} do not match the documents {source}")
+    return "; ".join(DOCUMENTS[name] + page for name, page in zip(source.split("; "), pages.split("; ")))
 
 
 def dictionary() -> Table:
@@ -126,10 +151,12 @@ def dictionary() -> Table:
     rows = [
         [str(number), row.column, labels[row.column], row.semantic_type,
          row.role.removeprefix("excluded: ").removeprefix("exact "), f"{row.na_share:.1%}",
-         row.source_page]
+         _pages(row.source, row.source_page)]
         for number, row in enumerate(result("data_dictionary.csv").itertuples(), start=1)
     ]
     return Table(
         "Table A1", "All {columns} attributes of the strict extract.",
         ["No.", "Attribute", "Description", "Type", "Role", "NA", "Page"], rows,
-        [0.045, 0.215, 0.38, 0.10, 0.095, 0.07, 0.095], "rllllrr")
+        [0.045, 0.215, 0.37, 0.10, 0.095, 0.07, 0.105], "rllllrr",
+        "Page of the PDF file: C = codebook [CAHMI2026], T = topical variable list [CensusTopical2025], S = screener "
+        "variable list [CensusScreener2024]. Sect. = section of [Arcos2026].")

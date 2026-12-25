@@ -25,15 +25,16 @@ RENAMED = {
     "CSHCN_23": "SC_CSHCN", "MakeFriend_23": "MAKEFRIEND", "bullied_23": "BULLIED_R",
     "ScreenTime_23": "SCREENTIME", "SchlMiss_23": "K7Q02R_R",
 }
+# The names match the predictor importance of Track B. Only block 17 differs: one of its two questions is about
+# arranging care and not about care at home.
 BLOCK_NAMES = {
-    1: "Regular bedtime", 2: "Screen time", 3: "Parents' health", 4: "Family resilience",
-    5: "Sharing ideas and parental coping", 6: "Parenting strain and arguing", 7: "Parental aggravation",
-    8: "Picky eating", 9: "Low interest in eating", 10: "Bullying", 11: "Frustration in getting services",
-    12: "Shared decisions with doctors", 13: "Care coordination", 14: "Learning, development and special services",
-    15: "Autism", 17: "Weekly hours of health care", 18: "Depression",
-    19: "Health conditions and special health care needs", 20: "Difficulty making friends",
-    21: "School contacts about problems", 22: "Adverse experiences and risk counts", 23: "Teeth",
-    24: "General health", 25: "School grades", 26: "Missed school days",
+    1: "Bedtime routine", 2: "Screen time", 3: "Parents' health", 4: "Family resilience",
+    5: "Sharing ideas and parental coping", 6: "Parenting strain and arguing", 7: "Parenting stress (composite)",
+    8: "Picky eating", 9: "Low interest in eating", 10: "Bullying", 11: "Frustration getting services",
+    12: "Shared decisions with doctors", 13: "Care coordination", 14: "Learning, delay and special services",
+    15: "Autism", 17: "Weekly hours of health care", 18: "Depression", 19: "Health conditions and care needs",
+    20: "Difficulty making friends", 21: "School contacts about problems", 22: "Social and relational risks, ACEs",
+    23: "Teeth condition", 24: "General health", 25: "School grades", 26: "Missed school days",
 }
 # Arcos-Argudo et al. 2026, Table 2. The records removed here are not in our file.
 PUBLISHED_SAMPLE_FLOW = {
@@ -53,6 +54,14 @@ PUBLISHED_SELECTION = {
     "children_used": 23_053,
     "children_held_out": 9_881,
 }
+
+
+# Values of the column evidence in the table of map_strict_values.py that name a document. The others, such as
+# unverified, mark a code that needs a review.
+DOCUMENTED = (
+    "official_answer_option", "official_code_label", "official_general_code",
+    "exact_duplicate_of_official_question", "dataset_authors_rule",
+)
 
 
 def feature_blocks() -> pd.DataFrame:
@@ -123,6 +132,22 @@ def block_table() -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values("best_auc", ascending=False, ignore_index=True)
 
 
+def observed_codes(raw: pd.DataFrame) -> set[tuple[str, str]]:
+    """Return every pair of column and code in the file. The row number and the weight have no codes."""
+    coded = raw.drop(columns=["child_id", "FWC"])
+    return {(name, value) for name in coded for value in coded[name].unique()}
+
+
+def undocumented_codes(raw: pd.DataFrame, meanings: pd.DataFrame) -> set[tuple[str, str]]:
+    """Return the observed pairs that no document explains.
+
+    The table of meanings has a row for every observed code, so a row proves
+    nothing. Its column evidence says where the meaning comes from.
+    """
+    known = meanings[meanings["evidence"].isin(DOCUMENTED)]
+    return observed_codes(raw) - set(zip(known["column"], known["observed_value"]))
+
+
 def build() -> dict:
     """Return the content of data_quality.json."""
     raw, manifest = read_raw(), read_manifest()
@@ -130,10 +155,6 @@ def build() -> dict:
     folds = load_folds()
     causes = na_by_feature()
     weight = pd.to_numeric(raw["FWC"])
-    meanings = code_meanings()
-    documented = set(zip(meanings["column"], meanings["observed_value"]))
-    checked = raw.drop(columns=["child_id", "FWC"])
-    observed = {(name, value) for name in checked for value in checked[name].unique()}
     features = raw[FEATURES]
     na_cells = int(X.isna().sum().sum())
     by_cause = {cause: int(causes[cause].sum()) for cause in CAUSES}
@@ -182,8 +203,8 @@ def build() -> dict:
         "duplicate_columns": int(manifest["proposed_action"].eq("exclude_exact_duplicate").sum()),
         "constant_columns": int((raw.nunique() == 1).sum()),
         "codes": {
-            "distinct_column_value_pairs": len(observed),
-            "undocumented_values": len(observed - documented),
+            "distinct_column_value_pairs": len(observed_codes(raw)),
+            "undocumented_values": len(undocumented_codes(raw, code_meanings())),
             "blank_cells": int(raw.apply(lambda column: column.str.strip().eq("")).sum().sum()),
             "feature_cells_with_code_90": int(features.eq("90").sum().sum()),
             "feature_cells_with_code_95": int(features.eq("95").sum().sum()),
