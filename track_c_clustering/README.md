@@ -18,7 +18,8 @@ The methods are fixed in `contract/DECISIONS.md` (D9 and D10) and section 8 of `
 | C5 | Errors shared by the four strategies | done |
 | C6 | Clusters and profiles of the shared errors | done |
 | C7 | Bootstrap stability (optional) | not started |
-| C8 | Final report sections 3.4, 3.5, 5.4 and 6; slides 1, 2, 17-21 and 24 | open; the texts in `report/` are drafts for the sections |
+| C8 | Report sections 3.4, 3.5, 5.4 and 6 | drafted, waiting for review |
+| C8 | Slides 1, 2, 17-21 and 24 | open |
 
 The review by a second team member is also open.
 
@@ -90,13 +91,15 @@ Files marked \* are checked by the validator.
 | `e3_error_features.csv` | C6: the features that separate errors from correct children of the same class |
 | `run_info.json` \* | data hash, contract version, commit, seed and library versions |
 
-## Report drafts and figures
+## Report and figures
 
-| Draft in `report/` | Section | Figures and tables in `figures/` |
-| --- | --- | --- |
-| `03_4_clustering_representation.md` | 3.4 | `appendix_c1_representation.png` |
-| `05_4_cluster_count.md` | 5.4 | `fig08_cluster_metrics.png` |
-| `05_4_strategy_stability.md` | 5.4 | `fig10_strategy_stability.png` |
-| `05_4_cluster_profiles.md`, `table_08_clusters.md` | 5.4 | `fig09_cluster_profiles.png`, `table08_clusters.png` |
-| `06_1_shared_errors.md`, `table_09_shared_errors.md` | 3.5 and 6 | `fig11_shared_errors.png`, `table09_shared_errors.png` |
-| `06_2_error_clusters.md`, `table_10_error_clusters.md` | 6 | `fig12_error_profiles.png`, `table10_error_clusters.png` |
+The section files are drafts for the final report. HTML comments after the paragraphs name the source of the numbers. Citation keys come from `track_b_classification/report/references.csv` on the branch `track-b` and from `report/references_track_c.csv`.
+
+| File in `report/` | Figures and tables in `figures/` |
+| --- | --- |
+| `section_3_4_clustering_setup.md` | none |
+| `section_3_5_e3_design.md` | none |
+| `section_5_4_clustering_results.md` | `appendix_c1_representation.png`, `fig08_cluster_metrics.png`, `fig09_cluster_profiles.png`, `fig10_strategy_stability.png`, `table08_clusters.png` |
+| `section_6_shared_errors.md` | `fig11_shared_errors.png`, `fig12_error_profiles.png`, `table09_shared_errors.png`, `table10_error_clusters.png` |
+| `table_08_clusters.md`, `table_09_shared_errors.md`, `table_10_error_clusters.md` | written by the code |
+| `references_track_c.csv` | six method references to add to the shared list |
