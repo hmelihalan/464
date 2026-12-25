@@ -1,5 +1,7 @@
 # NSCH preprocessing for RQ2 + E3 (draft)
 
+> **Archive, 25 December 2026.** This document describes the draft preprocessing of the original extract (1,978 × 811). The project now uses `nsch_2023_ml_ready_strict.csv`; see [README.md](README.md) and [contract/DECISIONS.md](contract/DECISIONS.md). `flourish/` and `contract/` replace the feature set, folds, and strategies below. Do not use `data/processed/folds.csv` for new work: it covers the 1,978 rows of the original extract.
+
 **Current agreed steps:** exact duplicate columns have been removed, and the
 special-code conversion below has been applied to a separate interim copy.
 Use `data/interim/nsch_2023_unique_columns.csv` for the unchanged joint review
