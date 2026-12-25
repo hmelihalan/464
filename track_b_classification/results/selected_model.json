@@ -1,0 +1,18 @@
+{
+  "rule": "highest mean CA over five folds (D8)",
+  "strategy": "S1",
+  "algorithm": "LogReg",
+  "top5": [
+    "LogReg",
+    "LDA",
+    "MLP",
+    "HistGB",
+    "AdaBoost"
+  ],
+  "confusion": {
+    "tn": 9264,
+    "fp": 4680,
+    "fn": 2547,
+    "tp": 16443
+  }
+}
