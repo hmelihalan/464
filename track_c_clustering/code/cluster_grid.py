@@ -30,9 +30,9 @@ METRIC_NAMES = {"silhouette": "Silhouette (higher is better)", "davies_bouldin":
                 "calinski_harabasz": "Calinski-Harabasz (higher is better)"}
 
 
-def fixed_rows(n, size):
+def fixed_rows(n, size, seed=SEED):
     """Return the same random rows for every strategy, algorithm and k."""
-    return np.sort(np.random.default_rng(SEED).choice(n, size=size, replace=False))
+    return np.sort(np.random.default_rng(seed).choice(n, size=size, replace=False))
 
 
 def by_size(labels):
@@ -43,17 +43,17 @@ def by_size(labels):
     return rank[labels]
 
 
-def cluster(scores, algorithm, k):
-    """Return one label per row and a quality note about the fit."""
+def cluster(scores, algorithm, k, seed=SEED):
+    """Return one label per row and a quality note about the fit. For Ward the seed picks the sample."""
     if algorithm == "kmeans":
-        model = KMeans(n_clusters=k, n_init=10, random_state=SEED).fit(scores)
+        model = KMeans(n_clusters=k, n_init=10, random_state=seed).fit(scores)
         return by_size(model.labels_), {"iterations": model.n_iter_}
     if algorithm == "gmm":
-        model = GaussianMixture(k, covariance_type="full", n_init=3, random_state=SEED).fit(scores)
+        model = GaussianMixture(k, covariance_type="full", n_init=3, random_state=seed).fit(scores)
         certainty = model.predict_proba(scores).max(axis=1)
         return by_size(model.predict(scores)), {
             "iterations": model.n_iter_, "converged": model.converged_, "sure_share": (certainty >= 0.9).mean()}
-    rows = fixed_rows(len(scores), WARD_ROWS)
+    rows = fixed_rows(len(scores), WARD_ROWS, seed)
     sample_labels = AgglomerativeClustering(n_clusters=k, linkage="ward").fit_predict(scores[rows])
     labels = NearestCentroid().fit(scores[rows], sample_labels).predict(scores)
     agreement = (labels[rows] == sample_labels).mean()
