@@ -55,8 +55,9 @@ def finished_rows(progress):
 
 def make_outputs():
     """Make the tables and figures from the finished grid."""
-    from track_b_classification.code import main_results, predictor_importance, strategy_comparison, table_02
-    for step in (table_02, main_results, strategy_comparison, predictor_importance):
+    from track_b_classification.code import (
+        main_results, predictor_importance, strategy_comparison, subgroup_reliability, table_02)
+    for step in (table_02, main_results, strategy_comparison, predictor_importance, subgroup_reliability):
         step.main()
 
 
