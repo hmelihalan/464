@@ -39,11 +39,13 @@ Aşağıdaki değerler 25 Aralık'ta `oof_predict` ve D9 sınıflandırıcısıy
 | Ölçüm | S0 | S1 | S2 | S3 |
 | --- | ---: | ---: | ---: | ---: |
 | AUC | 0,8479 (0,8479) | 0,8539 (0,8539) | 0,8541 (0,8541) | 0,8533 (0,8527) |
-| CA | 0,7738 (0,7739) | 0,7806 (0,7805) | 0,7805 (0,7807) | 0,7801 (0,7801) |
-| GPS | 0,7588 (0,7590) | 0,7664 (0,7662) | 0,7663 (0,7665) | 0,7658 (0,7658) |
-| Hatalı çocuk | 7.451 (7.445) | 7.227 (7.230) | 7.230 (7.224) | 7.242 (7.242) |
+| CA | 0,7738 (0,7739) | 0,7805 (0,7805) | 0,7804 (0,7807) | 0,7801 (0,7801) |
+| GPS | 0,7588 (0,7590) | 0,7663 (0,7662) | 0,7663 (0,7665) | 0,7658 (0,7658) |
+| Hatalı çocuk | 7.451 (7.445) | 7.229 (7.230) | 7.231 (7.224) | 7.242 (7.242) |
 
-Dört stratejide de yanlış sınıflanan çocuk 6.242 (6.233), en az birinde yanlış sınıflanan 8.447 (8.438). Birkaç çocukluk farklar LogReg çözücüsünün durma toleransından gelir. S3'ün AUC'si başka doldurma tohumlarıyla 0,8528 ile 0,8537 arasında değişir.
+Dört stratejide de yanlış sınıflanan çocuk 6.242 (6.233), en az birinde yanlış sınıflanan 8.448 (8.438). S3'ün AUC'si başka doldurma tohumlarıyla 0,8528 ile 0,8537 arasında değişir.
+
+Sonuç aynı bilgisayarda her koşuda aynıdır, başka bilgisayarda birkaç çocuk farklı çıkabilir. S1 hataları 1, 2, 3, 4 ve 12 iş parçacığıyla 7.226 ile 7.231 arasında değişti, çünkü LogReg çözücüsü belirli bir toleransta durur. Bu yüzden raporda bir sayı tek bir kolun çıktısından alınır: metrikler B'den, E3 sayıları C'den.
 
 ## 3. Doğrulayıcının beklediği adlar
 
