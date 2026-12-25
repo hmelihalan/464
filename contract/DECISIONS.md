@@ -2,7 +2,9 @@
 
 Sözleşme sürümü 1, 25 Aralık 2026.
 
-`contract/` ve `flourish/` üç kolun ortak girdisidir. K0 PR'ı birleşip `contract-v1` etiketi atılınca ikisi de donar: herkes okur, kimse değiştirmez. Donmuş bir dosyada hata bulunursa `contract-change` adlı ayrı bir PR açılır ve üç kişi onaylar. Ardından `flourish/__init__.py` içindeki `CONTRACT_VERSION` artırılır ve herkes `run_all.py` dosyasını yeniden çalıştırır.
+`contract/` ve `flourish/` üç kolun ortak girdisidir. K0 PR'ı birleşip `contract-v1` etiketi atılınca ikisi de donar: herkes okur, kimse değiştirmez. Kökteki `build_strict_feature_manifest.py` ve `special_code_policy.py` de donar, çünkü `flourish` bunları kullanır. Bu iki dosya teslim edilen kod arşivinde de bulunmalıdır.
+
+Donmuş bir dosyada hata bulunursa `contract-change` adlı ayrı bir PR açılır ve üç kişi onaylar. Ardından `flourish/__init__.py` içindeki `CONTRACT_VERSION` artırılır. Bir tablo değiştiyse `flourish/validate.py` içindeki `CONTRACT_SHA256` değeri de güncellenir. Son olarak herkes `run_all.py` dosyasını yeniden çalıştırır.
 
 Kararların gerekçesi `docs/EKIP_CALISMA_PLANI.md` dosyasındadır. `RQ2_E3_ROADMAP.md` ile çelişen yerde plan geçerlidir.
 
@@ -22,6 +24,18 @@ Kararların gerekçesi `docs/EKIP_CALISMA_PLANI.md` dosyasındadır. `RQ2_E3_ROA
 | D10 | Kümeleme | Dönüştürücü bütün satırlarda hedefsiz fit edilir, ardından PCA ile 20 bileşene inilir. k-means (`n_init=10`), Ward ve GMM (`covariance_type="full"`, `n_init=3`), k = 2-6. k, üç iç metriğin çoğunluğuyla seçilir ve en küçük küme satırların en az %5'ini içerir. Silhouette 5.000, Hopkins 1.000 satırlık örneklemde hesaplanır. Bütün tohumlar 464'tür. |
 | D11 | Rapor | Dil İngilizcedir. Şablon `Course Project - Report - v00g` dosyasıdır. |
 | D12 | Sürümler | Python 3.11, numpy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1, scipy 1.17.1. Tam liste `requirements-lock.txt` dosyasındadır. |
+
+### Ortak sınıflandırıcılar
+
+A4, B2 ve C5 bu üç modeli aynı ayarlarla kullanır. Ayarlar farklı olursa kolların sonuçları birbirini tutmaz ve doğrulayıcı hata verebilir. Kalan dokuz modelin ayarları Kol B'nindir (B1).
+
+| Ad | Tanım |
+| --- | --- |
+| `LogReg` | `LogisticRegression(C=0.05, max_iter=2000)` |
+| `HistGB` | `HistGradientBoostingClassifier(max_iter=150, learning_rate=0.08, random_state=464)` |
+| `kNN` | `KNeighborsClassifier(n_neighbors=25)` |
+
+HistGB'de `random_state` yazılmazsa sonuç her koşuda değişir. Yalnızca bu tohumu değiştirmek S1→S2 AUC farkını -0,0001 ile +0,0009 arasında oynattı. A4'te kat tohumu 464-468 arasında değişirken `random_state` 464 kalır.
 
 ## 2. Stratejiler ve kabul ölçümü
 
@@ -45,7 +59,11 @@ Aşağıdaki değerler 25 Aralık'ta `oof_predict` ve D9 sınıflandırıcısıy
 
 Dört stratejide de yanlış sınıflanan çocuk 6.242 (6.233), en az birinde yanlış sınıflanan 8.448 (8.438). S3'ün AUC'si başka doldurma tohumlarıyla 0,8528 ile 0,8537 arasında değişir.
 
-Sonuç aynı bilgisayarda her koşuda aynıdır, başka bilgisayarda birkaç çocuk farklı çıkabilir. S1 hataları 1, 2, 3, 4 ve 12 iş parçacığıyla 7.226 ile 7.231 arasında değişti, çünkü LogReg çözücüsü belirli bir toleransta durur. Bu yüzden raporda bir sayı tek bir kolun çıktısından alınır: metrikler B'den, E3 sayıları C'den.
+Sonuç aynı bilgisayarda her koşuda aynıdır. Başka bilgisayarda birkaç çocuk farklı çıkabilir, çünkü LogReg çözücüsü belirli bir toleransta durur. S1'in hata sayısı 1, 2, 3, 4 ve 12 iş parçacığıyla 7.226 ile 7.231 arasında kaldı; tek tek bakınca en çok 20 çocuğun tahmini değişti. Başka işlemci türleri taklit edildiğinde bu sayı 23 oldu.
+
+Doğrulayıcı, B ile C arasında strateji başına en çok 33 çocuklık farkı kabul eder. Kollardan biri `max_iter=2000` yazmadığında fark 32'ye kadar çıktı, yani sınıra dayandı.
+
+Raporda bir sayı tek bir kolun çıktısından alınır: metrikler B'den, E3 sayıları C'den.
 
 ## 3. Doğrulayıcının beklediği adlar
 
@@ -53,17 +71,20 @@ Plan dosya adlarını, sütunları ve satır sayılarını sabitler (bölüm 4.4
 
 | Dosya | Sütun | Değerler |
 | --- | --- | --- |
-| `strategy_effects.csv` | `contrast` | `S0-S1`, `S1-S2`, `S1-S3`. `delta_auc` ve `delta_ca`, ikinci strateji eksi birinci stratejidir. |
+| `strategy_effects.csv` | `contrast` | `S0_to_S1`, `S1_to_S2`, `S1_to_S3`. `delta_auc` ve `delta_ca`, ikinci strateji eksi birinci stratejidir. |
 | `strategy_effects.csv` | `classifier`, `seed` | `LogReg`, `HistGB`, `kNN`; 464-468 |
 | `fold_metrics.csv` | `algorithm` | `LogReg`, `LDA`, `GaussianNB`, `kNN`, `DecisionTree`, `RandomForest`, `ExtraTrees`, `Bagging`, `AdaBoost`, `HistGB`, `MLP`, `SVM-RBF` |
 | `cluster_metrics.csv` | `algorithm` | `kmeans`, `ward`, `gmm` |
 | `cluster_labels.csv.gz` | etiket sütunları | `S0_kmeans_k2` biçiminde; k = 2, 3, 4 |
-| `e3_membership.csv`, `oof_logreg.csv.gz` | `y_true`, `y_pred`, `err_S0`-`err_S3`, `always_wrong` | 0 ya da 1 |
+| `e3_membership.csv`, `oof_logreg.csv.gz` | `y_true`, `y_pred`, `err_S0`-`err_S3`, `always_wrong` | 0 ya da 1. `always_wrong`, dört `err_` sütunu da 1 ise 1'dir. |
 | `exclusions.csv` | `column` | Dosyadaki 24 sütun ve dosyada bulunmayan `K6Q71_R`, `K7Q84_R`, `K7Q85_R`, `K7Q82_R`, `K7Q83_R` |
+
+- Boş hücre yalnızca `representative`, `special_codes`, `source_page`, `error_type` ve `e3_cluster` sütunlarında kabul edilir. Ölçüm sütunları sayı içerir.
+- SVM-RBF yetişmezse `fold_metrics.csv` bu algoritma olmadan, 220 satırla da kabul edilir. Yarım kalmış SVM-RBF satırları dosyaya yazılmaz.
 
 `figures/` klasöründeki dosya adları rapor numarasıyla başlar: `fig05_roc.png`, `fig02a_target.png`, `table06_results.png`. Numaraların sahipleri planın 4.5 bölümündedir.
 
-`--track` bir kolun `run_info.json` dosyasını ve tablolarını denetler. Şekiller, kişisel bilgisayar yolları ve kollar arası karşılaştırmalar yalnızca `--all` ile denetlenir.
+`--track` bir kolun `run_info.json` dosyasını ve tablolarını denetler. Şekiller, kişisel bilgisayar yolları ve kollar arası karşılaştırmalar yalnızca `--all` ile denetlenir. `OK` yalnızca planın 4.4 bölümündeki dosyalar için geçerlidir; `Data.xlsx`, `data_quality.json`, `rank_stability.csv`, `cluster_stability.csv` ve profil tabloları denetlenmez.
 
 ## 4. Yeni bilgisayarda kurulum
 
@@ -119,7 +140,10 @@ encoded = make_preprocessor("S2").fit_transform(X)      # numpy dizisi, NaN yok
 write_run_info(ROOT / TRACK_DIRS["a"] / "results", seed=464)
 ```
 
-`oof_predict` 464 dışında bir tohumla çağrılırsa hem katlar hem S3'ün doldurma değerleri değişir. Bunu yalnızca A4 kullanır.
+- `oof.attrs["fit_seconds"]`, sınıflandırıcının beş kattaki fit süresini verir. B2 `fit_seconds` sütununu buradan alır. Ön işleme süresi dahil değildir.
+- `oof_predict` 464 dışında bir tohumla çağrılırsa hem katlar hem S3'ün doldurma değerleri değişir. Bunu yalnızca A4 kullanır.
+- Kol içindeki modüller de kökten itibaren tam yolla içe aktarılır: `from track_b_classification.code.classifiers import ...`. Yalnızca `import classifiers` yazmak hata verir.
+- Dönüştürücünün çıktısında önce 11 sayım sütunu gelir. Çıktı sütunlarını adlandırmak için `FEATURES` sırası değil, `encoded_feature_source(preprocessor)` kullanılır. `get_feature_names_out()`, S2'nin `MISSING` düzeyini `category__K8Q31_-1.0` biçiminde yazar.
 
 ## 6. Tür tablosu notu
 
@@ -133,7 +157,7 @@ Plan, Melih'in tür tablosu gelmezse araştırma dalındaki sözlükten üretile
 
 ## 7. Kollar başlamadan bilinmesi gerekenler
 
-1. **Beş özellik, araştırma dalında ve planda başka adla geçer.** Araştırma dalındaki `05_feature_blocks.csv` dosyasını özellik listesiyle doğrudan birleştirmek bu beş özelliği düşürür (A3, B5). B6'da `CSHCN_23` yerine `SC_CSHCN` kullanılır. Değerler birebir aynıdır.
+1. **Beş özellik, `05_feature_blocks.csv` içinde başka adla geçer.** Bu dosyayı özellik listesiyle doğrudan birleştirmek beş özelliği düşürür (A3, B5). Önce aşağıdaki adlar değiştirilir; değerler birebir aynıdır. Dosyada ayrıca özellik olmayan `ASDDrType_23` de bulunur.
 
    | Özellik setindeki ad | Eski ad |
    | --- | --- |
@@ -143,8 +167,14 @@ Plan, Melih'in tür tablosu gelmezse araştırma dalındaki sözlükten üretile
    | `SCREENTIME` | `ScreenTime_23` |
    | `K7Q02R_R` | `SchlMiss_23` |
 
-2. **`oof_predict` süre döndürmez.** Donmuş çıktısında `fit_seconds` yoktur; B2 bu sütunu kendisi ölçer.
-3. **Doğrulayıcı 12 algoritma bekler.** SVM-RBF yetişmez ve 11 algoritmayla devam edilirse `fold_metrics.csv` 220 satıra iner. Bu, bir sözleşme değişikliği gerektirir.
+2. **Blok dosyası ve literatür notları araştırma dalındadır.** Yolları `research/v2/out/05_feature_blocks.csv` ve `research/v2/web/literature_notes.md`. Blok dosyasında her satır bir bloktur ve `members` sütunundaki adlar boşlukla ayrılır. Dosyayı çalışma klasörüne almak için:
+
+   ```powershell
+   git restore --source origin/feature/preprocess-research-goktug -- research/v2/out/05_feature_blocks.csv
+   ```
+
+   Kol, dosyayı kendi klasörüne kopyalar; `research/` commit edilmez.
+3. **A5, `oof_predict` ile yapılamaz.** Bu fonksiyon maskelenmiş özellik almaz. A5 `load_xy`, `load_folds` ve `make_preprocessor` ile kendi döngüsünü yazar.
 4. **Doğrulayıcı, bir kolun gerçekten hangi özellikleri kullandığını göremez.** Çıktı tablolarında bu bilgi yoktur. Kümeleme girdisinde hedef bulunmadığı, kodu denetleyen kişi tarafından kontrol edilir.
 
 ## 8. Bekleyen dış bilgiler (K0.6)
