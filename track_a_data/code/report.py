@@ -99,7 +99,7 @@ def _add_table(document, content: tables.Table) -> None:
         margin.set(qn("w:w"), "50")
         margin.set(qn("w:type"), "dxa")
         margins.append(margin)
-    table._tbl.tblPr.append(margins)
+    table._tbl.tblPr.find(qn("w:tblLook")).addprevious(margins)
     widths = [int(TEXT_WIDTH * share) for share in content.widths]
     for column, width in zip(table.columns, widths):
         column.width = width

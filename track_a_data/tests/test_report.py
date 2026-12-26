@@ -88,6 +88,14 @@ def test_tables_are_word_tables_with_a_repeated_header(document):
     assert max(len(table.rows) for table in document.tables) == 156
 
 
+def test_table_properties_have_the_order_of_the_word_schema(document):
+    """Word reads another order too, but other programs may refuse the file."""
+    order = ["tblStyle", "tblW", "jc", "tblLayout", "tblCellMar", "tblLook"]
+    for table in document.tables:
+        names = [child.tag.split("}")[1] for child in table._tbl.tblPr]
+        assert names == sorted(names, key=order.index)
+
+
 def test_pictures_have_an_alternative_text_and_fit_the_column(document):
     pictures = list(document.element.body.iter(qn("wp:inline")))
     assert len(pictures) == 11
