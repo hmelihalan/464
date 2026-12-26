@@ -12,7 +12,9 @@ From the repository root, after the setup in the [main README](../README.md):
 .venv\Scripts\python.exe -m flourish.validate --track a
 ```
 
-The first run does 120 cross-validation runs and writes `Data.xlsx`, which takes about 30 minutes with 12 threads. Later runs reuse both and take about half a minute; `--fresh` repeats everything. An interrupted run continues where it stopped.
+The first run does 120 cross-validation runs and writes `Data.xlsx`, which takes about 22 minutes with 12 threads. Later runs reuse both and take about half a minute; `--fresh` repeats everything. An interrupted run continues where it stopped.
+
+Another processor can change a few predictions. The contract accepts differences of up to 0.001 in AUC and CA between computers, so there is no need to commit results that differ only this much.
 
 `run_all` does not take the seven screenshots of Appendix C (`figures/run_*.png`), because they need a Windows desktop and Excel. If the output of a step changes, take them again and then run `run_all`:
 
@@ -44,7 +46,7 @@ A5 uses the five seeds of A4 and not only seed 464, because one seed gives no de
 
 - `report/report_sections.docx` uses the styles of the course template. Each main section has its own start number (3, 4, 5, 7), so the numbers stay right when other sections are inserted between them.
 - Citations are keys such as `[Bethell2019]`. `report/references.csv` holds the entries and says what each source was checked for. The keys are those of Track B's list; `CAHMI2026`, `CensusTopical2025` and `CensusScreener2024` have to be added there.
-- Table 4 (Sect. 4.2) comes before Table 3 (Sect. 4.4), because the plan reserves both numbers. The blocks in Table 3 have the names that Track B uses in Fig. 7.
+- Table 4 (Sect. 4.2) comes before Table 3 (Sect. 4.4), because the plan reserves both numbers. The blocks in Table 3 have the names that Track B uses in Fig. 7. Only block 17 has another name, because one of its two questions is about arranging care and not about care at home.
 - Tables A1 and A2 and Figs. A1 to A7 are in the appendix. The plan reserves no appendix numbers, so the other tracks should continue from Table A3 and Fig. A8.
 - Sect. 5.1 gives the mean over five seeds and Track B the result for seed 464. The gain of LogReg from S0 to S1 in CA is therefore 0.0052 in one place and 0.0068 in the other. Sect. 5.1 explains the difference.
 - `report/slides_05_10.pptx` and `report/slide_23.pptx` use the plain Office theme. Paste them with "Use Destination Theme". Every slide has speaker notes with its sources.

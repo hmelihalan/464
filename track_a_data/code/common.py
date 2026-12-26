@@ -88,7 +88,7 @@ def _without_dates(package: bytes) -> bytes:
 
 
 def save_office_file(document, path: Path) -> None:
-    """Save a Word or PowerPoint file. The same content always gives the same bytes."""
+    """Save a Word or PowerPoint file. On one computer, the same content always gives the same bytes."""
     document.core_properties.author = ""
     document.core_properties.last_modified_by = ""
     package = io.BytesIO()

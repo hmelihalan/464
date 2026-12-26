@@ -114,15 +114,15 @@ CONTENT = [
     Paragraph(
         "The two strategies of a comparison are scored on the same folds, and the five differences are averaged. "
         "This pairing removes the variation between folds. It matters because the area under the ROC curve (AUC) "
-        "of a single run varies over its folds with an SD of {fold_sd_low} to {fold_sd_high}. The comparison uses "
-        "three classifiers that work in different ways: logistic regression (LogReg), histogram gradient boosting "
-        "(HistGB) and k-nearest neighbors (kNN). It runs with five seeds (464 to 468), which change the folds and "
-        "the random values of S3 but not the random state of HistGB. We call a difference an effect only if the "
-        "size of its mean exceeds its SD over the seeds, all five seeds agree on its sign, and its size is at "
-        "least 0.001. The first two conditions were set before the runs. We added the third after the first run, "
-        "because the SDs were so small that a difference of {smallest_steady_auc} met the first two. It can only "
-        "remove effects, never add one, and its value is the tolerance that the project accepts between two "
-        "computers.", lead="Judging a difference."),
+        "varies between the folds of a run, with an average SD of {fold_sd_low} to {fold_sd_high} depending on the "
+        "classifier. The comparison uses three classifiers that work in different ways: logistic regression "
+        "(LogReg), histogram gradient boosting (HistGB) and k-nearest neighbors (kNN). It runs with five seeds (464 "
+        "to 468), which change the folds and the random values of S3 but not the random state of HistGB. We call a "
+        "difference an effect only if the size of its mean exceeds its SD over the seeds, all five seeds agree on "
+        "its sign, and its size is at least 0.001. The first two conditions were set before the runs. We added the "
+        "third after the first run, because the SDs were so small that a difference of {smallest_steady_auc} met "
+        "the first two. It can only remove effects, never add one, and its value is the tolerance that the project "
+        "accepts between two computers.", lead="Judging a difference."),
     Heading(1, "4", "Data"),
     Heading(2, "4.1", "Source and Target"),
     Paragraph(
@@ -132,9 +132,9 @@ CONTENT = [
         "into the machine-learning dataset NSCH-Flourishing-ML [Arcos2026]. Of {survey_records} records, "
         "{aged_6_to_17} belong to children aged 6 to 17, and {children} of these have a valid answer to all four "
         "target items. We use the final file of the authors’ public repository (its name is in Table 4) and call "
-        "it the strict extract. Its SHA-256 checksum starts with {sha256_start}. It has one row per child and "
-        "{columns} columns: {candidates} candidate predictors, the target, a row number and three survey design "
-        "columns.", first=True),
+        "it the strict extract. Its SHA-256 checksum starts with {sha256_start}. It has {children} rows, one per "
+        "child, and {columns} columns: {candidates} candidate predictors, the target, a row number and three survey "
+        "design columns.", first=True),
     Paragraph(
         "The target, flourishing_all4, states whether a child meets four criteria. It is 1 if the respondent "
         "answered “always” or “usually” to all four items: the child shows interest and curiosity in learning new "
@@ -272,8 +272,9 @@ CONTENT = [
         "with S1, the random draw (S3) lowers the AUC of LogReg by {stress_LogReg_S3_auc} and that of HistGB by "
         "{stress_HistGB_S3_auc}; for kNN, it raises the CA by {stress_kNN_S3_ca}. All three are effects. The "
         "separate level (S2) scores higher than S1 for every classifier in both AUC and CA. Three of these six "
-        "differences are effects, the largest in the CA of kNN ({stress_kNN_S2_ca}). Real nonresponse can also "
-        "depend on the answer itself, which this test does not cover."),
+        "differences are effects, the largest in the CA of kNN ({stress_kNN_S2_ca}). The test may understate the "
+        "loss: some features recode the same question, so a deleted answer can stay visible in another feature. It "
+        "also does not cover nonresponse that depends on the answer itself."),
     Paragraph(
         "The encoding also changes a conclusion, which is the stability aspect of RQ2. With S0, HistGB has a "
         "higher AUC than LogReg by {gap_S0}. With S1, S2 and S3, LogReg leads by {gap_S2} to {gap_S1}. CA shows "
@@ -334,8 +335,9 @@ APPENDIX = [
     Heading(1, "", "Appendix B: Stress Test with Deleted Answers"),
     Paragraph(
         "Table A2 repeats the comparisons of Table 5 on data in which each answer of a child was deleted with a "
-        "probability of 20%, whatever the answer was. For a given seed, all strategies and classifiers receive the "
-        "same gaps, in the training folds and in the held-out fold. Section 5.1 discusses the result.", first=True),
+        "probability of 20%, separately in every feature and whatever the answer was. For a given seed, all "
+        "strategies and classifiers receive the same gaps, in the training folds and in the held-out fold. Section "
+        "5.1 discusses the result.", first=True),
     TableItem(tables.effects_after_deletion),
     Heading(1, "", "Appendix C: Program Output of the Data and Preprocessing Steps"),
     Paragraph(

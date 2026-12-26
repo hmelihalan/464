@@ -146,8 +146,8 @@ SLIDES = {
         "values makes no practical difference. So we can choose the filling by its meaning, and S2 writes no answer "
         "where a question does not apply. The choice of the model also depends on the encoding: with S0 we would have "
         "picked HistGB, with the other strategies logistic regression. The last point is a stress test. We deleted "
-        "20% of all answers at random. Then the filling matters: the random draw loses the most for LogReg and "
-        "HistGB, and S2 scores highest of the three strategies with one-hot encoding.",
+        "20% of all answers at random, separately in every feature. Then the filling matters: the random draw loses "
+        "the most for LogReg and HistGB, and S2 scores highest of the three strategies with one-hot encoding.",
         "results/strategy_effects_summary.csv, results/classifier_gap.csv, results/strategy_effects_context.json, "
         "results/stress_effects_summary.csv, results/stress_mcar20.csv"),
     23: Slide(

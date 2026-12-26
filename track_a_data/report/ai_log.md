@@ -42,7 +42,8 @@ Checks that ran:
 - **Sources.** Every page that the text cites was opened. A script compared the page numbers in Table A1 with the documents: each page names the attribute or an identical column, or defines the codes 95 and 99. `references.csv` records what was checked and when.
 - **Layout.** All Word pages, slides and figures were rendered with Word and PowerPoint and inspected.
 - **Tests.** `python -m pytest track_a_data` and `python -m flourish.validate --track a`.
-- **Review by another AI agent.** An agent that had not written the text compared the report and the slides with the results, the sources and the drafts of the other tracks. It found one factual error, a slide that said the clustering uses the folds, and several sentences that claimed more than the results show. Each finding was checked before the text was changed. This does not replace the review by a person.
+- **Clean copy.** `run_all` ran in a fresh clone on the same computer, without any stored run. It gave the committed files again; only the commit number in `run_info.json` was different.
+- **Review by two other AI agents.** They had not written the work. The first compared the report and the slides with the results, the sources and the drafts of the other tracks. It found one factual error, a slide that said the clustering uses the folds, and several sentences that claimed more than the results show. The second read the code and repeated parts of the analysis from the raw data with code of its own, which gave the same scores. It found that a workbook with wrong cells would have been accepted by the next run, that six tests could fail on another processor, and that the report quoted a mean deviation as a range. Each finding was checked before anything was changed. These reviews do not replace the review by a person.
 
 Two decisions differ from the plan or came after the first results:
 
