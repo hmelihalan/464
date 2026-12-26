@@ -62,7 +62,7 @@ def _verdict(mean: float, sd: float, same_sign: int) -> str:
     """
     if abs(mean) <= sd or same_sign < len(SEEDS):
         return "no measurable effect"
-    return "effect" if abs(mean) >= TOLERANCE else "negligible"
+    return "effect" if abs(mean) >= TOLERANCE else "too small"
 
 
 def summarise(effects: pd.DataFrame) -> pd.DataFrame:
@@ -108,7 +108,7 @@ def context(metrics: pd.DataFrame, summary: pd.DataFrame) -> dict:
         "largest_na_delta_ca": float(na["mean_delta_ca"].abs().max()),
         "na_contrasts_with_effect": {
             metric: int(na[f"verdict_{metric}"].eq("effect").sum()) for metric in ("auc", "ca")},
-        "na_contrasts_with_consistent_sign_auc": int(na["verdict_auc"].ne("no measurable effect").sum()),
+        "na_contrasts_with_consistent_sign_auc": int(na["seeds_with_same_sign_auc"].eq(len(SEEDS)).sum()),
         "fold_sd_auc": {classifier: round(float(fold_sd[classifier]), 6) for classifier in CLASSIFIERS},
     }
 

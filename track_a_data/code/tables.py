@@ -29,7 +29,7 @@ CONTRAST_NAMES = {
 }
 
 
-VERDICTS = {"effect": "yes", "negligible": "too small", "no measurable effect": "no"}
+VERDICTS = {"effect": "yes", "too small": "too small", "no measurable effect": "no"}
 # Initials of the documents behind the page numbers of Table A1
 DOCUMENTS = {
     "CAHMI/DRC 2023 NSCH SPSS Codebook v1.1": "C",

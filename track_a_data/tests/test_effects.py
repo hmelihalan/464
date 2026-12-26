@@ -61,7 +61,7 @@ def test_effect_needs_a_mean_above_the_seed_sd_one_sign_and_a_size_above_the_tol
     tiny = verdict_of([0.8005, 0.8006, 0.8005, 0.8004, 0.8005])
     assert tiny["mean_delta_auc"] > tiny["sd_delta_auc"]
     assert tiny["seeds_with_same_sign_auc"] == 5
-    assert tiny["verdict_auc"] == "negligible"
+    assert tiny["verdict_auc"] == "too small"
 
 
 def test_classifier_gap_shows_whether_the_leading_model_changes():
@@ -85,6 +85,13 @@ def test_context_summarises_the_missing_value_contrasts_and_the_fold_variation()
     assert context["na_contrasts_with_effect"] == {"auc": 6, "ca": 0}
     assert context["na_contrasts_with_consistent_sign_auc"] == 6
     assert context["fold_sd_auc"]["LogReg"] == pytest.approx(0.05 / 5 ** 0.5, abs=1e-6)
+
+
+def test_agreement_on_the_sign_is_counted_also_for_a_mean_below_its_sd():
+    metrics = made_up_metrics([0.8001, 0.8001, 0.8001, 0.8001, 0.8030])
+    context = effects.context(metrics, effects.summarise(effects.contrast_table(metrics)))
+    assert context["na_contrasts_with_effect"] == {"auc": 0, "ca": 0}
+    assert context["na_contrasts_with_consistent_sign_auc"] == 6
 
 
 def test_stored_metrics_cover_every_run(stored_metrics):
