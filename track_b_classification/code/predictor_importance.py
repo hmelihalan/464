@@ -29,11 +29,16 @@ from flourish.data import FEATURES, load_folds, load_xy
 from flourish.plotstyle import STRATEGY_COLORS, save_fig
 from flourish.strategies import encoded_feature_source, make_preprocessor
 from track_b_classification.code.classifiers import build_classifiers
-from track_b_classification.code.main_results import REPORT
+from track_b_classification.code.main_results import REPORT, TEXT_WIDTH
 from track_b_classification.code.run_all import RESULTS
 
 REPEATS = 10
 MAIN = "S1"
+PLOT_LABELS = {  # shorter wording for Fig. 7; predictor_importance.md has the survey's own labels
+    "SCREENTIME": "Time with TV, cellphone or computer", "MEMORYCOND": "Difficulty concentrating or remembering",
+    "ShareIdeas_23": "Shares ideas with parents, 3 levels", "K8Q21": "Shares ideas with parents, 4 levels",
+    "RiskCombo_23": "Combination of health risk domains", "MotherHSt_23": "Mother's physical and mental health",
+}
 FOLDS = [f"fold{fold}" for fold in range(5)]
 
 
@@ -107,29 +112,29 @@ def overlaps(table):
     return pd.DataFrame(rows)
 
 
-def short_label(label):
-    label = re.sub(r"^Indicator [\w.]+: |, age \S+ years$| - 4 components, age.*$", "", label)
-    return textwrap.fill(label, 52, max_lines=2, placeholder=" ...")
+def short_label(name, label):
+    label = PLOT_LABELS.get(name) or re.sub(r"^Indicator [\w.]+: |, age \S+ years$| - 4 components, age.*$", "", label)
+    return textwrap.shorten(label, 42, placeholder=" ...")
 
 
 def draw(table):
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5.8))
+    fig, axes = plt.subplots(2, 1, figsize=(TEXT_WIDTH, 6.6), height_ratios=[1.4, 1])
     for ax, level, title in ((axes[0], "feature", "Ten features with the largest drop"),
-                             (axes[1], "block", "Ten feature blocks with the largest drop (features in block)")):
+                             (axes[1], "block", "Ten blocks with the largest drop (number of features)")):
         top = top_rows(table, MAIN, level).iloc[::-1]
         if level == "feature":
-            names = [f"{short_label(r.label)}\n({r.name_})"
+            names = [f"{short_label(r.name_, r.label)}\n({r.name_})"
                      for r in top.rename(columns={"name": "name_"}).itertuples()]
         else:
             names = [f"{n} ({k})" for n, k in zip(top["name"], top.n_features)]
         ax.barh(names, top.importance_mean, xerr=top.importance_std, height=0.62, color=STRATEGY_COLORS[MAIN],
                 error_kw={"elinewidth": 1, "ecolor": "#444444", "capsize": 2})
-        ax.set_title(title, loc="left", fontsize=9.5)
+        ax.set_title(title, loc="right", fontsize=8.5)
         ax.set_xlabel("Drop in held-out AUC after shuffling")
         ax.set_xlim(left=0)
         ax.grid(axis="x")
-        ax.tick_params(axis="y", length=0, labelsize=8)
-    fig.suptitle(f"Permutation importance for LogReg with {MAIN} (mean ± SD over five folds)", fontsize=10.5)
+        ax.tick_params(axis="y", length=0, labelsize=7.5)
+    fig.suptitle(f"Permutation importance for LogReg with {MAIN} (mean ± SD over five folds)", fontsize=9)
     fig.tight_layout()
     save_fig(fig, "b", "fig07_predictor_importance")
     plt.close(fig)

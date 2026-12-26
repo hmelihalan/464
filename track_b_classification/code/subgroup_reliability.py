@@ -14,7 +14,7 @@ import pandas as pd
 from flourish.data import load_xy
 from flourish.metrics import fold_metrics
 from flourish.plotstyle import save_fig
-from track_b_classification.code.main_results import REPORT
+from track_b_classification.code.main_results import REPORT, TEXT_WIDTH
 from track_b_classification.code.run_all import RESULTS, part_path
 
 GROUPS = {
@@ -60,46 +60,58 @@ def cell(row, name):
     return f"{row[name]:.3f} ({row[f'{name}_low']:.3f}-{row[f'{name}_high']:.3f})"
 
 
-def table_rows(table):
+def table_rows(table, intervals=False):
+    """Return the rows of Table 7, or the rows of the appendix table with the 95% intervals."""
     return [[f"{r.variable}: {r.group}" if r.group else r.variable, f"{r.n:,}" + (" *" if r.n < SMALL else ""),
-             f"{r.share_flourishing:.1%}", f"{r.majority_ca:.3f}", *(cell(r, name) for name in SHOWN)]
+             f"{r.share_flourishing:.1%}", f"{r.majority_ca:.3f}", *(cell(r, name) if intervals else f"{r[name]:.3f}" for name in SHOWN)]
             for _, r in table.iterrows()]
 
 
-def write_report(table, title):
+def write_table(file, heading, rows, notes):
     head = ["Group", "n", "Flourishing", "Majority CA", *HEADINGS]
-    lines = [f"## Table 7. {title}", "", "| " + " | ".join(head) + " |", "| --- |" + " ---: |" * (len(head) - 1)]
-    lines += ["| " + " | ".join(row).replace(" *", " \\*") + " |" for row in table_rows(table)]
-    lines += ["", "Values come from the pooled out-of-fold predictions, with 95% intervals from "
-              f"{RESAMPLES:,} bootstrap samples of the children in the group (seed 464). The intervals take the fitted "
-              "models as given and do not use the survey weights. The positive class is `flourishing_all4 = 1`. "
-              "Majority CA is the accuracy of always predicting the more common class in the group. CA depends on how "
-              "common flourishing is, so it should be read next to this value. GPS follows the working assumption in "
-              f"Table 6. \\* marks a group with fewer than {SMALL} children. "
-              "Risk domains are the medical, social and relational domains of the Whole Child Risk Index. "
-              "The three group variables are also "
-              "features of the model. The groups overlap between variables, and the differences are descriptive. A wide "
-              "interval, as in the smallest groups, does not support a firm conclusion."]
-    (REPORT / "table_07_subgroups.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    lines = [f"## {heading}", "", "| " + " | ".join(head) + " |", "| --- |" + " ---: |" * (len(head) - 1)]
+    lines += ["| " + " | ".join(row).replace(" *", " \\*") + " |" for row in rows]
+    (REPORT / file).write_text("\n".join([*lines, "", notes]) + "\n", encoding="utf-8")
+
+
+def write_report(table, title):
+    write_table("table_07_subgroups.md", f"Table 7. {title}", table_rows(table),
+                "Values come from the pooled out-of-fold predictions. The appendix gives their 95% intervals. The positive "
+                "class is `flourishing_all4 = 1`. "
+                "Majority CA is the accuracy of always predicting the more common class in the group. CA depends on how "
+                "common flourishing is, so it should be read next to this value. GPS follows the working assumption in "
+                f"Table 6. \\* marks a group with fewer than {SMALL} children. "
+                "Risk domains are the medical, social and relational domains of the Whole Child Risk Index. "
+                "The three group variables are also features of the model. The groups overlap between variables, and the "
+                "differences are descriptive.")
+    write_table("appendix_subgroup_intervals.md", f"Appendix. {title}, with 95% intervals", table_rows(table, True),
+                f"The intervals come from {RESAMPLES:,} bootstrap samples of the children in the group (seed 464). They "
+                "take the fitted models as given and do not use the survey weights. A wide interval, as in the smallest "
+                f"groups, does not support a firm conclusion. \\* marks a group with fewer than {SMALL} children.")
 
 
 def draw(table, title):
-    fig, ax = plt.subplots(figsize=(14.5, 3.9))
+    fig = plt.figure(figsize=(TEXT_WIDTH, 3))
+    ax = fig.add_axes([0, 0, 1, 1])
     ax.axis("off")
-    ax.set_title(title + " (95% interval)", loc="left", pad=12)
-    drawn = ax.table(table_rows(table), colLabels=["Group", "n", "Flourishing", "Majority CA", *HEADINGS],
-                     colWidths=[0.19, 0.06, 0.08, 0.08, *[0.118] * 5], loc="center", cellLoc="center")
+    ax.set_title(title, loc="left", fontsize=8.5)
+    head = ["Group", "n", "Flour-\nishing", "Majority\nCA", "CA", "Preci-\nsion", "Recall", "Speci-\nficity", "GPS"]
+    rows = table_rows(table)
+    drawn = ax.table([[row[0].replace("Special health care needs", "Special needs"), *row[1:]] for row in rows],
+                     colLabels=head, colWidths=[0.37, 0.11, *[0.1] * 7], bbox=[0, 0, 1, 1], cellLoc="center")
     drawn.auto_set_font_size(False)
-    drawn.set_fontsize(8)
-    drawn.scale(1, 1.4)
+    drawn.set_fontsize(7)
     for (r, c), box in drawn.get_celld().items():
         box.set_edgecolor("#e5e5e5")
         box.visible_edges = "B"
+        box.PAD = 0.02
         box.get_text().set_fontweight("bold" if r == 0 else "normal")
+        if r == 0:
+            box.set_height(box.get_height() * 1.7)
         if c == 0:
             box.get_text().set_horizontalalignment("left")
-    ax.text(0, -0.04, f"* Fewer than {SMALL} children. Majority CA: always predicting the more common class.",
-            transform=ax.transAxes, fontsize=8, color="#444444")
+    ax.text(0, -0.03, f"* Fewer than {SMALL} children. Majority CA: always predicting the more common class.\n"
+            "Special needs: special health care needs.", transform=ax.transAxes, fontsize=7, color="#444444", va="top")
     save_fig(fig, "b", "table07_subgroups")
     plt.close(fig)
 
