@@ -16,7 +16,7 @@ from threadpoolctl import threadpool_limits
 from flourish import STRATEGIES
 from flourish.plotstyle import STRATEGY_COLORS, save_fig
 from track_c_clustering.code import RESULTS
-from track_c_clustering.code.representation import SEED, load_features, one_blob, represent
+from track_c_clustering.code.representation import SEED, load_features, one_blob, permuted, represent
 
 ALGORITHMS = {"kmeans": "k-means", "ward": "Approximate Ward", "gmm": "GMM"}
 KS = range(2, 7)
@@ -123,12 +123,13 @@ def run_strategy(strategy):
                 fits.append(key | note)
                 if k in SAVED_KS:
                     saved[f"{strategy}_{algorithm}_k{k}"] = labels
-        # What k-means with k = 2 scores when there is only one Gaussian group.
-        blob = one_blob(scores)
-        labels, _ = cluster(blob, "kmeans", 2)
-        reference = dict(strategy=strategy, silhouette_one_blob=silhouette_score(blob[sample], labels[sample]),
-                         davies_bouldin_one_blob=davies_bouldin_score(blob, labels),
-                         calinski_harabasz_one_blob=calinski_harabasz_score(blob, labels))
+        # What k-means with k = 2 scores without groups: one Gaussian group, and shuffled components.
+        reference = dict(strategy=strategy)
+        for name, points in (("one_blob", one_blob(scores)), ("permuted", permuted(scores))):
+            labels, _ = cluster(points, "kmeans", 2)
+            reference |= {f"silhouette_{name}": silhouette_score(points[sample], labels[sample]),
+                          f"davies_bouldin_{name}": davies_bouldin_score(points, labels),
+                          f"calinski_harabasz_{name}": calinski_harabasz_score(points, labels)}
     return rows, fits, saved, reference
 
 

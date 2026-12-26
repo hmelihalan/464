@@ -62,6 +62,11 @@ def one_blob(scores, seed=SEED):
     return np.random.default_rng(seed).normal(0, scores.std(axis=0), size=scores.shape)
 
 
+def permuted(scores, seed=SEED):
+    """Shuffle every component on its own. The skewed shape of each component stays, their joint structure goes."""
+    return np.random.default_rng(seed).permuted(scores, axis=0)
+
+
 def draw(spaces, ratios):
     fig = plt.figure(figsize=(10, 4.6), layout="constrained")
     left, right = fig.subfigures(1, 2, width_ratios=(1, 1.15))

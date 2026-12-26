@@ -13,14 +13,16 @@ import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 from scipy.optimize import linear_sum_assignment
 from sklearn.cluster import KMeans
+from sklearn.decomposition import PCA
 from sklearn.metrics import adjusted_rand_score, confusion_matrix
 from threadpoolctl import threadpool_limits
 
 from flourish import STRATEGIES
 from flourish.plotstyle import save_fig
-from track_c_clustering.code import RESULTS
+from flourish.strategies import encoded_feature_source, make_preprocessor
+from track_c_clustering.code import MAIN_K, RESULTS
 from track_c_clustering.code.cluster_grid import ALGORITHMS, SAVED_KS, cluster
-from track_c_clustering.code.representation import SEED, load_features, represent
+from track_c_clustering.code.representation import COMPONENTS, SEED, load_features, represent
 
 OTHER_SEEDS = range(SEED + 1, SEED + 4)
 BLUES = LinearSegmentedColormap.from_list("blues", ["#f3f8fc", "#0b4f8a"])
@@ -70,6 +72,31 @@ def borrowed_solutions(strategy):
     return rows
 
 
+def equal_weights(algorithm):
+    """Compare S0 with S1 before and after every feature of S1 gets the total variance 1, as in S0.
+
+    One-hot columns are not scaled, so S0 and S1 also differ in the weight of the features.
+    """
+    saved = pd.read_csv(RESULTS / "cluster_labels.csv.gz")
+    with threadpool_limits(limits=2):
+        preprocessor = make_preprocessor("S1", SEED)
+        encoded = preprocessor.fit_transform(load_features()[0])
+        source = np.array(encoded_feature_source(preprocessor))
+        total = pd.Series(encoded.var(axis=0)).groupby(source).sum()
+        scores = PCA(n_components=COMPONENTS, random_state=SEED).fit_transform(encoded / np.sqrt(total[source].to_numpy()))
+        labels, _ = cluster(scores, algorithm, MAIN_K)
+    first = saved[f"S0_{algorithm}_k{MAIN_K}"]
+    return dict(algorithm=algorithm, k=MAIN_K, ari_s0_s1=adjusted_rand_score(first, saved[f"S1_{algorithm}_k{MAIN_K}"]),
+                ari_s0_s1_equal_weights=adjusted_rand_score(first, labels))
+
+
+def between_algorithms(labels):
+    """Return the ARI between two algorithms under the same strategy."""
+    return pd.DataFrame([dict(strategy=strategy, k=k, first=a, second=b, ari=adjusted_rand_score(
+        labels[f"{strategy}_{a}_k{k}"], labels[f"{strategy}_{b}_k{k}"]))
+        for strategy in STRATEGIES for k in SAVED_KS for a, b in combinations(ALGORITHMS, 2)])
+
+
 def draw(pairs):
     fig, axes = plt.subplots(len(SAVED_KS), len(ALGORITHMS), figsize=(7.6, 7.2), layout="constrained")
     for row, k in zip(axes, SAVED_KS):
@@ -106,16 +133,23 @@ def main():
     pairs.to_csv(RESULTS / "cluster_stability.csv", index=False)
     with ProcessPoolExecutor(max_workers=5) as pool:
         borrowed = pool.map(borrowed_solutions, STRATEGIES)
+        weights = pool.map(equal_weights, ALGORITHMS)
         tasks = sorted(product(STRATEGIES, ALGORITHMS), key=lambda task: task[1] != "gmm")  # slowest first
         seeds = pd.DataFrame([row for part in pool.map(reseeded, *zip(*tasks)) for row in part])
         borrowed = pd.DataFrame([row for part in borrowed for row in part])
+        weights = pd.DataFrame(weights)
     seeds = seeds.sort_values(["strategy", "algorithm", "k", "seed"], ignore_index=True)
     borrowed.to_csv(RESULTS / "kmeans_borrowed_solutions.csv", index=False)
+    weights.to_csv(RESULTS / "cluster_equal_weights.csv", index=False)
+    algorithms = between_algorithms(labels)
+    algorithms.to_csv(RESULTS / "algorithm_agreement.csv", index=False)
     seeds.to_csv(RESULTS / "cluster_seed_stability.csv", index=False)
     draw(pairs)
     print(pairs.round(3).to_string(index=False))
     print(seeds.groupby(["algorithm", "k", "strategy"])["ari"].min().unstack().round(3).to_string())
     print(borrowed.round(4).to_string(index=False))
+    print(weights.round(3).to_string(index=False))
+    print(algorithms.round(3).to_string(index=False))
 
 
 if __name__ == "__main__":
