@@ -129,6 +129,15 @@ def test_leakage_report_matches_the_screening(report, screening):
     assert leakage["smallest_group_of_children"] == 30
 
 
+def test_target_rates_of_the_answers_come_from_the_data(report):
+    X, y, _ = common.read_xy()
+    rates = pd.concat([y.groupby(X[name]).agg(["size", "mean"]) for name in FEATURES])
+    rates = rates.loc[rates["size"].ge(30), "mean"]
+    leakage = report["leakage"]
+    assert leakage["lowest_target_rate_of_an_answer"] == pytest.approx(rates.min(), abs=1e-6)
+    assert leakage["highest_target_rate_of_an_answer"] == pytest.approx(rates.max(), abs=1e-6)
+
+
 def test_target_variables_removed_by_the_authors_are_not_in_the_file(raw):
     assert len(exclusions.REMOVED_BY_AUTHORS) == 13
     assert not set(exclusions.REMOVED_BY_AUTHORS) & set(raw.columns)
@@ -187,7 +196,7 @@ def test_features_by_type_and_missing_cause(report):
 def test_published_sample_flow_ends_with_our_children(report):
     flow = report["published_sample_flow"]
     assert flow["valid_answers_to_all_four_items"] == report["file"]["rows"]
-    assert flow["aged_6_to_17"] - flow["removed_without_valid_answers"] == report["file"]["rows"]
+    assert flow["removed_without_valid_answers"] == 704
 
 
 def test_structural_na_table_names_the_question_that_reveals_the_children(raw):

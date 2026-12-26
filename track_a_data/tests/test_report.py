@@ -1,5 +1,6 @@
 """Acceptance checks for the report sections (A7)."""
 
+import json
 import re
 
 import docx
@@ -131,6 +132,9 @@ def test_findings_in_words_agree_with_the_results():
     effect = summary[["verdict_auc", "verdict_ca"]].eq("effect")
     assert effect.index[effect.all(axis=1)].tolist() == [("S0_to_S1", "LogReg"), ("S0_to_S1", "kNN")]
     assert effect.any(axis=1).sum() == 2
+    means = summary[["mean_delta_auc", "mean_delta_ca"]]
+    assert means.loc[("S0_to_S1", "LogReg")].gt(0).all()  # "raises", "+"
+    assert means.loc[("S0_to_S1", "kNN")].lt(0).all()  # "lowers", "−"
     missing_values = summary.drop(index="S0_to_S1", level="contrast")
     largest = missing_values.loc[missing_values["mean_delta_ca"].abs().idxmax()]
     assert largest.name[1] == "kNN" and largest["seeds_with_same_sign_ca"] < 5
@@ -139,6 +143,11 @@ def test_findings_in_words_agree_with_the_results():
     for metric in ("auc", "ca"):
         assert gap[f"mean_gap_{metric}"].gt(0).to_dict() == {"S0": False, "S1": True, "S2": True, "S3": True}
         assert gap[f"seeds_with_same_sign_{metric}"].eq(5).all()
+    lead = gap["mean_gap_auc"].drop("S0")
+    assert (lead.idxmin(), lead.idxmax()) == ("S2", "S1")  # the range in the text
+    context = json.loads((common.RESULTS / "strategy_effects_context.json").read_text(encoding="utf-8"))
+    fold_sd = pd.Series(context["fold_sd_auc"])
+    assert (fold_sd.idxmin(), fold_sd.idxmax()) == ("LogReg", "kNN")  # the range in Sect. 3.2
     deltas = pd.read_csv(common.RESULTS / "strategy_effects.csv")
     encoding = deltas[deltas["contrast"].eq("S0_to_S1") & deltas["classifier"].eq("LogReg")]
     assert encoding.set_index("seed")["delta_ca"].idxmax() == 464

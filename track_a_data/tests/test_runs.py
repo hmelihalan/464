@@ -3,6 +3,7 @@
 import pandas as pd
 import pytest
 
+from flourish import ROOT
 from flourish.oof import oof_predict
 from track_a_data.code import common, runs
 from track_a_data.code.runs import Run
@@ -29,6 +30,24 @@ def test_finished_runs_are_kept_until_an_input_changes(tmp_path, monkeypatch):
     with_deletions = run._replace(deleted=0.2)
     runs.load_or_run(with_deletions, "second")
     assert calls[-1] == with_deletions
+
+
+@pytest.mark.parametrize("changed", [
+    "contract/folds_seed464.csv", "contract/feature_manifest.csv", "flourish/strategies.py", "special_code_policy.py"])
+def test_a_change_in_the_contract_or_the_shared_code_changes_the_fingerprint(changed, tmp_path, monkeypatch):
+    before = runs.fingerprint()
+    for folder, pattern in (("contract", "*.csv"), ("flourish", "*.py"), ("", "*.py")):
+        (tmp_path / folder).mkdir(exist_ok=True)
+        for source in (ROOT / folder).glob(pattern):
+            (tmp_path / folder / source.name).write_bytes(source.read_bytes())
+    monkeypatch.setattr(runs, "ROOT", tmp_path)
+    monkeypatch.setattr(runs, "CONTRACT", tmp_path / "contract")
+    path = tmp_path / changed
+    content = path.read_bytes().replace(b"\r\n", b"\n")
+    path.write_bytes(content.replace(b"\n", b"\r\n"))
+    assert runs.fingerprint() == before  # neither the folder nor the line ends matter
+    path.write_bytes(content + b"\n")
+    assert runs.fingerprint() != before
 
 
 def test_a_fifth_of_the_answers_is_deleted_and_nothing_else_changes():

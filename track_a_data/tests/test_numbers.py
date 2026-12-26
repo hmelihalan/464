@@ -32,12 +32,6 @@ SETTINGS = {
 @pytest.mark.parametrize("name, printed", [
     ("children", "32,934"),
     ("flourishing_share", "57.7%"),
-    ("LogReg_S0_S1_auc", "0.0061"),
-    ("kNN_S0_S1_auc", "0.0053"),
-    ("LogReg_S0_S1_children", "171"),
-    ("LogReg_S0_S1_ca_464", "0.007"),
-    ("stress_HistGB_S3_auc", "0.0074"),
-    ("stress_kNN_S2_ca", "0.0192"),
     ("best_single_auc", "0.712"),
     ("na_contrasts", "six"),
     ("python", "3.11"),  # the other tracks ran another patch release
@@ -45,6 +39,28 @@ SETTINGS = {
 ])
 def test_number_is_read_from_its_file(name, printed):
     assert numbers.printed()[name] == printed
+
+
+@pytest.mark.parametrize("name, file, row, column, form", [
+    ("LogReg_S0_S1_auc", "strategy_effects_summary.csv",
+     {"contrast": "S0_to_S1", "classifier": "LogReg"}, "mean_delta_auc", "{:.4f}"),
+    ("kNN_S0_S1_auc", "strategy_effects_summary.csv",
+     {"contrast": "S0_to_S1", "classifier": "kNN"}, "mean_delta_auc", "{:.4f}"),
+    ("LogReg_S0_S1_children", "strategy_effects_summary.csv",
+     {"contrast": "S0_to_S1", "classifier": "LogReg"}, "mean_delta_children", "{:.0f}"),
+    ("LogReg_S0_S1_ca_464", "strategy_effects.csv",
+     {"contrast": "S0_to_S1", "classifier": "LogReg", "seed": 464}, "delta_ca", "{:.3f}"),
+    ("stress_HistGB_S3_auc", "stress_effects_summary.csv",
+     {"contrast": "S1_to_S3", "classifier": "HistGB"}, "mean_delta_auc", "{:.4f}"),
+    ("stress_kNN_S2_ca", "stress_effects_summary.csv",
+     {"contrast": "S1_to_S2", "classifier": "kNN"}, "mean_delta_ca", "{:.4f}"),
+])
+def test_model_result_is_read_from_its_row(name, file, row, column, form):
+    """Another processor may change the last digit, so the test reads the value and does not contain it."""
+    table = pd.read_csv(common.RESULTS / file)
+    for key, value in row.items():
+        table = table[table[key].eq(value)]
+    assert numbers.printed()[name] == form.format(abs(table[column].item()))
 
 
 def test_fill_replaces_names_and_refuses_unknown_ones():
