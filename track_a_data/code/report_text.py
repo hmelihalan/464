@@ -284,11 +284,11 @@ CONTENT = [
     Paragraph(
         "Two practical conclusions follow. First, the encoding should be chosen together with the classifier, and "
         "both should be reported. Second, with the gaps of this dataset, the treatment of missing values can be "
-        "chosen for its meaning, because it costs no measurable performance. S2 is then the natural choice for "
-        "profiles and explanations, since it is the only strategy that writes no answer where a question did not "
-        "apply. In the stress test, it also scored highest among the strategies with one-hot encoding. One caution "
-        "concerns the SDs. The seeds change the folds but not the children, so the SDs describe the randomness of "
-        "the procedure and not the uncertainty of a new survey."),
+        "chosen for its meaning, because it makes no practical difference to the scores. S2 is then the natural "
+        "choice for profiles and explanations, since it is the only strategy that writes no answer where a question "
+        "did not apply. In the stress test, it also scored highest among the strategies with one-hot encoding. One "
+        "caution concerns the SDs. The seeds change the folds but not the children, so the SDs describe the "
+        "randomness of the procedure and not the uncertainty of a new survey."),
     Heading(1, "7", "Conclusions"),
     Heading(2, "7.1", "Limitations and Responsible Use"),
     Paragraph("The following limitations apply to all results in this report.", first=True),
