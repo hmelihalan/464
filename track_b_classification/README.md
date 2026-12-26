@@ -75,9 +75,9 @@ The sections use the table numbers of the team's report. `captions.md` maps them
 
 | File in `report/` | Section | Status |
 | --- | --- | --- |
-| `section_1_introduction.md` | 1 | **Draft**, waiting for Melih's review |
-| `section_2_related_work.md` | 2 | **Draft**, waiting for Melih's review |
-| `section_3_3_classification_setup.md` | 3.3 | **Draft**, waiting for Melih's review |
+| `section_1_introduction.md` | 1 | Reviewed and finalized |
+| `section_2_related_work.md` | 2 | Reviewed and finalized |
+| `section_3_3_classification_setup.md` | 3.3 | Reviewed and finalized |
 | `section_5_2_classification_results.md` | 5.2 | **Draft**, waiting for Melih's review |
 | `section_5_3_predictors_reliability.md` | 5.3 | **Draft**, waiting for Melih's review |
 | `captions.md` | - | Captions and table numbers |
@@ -94,7 +94,7 @@ The sections use the table numbers of the team's report. `captions.md` maps them
 
 ## Still open
 
-- Melih's review of the five drafts.
+- Melih's review of sections 5.2 and 5.3.
 - Applying `report/slide_changes.md` to the presentation.
 - The lines marked "To fill in" in `report/ai_log.md`.
 - The instructor's confirmation of the GPS definition.

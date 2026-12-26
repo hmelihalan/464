@@ -6,7 +6,7 @@ Survey data of this kind is hard to use for prediction. Most answers are categor
 
 This project studies those decisions on a published dataset built from the 2023 NSCH [Arcos2026]. It holds 32,934 children aged 6 to 17. The target, `flourishing_all4`, is 1 when the parent answered "Always" or "Usually" to all four questions on curiosity, finishing tasks, staying calm and caring about doing well in school. This is true for 57.7% of the children. We keep one fixed set of 131 features and change only the preprocessing.
 
-We ask the following questions:
+We address one primary research question (RQ2) and one extension question (E3):
 
 1. **RQ2.** How do missing-value and preprocessing strategies affect the classification results, the cluster structure and the stability of both?
 2. **E3.** Are the same children misclassified under every strategy, and what do these children have in common?
