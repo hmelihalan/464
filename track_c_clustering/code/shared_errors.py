@@ -16,7 +16,8 @@ from flourish import STRATEGIES
 from flourish.data import load_xy
 from flourish.oof import oof_predict
 from flourish.plotstyle import save_fig
-from track_c_clustering.code import REPORT, RESULTS
+from track_c_clustering.code import PAGE, REPORT, RESULTS
+from track_c_clustering.code.cluster_profiles import draw_table
 
 ERRORS = [f"err_{strategy}" for strategy in STRATEGIES]
 FP, FN = "false_positive", "false_negative"
@@ -58,7 +59,7 @@ def threshold_check(predictions, special):
 
 
 def draw(counts):
-    fig, ax = plt.subplots(figsize=(6.4, 3.6), layout="constrained")
+    fig, ax = plt.subplots(figsize=(PAGE, 3.5), layout="constrained")
     x, width = counts["strategies_wrong"], 0.38
     ax.bar(x - width / 2, counts[FP], width, color=ERROR_COLORS[FP], edgecolor="white",
            label="Observed, not flourishing but predicted flourishing")
@@ -73,23 +74,8 @@ def draw(counts):
     ax.set_xticks(x)
     ax.set(xlabel="Number of strategies that misclassify the child", ylabel="Children")
     ax.grid(axis="y")
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=8, loc="lower left", bbox_to_anchor=(-0.02, 1.02), borderpad=0, labelspacing=0.3)
     save_fig(fig, "c", "fig11_shared_errors")
-    plt.close(fig)
-
-
-def draw_table(header, rows, name, widths, size=(8, 3)):
-    """Draw a table as an image: first column left, the others right."""
-    fig, ax = plt.subplots(figsize=size)
-    ax.set(xlim=(0, 1), ylim=(len(rows) + 1, 0))
-    ax.axis("off")
-    edges = np.cumsum(widths) / sum(widths)
-    for i, row in enumerate([header, *rows]):
-        for j, cell in enumerate(row):
-            ax.text(edges[j] if j else 0, i + 0.5, cell, va="center", ha="right" if j else "left", fontsize=8.5,
-                    fontweight="normal" if i else "bold")
-        ax.axhline(i + 1, color="#cccccc", linewidth=0.7)
-    save_fig(fig, "c", name)
     plt.close(fig)
 
 
@@ -148,7 +134,8 @@ def main():
               f"{(group & positives).sum():,}", f"{group[negatives].mean():.1%}", f"{group[positives].mean():.1%}"]
              for name, group in groups.items()]
     (REPORT / "table_09_shared_errors.md").write_text(markdown(header, table), encoding="utf-8")
-    draw_table(header, table, "table09_shared_errors", (2.4, 1, 0.8, 1.5, 1.6, 1, 1), size=(9.5, 2.4))
+    draw_table([word.replace("Children misclassified", "Children\nmisclassified").replace("False ", "False\n") for word in header], table,
+               "table09_shared_errors", (2.6, 0.9, 0.75, 0.9, 0.95, 0.85, 0.85))
     draw(counts[counts["strategies_wrong"].ge(1)])
     print(markdown(header, table))
     print(counts.round(3).to_string(index=False))

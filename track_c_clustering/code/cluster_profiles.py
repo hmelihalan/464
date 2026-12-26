@@ -20,7 +20,7 @@ import map_strict_values
 from flourish import CONTRACT, ROOT, STRATEGIES
 from flourish.data import FEATURES, load_xy
 from flourish.plotstyle import save_fig
-from track_c_clustering.code import DETAIL_K, MAIN_K, REPORT, RESULTS
+from track_c_clustering.code import DETAIL_K, MAIN_K, PAGE, REPORT, RESULTS
 from track_c_clustering.code.cluster_grid import ALGORITHMS
 
 # S2 keeps "not answered" visible, and E3 uses the same representation.
@@ -31,7 +31,13 @@ MISSING = -1.0
 # feature_blocks.csv comes from the research branch and uses the names of these exact copies (DECISIONS.md, 7.1).
 RENAMED = {"CSHCN_23": "SC_CSHCN", "MakeFriend_23": "MAKEFRIEND", "bullied_23": "BULLIED_R",
            "ScreenTime_23": "SCREENTIME", "SchlMiss_23": "K7Q02R_R"}
-CLUSTER_COLORS = ["#0072B2", "#D55E00", "#882255"]
+# One colour and marker per kind of cluster, the same in every panel of Fig. 9.
+CLUSTER_STYLE = {
+    "Few health needs": ("#0072B2", "o"), "Few needs, family draws on strengths": ("#0072B2", "o"),
+    "Few needs, family draws less on strengths": ("#009988", "D"),
+    "Special needs, lower burden": ("#E69F00", "v"),
+    "Special health care needs": ("#D55E00", "s"), "Special needs, high burden": ("#D55E00", "s"),
+}
 # Names were written after reading the profiles. Clusters are numbered by size.
 CLUSTER_NAMES = {
     "S2_kmeans_k2": ["Few health needs", "Special health care needs"],
@@ -39,6 +45,11 @@ CLUSTER_NAMES = {
     "S1_kmeans_k3": ["Few needs, family draws on strengths", "Few needs, family draws less on strengths",
                      "Special health care needs"],
 }
+# Column headers of the narrow Table 8.
+SHORT_NAMES = {"Few health needs": "Few needs", "Special health care needs": "Special needs",
+               "Special needs, lower burden": "Special, lower burden", "Special needs, high burden": "Special, high burden",
+               "Few needs, family draws on strengths": "Few, more strengths",
+               "Few needs, family draws less on strengths": "Few, less strengths"}
 # Readable answers of features that lead cluster_profile_features.csv: text, short text, feature, codes.
 STATEMENTS = [
     ("Has special health care needs", "Special needs", "SC_CSHCN", {1}),
@@ -129,55 +140,70 @@ def title(solution):
 
 
 def draw_profiles(table):
-    rows = [("Flourishing (not used for clustering)", "flourishing")] + [(text, short) for text, short, _, _ in STATEMENTS]
+    rows = [("Flourishing (not used to cluster)", "flourishing")] + [(text, short) for text, short, _, _ in STATEMENTS]
     solutions = list(table["solution"].unique())
-    fig, axes = plt.subplots(1, len(solutions), figsize=(11, 5), sharey=True, layout="constrained")
+    fig, axes = plt.subplots(len(solutions), 1, figsize=(PAGE, 7.2), sharex=True, layout="constrained")
     for ax, solution in zip(axes, solutions):
         part = table[table["solution"].eq(solution)]
         for y, (_, column) in enumerate(rows):
-            ax.plot([part[column].min(), part[column].max()], [y, y], color="#cccccc", linewidth=2, zorder=1)
-        for (_, line), color, marker, size in zip(part.iterrows(), CLUSTER_COLORS, "osD", (95, 42, 42)):
-            ax.scatter([line[column] for _, column in rows], range(len(rows)), color=color, marker=marker, s=size,
-                       edgecolor="white", linewidth=1, zorder=2, label=f"{line['name']} ({line['share']:.0f}%)")
-            ax.annotate(f"{line['flourishing']:.0f}", (line["flourishing"], 0), xytext=(0, 8),
-                        textcoords="offset points", ha="center", fontsize=8)
+            ax.plot([part[column].min(), part[column].max()], [y, y], color="#cccccc", linewidth=1.5, zorder=1)
+        for _, line in part.iterrows():
+            color, marker = CLUSTER_STYLE[line["name"]]
+            ax.scatter([line[column] for _, column in rows], range(len(rows)), color=color, marker=marker, s=30,
+                       edgecolor="white", linewidth=0.6, zorder=2, label=f"{line['name']} ({line['share']:.0f}%)")
         ax.axhline(0.5, color="#888888", linewidth=0.8)
-        ax.set(xlim=(-3, 103), ylim=(len(rows) - 0.5, -0.7), xlabel="Share of the cluster (%)")
-        ax.set_yticks(range(len(rows)), [text for text, _ in rows])
+        ax.set(xlim=(-3, 103), ylim=(len(rows) - 0.5, -0.5))
+        ax.set_yticks(range(len(rows)), [text for text, _ in rows], fontsize=7.5)
         ax.tick_params(axis="y", length=0)
+        ax.tick_params(axis="x", labelsize=8, labelbottom=True)
         ax.grid(axis="x")
-        ax.set_title(f"k-means, {title(solution)}", loc="left")
-        ax.legend(loc="upper left", bbox_to_anchor=(-0.02, -0.12), fontsize=8, handletextpad=0.3)
+        ax.set_title(f"k-means, {title(solution)} (share of each cluster, %)", loc="left", x=-0.75, fontsize=9, fontweight="bold")
+        ax.legend(loc="lower left", bbox_to_anchor=(-0.77, -0.24 - 0.075 * len(part)), fontsize=7.5, handletextpad=0.3,
+                  labelspacing=0.25, borderpad=0)
     save_fig(fig, "c", "fig09_cluster_profiles")
     plt.close(fig)
 
 
+def draw_table(header, rows, name, widths, groups=()):
+    """Draw a table as wide as the page: first column left, the others right. groups adds a line above the header."""
+    lines = max(cell.count("\n") + 1 for cell in header)
+    top, head = (1.1 if groups else 0), 0.85 * lines + 0.5
+    fig, ax = plt.subplots(figsize=(PAGE, 0.165 * (top + head + 1.15 * len(rows))))
+    fig.subplots_adjust(0, 0, 1, 1)
+    ax.set(xlim=(0, 1), ylim=(top + head + 1.15 * len(rows), 0))
+    ax.axis("off")
+    edges = np.cumsum(widths) / sum(widths)
+    for text, first, last in groups:
+        ax.text((edges[first - 1] + edges[last]) / 2, 0.5, text, va="center", ha="center", fontsize=7.5, fontweight="bold")
+        ax.plot([edges[first - 1] + 0.015, edges[last]], [top, top], color="#888888", linewidth=0.7)
+    for i, row in enumerate([header, *rows]):
+        y = top + head - 0.25 if i == 0 else top + head + 1.15 * (i - 0.5)
+        for j, cell in enumerate(row):
+            ax.text(edges[j] if j else 0, y, cell, va="center" if i else "bottom", ha="right" if j else "left",
+                    fontsize=7.5 if i else 6.8, linespacing=1.05)
+        ax.axhline(top + head + 1.15 * i, color="#cccccc" if i else "#444444", linewidth=0.7)
+    save_fig(fig, "c", name)
+    plt.close(fig)
+
+
 def table_rows(table):
-    header = ["Solution", "Cluster", "Children", "Share", "Flourishing", *[short for _, short, _, _ in STATEMENTS]]
-    rows = [[title(line["solution"]), line["name"], f"{line['children']:,}", f"{line['share']:.1f}%",
-             f"{line['flourishing']:.1f}%", *[f"{line[short]:.1f}%" for _, short, _, _ in STATEMENTS]]
-            for _, line in table.iterrows()]
+    """Return Table 8 with one column per cluster, so that it fits the page width."""
+    header = ["", *[f"{title(line['solution'])}: {line['name']}" for _, line in table.iterrows()]]
+    rows = [["Children", *[f"{n:,}" for n in table["children"]]]]
+    rows += [[text, *[f"{value:.1f}%" for value in table[column]]] for text, column in
+             [("Share of all children", "share"), ("Flourishing", "flourishing"), *[(s, s) for _, s, _, _ in STATEMENTS]]]
     return header, rows
 
 
 def write_table(table):
     header, rows = table_rows(table)
-    lines = ["| " + " | ".join(row) + " |" for row in (header, ["---", "---"] + ["---:"] * (len(header) - 2), *rows)]
-    (REPORT / "table_08_clusters.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    wrapped = [[textwrap.fill(cell, 22 if j == 1 else 14 if j == 0 else 10, break_long_words=False) for j, cell in enumerate(row)] for row in (header, *rows)]
-    x = np.r_[0, 0.085, 0.225 + np.arange(len(header) - 2) * 0.0715]
-    fig, ax = plt.subplots(figsize=(13, 4.4))
-    ax.set(xlim=(0, 1), ylim=(sum(max(c.count("\n") + 1 for c in row) + 0.8 for row in wrapped), 0))
-    ax.axis("off")
-    top = 0
-    for i, row in enumerate(wrapped):
-        for j, cell in enumerate(row):
-            ax.text(x[j] + (0.062 if j > 1 else 0), top + 0.4, cell, va="top", ha="right" if j > 1 else "left",
-                    fontsize=8 if i else 7.5, fontweight="normal" if i else "bold")
-        top += max(cell.count("\n") + 1 for cell in row) + 0.8
-        ax.axhline(top, color="#cccccc", linewidth=0.7)
-    save_fig(fig, "c", "table08_clusters")
-    plt.close(fig)
+    lines = [header, ["---"] + ["---:"] * (len(header) - 1), *rows]
+    (REPORT / "table_08_clusters.md").write_text(
+        "\n".join("| " + " | ".join(line) + " |" for line in lines) + "\n", encoding="utf-8")
+    names = ["", *[textwrap.fill(SHORT_NAMES[name], 8, break_long_words=False) for name in table["name"]]]
+    groups = [(title(solution), int(part.index[0]) + 1, int(part.index[-1]) + 1)
+              for solution, part in table.groupby("solution", sort=False)]
+    draw_table(names, rows, "table08_clusters", (2.25, *[1] * len(table)), groups)
 
 
 def main():

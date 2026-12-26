@@ -13,7 +13,7 @@ from flourish import CONTRACT, STRATEGIES
 from flourish.data import load_xy
 from flourish.plotstyle import STRATEGY_COLORS, save_fig
 from flourish.strategies import encoded_feature_source, make_preprocessor
-from track_c_clustering.code import RESULTS
+from track_c_clustering.code import PAGE, RESULTS
 
 SEED = 464
 COMPONENTS = 20
@@ -68,9 +68,9 @@ def permuted(scores, seed=SEED):
 
 
 def draw(spaces, ratios):
-    fig = plt.figure(figsize=(10, 4.6), layout="constrained")
-    left, right = fig.subfigures(1, 2, width_ratios=(1, 1.15))
-    ax = left.subplots()
+    fig = plt.figure(figsize=(PAGE, 6.6), layout="constrained")
+    top, bottom = fig.subfigures(2, 1, height_ratios=(1, 1.7))
+    ax = top.subplots()
     x = np.arange(1, COMPONENTS + 1)
     for strategy, ratio in ratios.items():
         ax.plot(x, 100 * ratio.cumsum(), color=STRATEGY_COLORS[strategy], linewidth=2, label=strategy,
@@ -80,12 +80,12 @@ def draw(spaces, ratios):
     ax.set_title("Variance kept by the PCA", loc="left")
     ax.grid(axis="y")
     ax.legend(loc="lower right")
-    axes = right.subplots(2, 2)
+    axes = bottom.subplots(2, 2)
     for ax, (strategy, scores) in zip(axes.flat, spaces.items()):
         ax.hexbin(scores[:, 0], scores[:, 1], gridsize=45, bins="log", cmap="Blues", mincnt=1, linewidths=0.1)
         ax.set_title(strategy, loc="left")
         ax.set(xlabel="PC1", ylabel="PC2")
-    right.suptitle("Children in the first two components (darker = more, log scale)", fontsize=9)
+    bottom.suptitle("Children in the first two components (darker = more, log scale)", fontsize=9)
     save_fig(fig, "c", "appendix_c1_representation")
     plt.close(fig)
 

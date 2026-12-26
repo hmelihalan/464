@@ -15,7 +15,7 @@ from threadpoolctl import threadpool_limits
 
 from flourish import STRATEGIES
 from flourish.plotstyle import STRATEGY_COLORS, save_fig
-from track_c_clustering.code import RESULTS
+from track_c_clustering.code import PAGE, RESULTS
 from track_c_clustering.code.representation import SEED, load_features, one_blob, permuted, represent
 
 ALGORITHMS = {"kmeans": "k-means", "ward": "Approximate Ward", "gmm": "GMM"}
@@ -26,8 +26,8 @@ SILHOUETTE_ROWS = 5000
 MIN_SHARE = 0.05
 # +1: higher is better, -1: lower is better
 METRICS = {"silhouette": 1, "davies_bouldin": -1, "calinski_harabasz": 1}
-METRIC_NAMES = {"silhouette": "Silhouette (higher is better)", "davies_bouldin": "Davies-Bouldin (lower is better)",
-                "calinski_harabasz": "Calinski-Harabasz (higher is better)"}
+METRIC_NAMES = {"silhouette": "Silhouette\n(higher is better)", "davies_bouldin": "Davies-Bouldin\n(lower is better)",
+                "calinski_harabasz": "Calinski-Harabasz\n(1000s, higher is better)"}
 
 
 def fixed_rows(n, size, seed=SEED):
@@ -81,23 +81,33 @@ def choose_k(metrics):
     return pd.DataFrame(rows).astype({"chosen_k": "Int64"})
 
 
-def draw(metrics):
-    fig, axes = plt.subplots(3, 3, figsize=(8.5, 7), sharex=True, sharey="row", layout="constrained")
+def draw(metrics, choice):
+    excluded = {(row.strategy, row.algorithm, int(k)) for row in choice.itertuples()
+                for k in str(row.excluded_k).split("/") if k}
+    fig, axes = plt.subplots(3, 3, figsize=(PAGE, 5.4), sharex=True, sharey="row", layout="constrained")
     for row, (metric, title) in zip(axes, METRIC_NAMES.items()):
+        scale = 1000 if metric == "calinski_harabasz" else 1
         for ax, (algorithm, name) in zip(row, ALGORITHMS.items()):
             for strategy, marker in zip(STRATEGIES, "osD^"):
                 part = metrics[metrics["strategy"].eq(strategy) & metrics["algorithm"].eq(algorithm)]
-                ax.plot(part["k"], part[metric], color=STRATEGY_COLORS[strategy], marker=marker, markersize=5,
-                        linewidth=1.6, label=strategy)
+                color = STRATEGY_COLORS[strategy]
+                ax.plot(part["k"], part[metric] / scale, color=color, marker=marker, markersize=4, linewidth=1.2,
+                        label=strategy)
+                out = part[[(strategy, algorithm, k) in excluded for k in part["k"]]]
+                ax.plot(out["k"], out[metric] / scale, color=color, marker=marker, markersize=4, linewidth=0,
+                        markerfacecolor="white")
             ax.grid(axis="y")
             ax.set_xticks(KS)
+            ax.tick_params(labelsize=8)
             if metric == "silhouette":
-                ax.set_title(name, loc="left")
+                ax.set_title(name, loc="left", fontsize=9)
             if metric == "calinski_harabasz":
-                ax.set_xlabel("Number of clusters (k)")
-        row[0].set_ylabel(title.replace(" (", "\n("))
+                ax.set_xlabel("Clusters (k)", fontsize=8)
+        row[0].set_ylabel(title, fontsize=8)
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="outside upper right", ncols=4)
+    handles.append(plt.Line2D([], [], color="#444444", marker="o", markersize=4, linewidth=0, markerfacecolor="white"))
+    fig.legend(handles, [*labels, "not eligible (small cluster)"], loc="outside upper center", ncols=5, fontsize=8,
+               columnspacing=1, handletextpad=0.4)
     save_fig(fig, "c", "fig08_cluster_metrics")
     plt.close(fig)
 
@@ -149,11 +159,10 @@ def main():
                                compression={"method": "gzip", "mtime": 0})
     choice = choose_k(metrics.assign(n=len(child_id)))
     choice.to_csv(RESULTS / "cluster_choice.csv", index=False)
-    draw(metrics)
-    print(metrics.round(3).to_string(index=False))
-    print(pd.DataFrame(fits).round(3).to_string(index=False))
+    draw(metrics, choice)
+    print(metrics[metrics["k"].eq(2)].round(3).to_string(index=False))
     print(choice.to_string(index=False))
-    print(reference.round(3).to_string(index=False))
+    print(reference.round(3).T.to_string(header=False))
 
 
 if __name__ == "__main__":

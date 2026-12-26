@@ -20,7 +20,7 @@ from threadpoolctl import threadpool_limits
 from flourish import STRATEGIES
 from flourish.plotstyle import save_fig
 from flourish.strategies import encoded_feature_source, make_preprocessor
-from track_c_clustering.code import MAIN_K, RESULTS
+from track_c_clustering.code import MAIN_K, PAGE, RESULTS
 from track_c_clustering.code.cluster_grid import ALGORITHMS, SAVED_KS, cluster
 from track_c_clustering.code.representation import COMPONENTS, SEED, load_features, represent
 
@@ -98,7 +98,7 @@ def between_algorithms(labels):
 
 
 def draw(pairs):
-    fig, axes = plt.subplots(len(SAVED_KS), len(ALGORITHMS), figsize=(7.6, 7.2), layout="constrained")
+    fig, axes = plt.subplots(len(SAVED_KS), len(ALGORITHMS), figsize=(PAGE, 4.9), layout="constrained")
     for row, k in zip(axes, SAVED_KS):
         for ax, (algorithm, name) in zip(row, ALGORITHMS.items()):
             part = pairs[pairs["algorithm"].eq(algorithm) & pairs["k"].eq(k)].set_index(["first", "second"])["ari"]
@@ -106,14 +106,15 @@ def draw(pairs):
             for (first, second), value in part.items():
                 i, j = STRATEGIES.index(second) - 1, STRATEGIES.index(first)
                 grid[i, j] = value
-                ax.text(j, i, f"{value:.2f}", ha="center", va="center", color="white" if value > 0.55 else "#222222")
+                ax.text(j, i, f"{value:.2f}", ha="center", va="center", fontsize=8,
+                        color="white" if value > 0.55 else "#222222")
             image = ax.imshow(grid, vmin=0, vmax=1, cmap=BLUES)
-            ax.set_xticks(range(3), STRATEGIES[:3])
-            ax.set_yticks(range(3), STRATEGIES[1:])
+            ax.set_xticks(range(3), STRATEGIES[:3], fontsize=8)
+            ax.set_yticks(range(3), STRATEGIES[1:], fontsize=8)
             ax.tick_params(length=0)
             ax.spines[:].set_visible(False)
-            ax.set_title(f"{name}, k = {k}", loc="left", fontsize=9)
-    fig.colorbar(image, ax=axes, shrink=0.5, label="Adjusted Rand index")
+            ax.set_title(f"{name.replace('Approximate', 'Approx.')}, k = {k}", loc="left", fontsize=8)
+    fig.colorbar(image, ax=axes, shrink=0.5, label="Adjusted Rand index", pad=0.02)
     save_fig(fig, "c", "fig10_strategy_stability")
     plt.close(fig)
 
@@ -145,11 +146,11 @@ def main():
     algorithms.to_csv(RESULTS / "algorithm_agreement.csv", index=False)
     seeds.to_csv(RESULTS / "cluster_seed_stability.csv", index=False)
     draw(pairs)
-    print(pairs.round(3).to_string(index=False))
+    print(pairs.pivot(index=["algorithm", "k"], columns=["first", "second"], values="ari").round(2).to_string())
     print(seeds.groupby(["algorithm", "k", "strategy"])["ari"].min().unstack().round(3).to_string())
-    print(borrowed.round(4).to_string(index=False))
+    print(borrowed.groupby("k")["inertia_excess"].describe()[["min", "max"]].round(4).to_string())
     print(weights.round(3).to_string(index=False))
-    print(algorithms.round(3).to_string(index=False))
+    print(algorithms.pivot(index=["first", "second", "k"], columns="strategy", values="ari").round(2).to_string())
 
 
 if __name__ == "__main__":

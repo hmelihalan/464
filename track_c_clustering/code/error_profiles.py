@@ -15,17 +15,17 @@ from sklearn.metrics import (adjusted_rand_score, calinski_harabasz_score, davie
 from flourish import CONTRACT, STRATEGIES
 from flourish.data import load_xy
 from flourish.plotstyle import save_fig
-from track_c_clustering.code import REPORT, RESULTS
+from track_c_clustering.code import PAGE, REPORT, RESULTS
 from track_c_clustering.code.cluster_grid import ALGORITHMS, KS, choose_k, cluster
 from track_c_clustering.code.cluster_profiles import (ERROR_STATEMENTS, MISSING, answer_meanings,
-                                                      distinguishing, feature_blocks, strengths)
+                                                      distinguishing, draw_table, feature_blocks, strengths)
 from track_c_clustering.code.representation import represent
-from track_c_clustering.code.shared_errors import ERRORS, FN, FP, draw_table, markdown
+from track_c_clustering.code.shared_errors import ERRORS, FN, FP, markdown
 
 SPACE = "S2"
 # Names were written after reading the profiles. Clusters are numbered by size.
 E3_NAMES = ["Few health needs", "Special health care needs"]
-GROUP_STYLE = {"error": ("#D55E00", "D", 40), "same": ("#0072B2", "o", 60), "predicted": ("#999999", "s", 110)}
+GROUP_STYLE = {"error": ("#D55E00", "D", 28), "same": ("#0072B2", "o", 34), "predicted": ("#999999", "s", 60)}
 
 
 def cluster_errors(X, wrong):
@@ -71,7 +71,7 @@ def draw(profile):
                ("False negatives", "Same class, correct (flourishing)", "Predicted class, correct (not flourishing)"))]
     table = profile.set_index("group")
     shorts = [short for _, short, _, _ in ERROR_STATEMENTS]
-    fig, axes = plt.subplots(1, 2, figsize=(9.4, 4.8), sharey=True, layout="constrained")
+    fig, axes = plt.subplots(2, 1, figsize=(PAGE, 6.2), layout="constrained")
     for ax, (title, *groups, names) in zip(axes, panels):
         for row, short in enumerate(shorts):
             values = table.loc[groups, short]
@@ -80,12 +80,15 @@ def draw(profile):
             ax.scatter(table.loc[group, shorts], range(len(shorts)), color=color, marker=marker, s=size,
                        edgecolor="white", linewidth=0.8, zorder=3 if group in ("fp", "fn") else 2,
                        label=f"{name}: {table.loc[group, 'children']:,}")
-        ax.set(xlim=(-3, 103), ylim=(len(shorts) - 0.5, -0.5), xlabel="Share of the group (%)")
-        ax.set_yticks(range(len(shorts)), [text for text, _, _, _ in ERROR_STATEMENTS])
+        ax.set(xlim=(-3, 103), ylim=(len(shorts) - 0.5, -0.5))
+        ax.set_xlabel("Share of the group (%)", fontsize=8)
+        ax.set_yticks(range(len(shorts)), [text for text, _, _, _ in ERROR_STATEMENTS], fontsize=7.5)
         ax.tick_params(axis="y", length=0)
+        ax.tick_params(axis="x", labelsize=8)
         ax.grid(axis="x")
-        ax.set_title(title, loc="left")
-        ax.legend(loc="upper left", bbox_to_anchor=(-0.02, -0.13), fontsize=8, handletextpad=0.3, reverse=True)
+        ax.set_title(title, loc="left", x=-0.75, fontsize=9, fontweight="bold")
+        ax.legend(loc="upper left", bbox_to_anchor=(-0.77, -0.2), fontsize=7.5, handletextpad=0.3, labelspacing=0.35,
+                  borderpad=0, reverse=True)
     save_fig(fig, "c", "fig12_error_profiles")
     plt.close(fig)
 
@@ -160,22 +163,22 @@ def main():
     draw(profile)
     shown = {f"cluster_{c}": name for c, name in enumerate(E3_NAMES)} | {
         "all_errors": "All shared errors", "tn": "Correct, not flourishing", "tp": "Correct, flourishing"}
-    header = ["Group", "Children", "False positive", "False negative", *[short for _, short, _, _ in ERROR_STATEMENTS]]
-    table = []
-    for group, name in shown.items():
-        line = profile.set_index("group").loc[group]
-        split = ["-" if group in ("tn", "tp") else f"{line[e] / line['children']:.1%}" for e in (FP, FN)]
-        table.append([name, f"{line['children']:,.0f}", *split, *[f"{line[short]:.1f}%" for _, short, _, _ in ERROR_STATEMENTS]])
+    # One column per group, so that the table fits the page width.
+    header = ["", *shown.values()]
+    lines = profile.set_index("group").loc[list(shown)]
+    correct = lines.index.isin(["tn", "tp"])
+    table = [["Children", *[f"{n:,}" for n in lines["children"]]]]
+    for text, column in (("False positive", FP), ("False negative", FN)):
+        table.append([text, *["-" if skip else f"{part / n:.1%}" for skip, part, n in
+                              zip(correct, lines[column], lines["children"])]])
+    table += [[short, *[f"{value:.1f}%" for value in lines[short]]] for _, short, _, _ in ERROR_STATEMENTS]
     (REPORT / "table_10_error_clusters.md").write_text(markdown(header, table), encoding="utf-8")
-    draw_table([textwrap.fill(word, 10, break_long_words=False) for word in header], table, "table10_error_clusters",
-               (2.3, 0.8, 0.8, 0.9, 0.8, 0.8, 0.8, 1, 0.8, 0.8, 1.1, 0.9), size=(12, 3.2))
-    print(metrics.round(3).to_string(index=False))
+    draw_table([textwrap.fill(word, 11) for word in header], table, "table10_error_clusters", (2.3, 1, 1, 1, 1, 1))
     print(choice.to_string(index=False))
     print(agreement.round(3).to_string(index=False))
-    print(profile.round(1).T.to_string(header=False))
     print(against.round(3).to_string(index=False))
-    print(gaps.round(1).to_string(index=False))
-    print(leading.drop_duplicates(["comparison", "feature"])[["comparison", "rank", "feature", "label_en", "cramers_v"]].round(3).to_string(index=False))
+    print(gaps.iloc[:, :6].round(1).assign(comparison=gaps["comparison"]).to_string(index=False))
+    print(markdown(header, table))
 
 
 if __name__ == "__main__":
