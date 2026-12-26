@@ -284,11 +284,12 @@ CONTENT = [
     Paragraph(
         "Two practical conclusions follow. First, the encoding should be chosen together with the classifier, and "
         "both should be reported. Second, with the gaps of this dataset, the treatment of missing values can be "
-        "chosen for its meaning, because it makes no practical difference to the scores. S2 is then the natural "
-        "choice for profiles and explanations, since it is the only strategy that writes no answer where a question "
-        "did not apply. In the stress test, it also scored highest among the strategies with one-hot encoding. One "
-        "caution concerns the SDs. The seeds change the folds but not the children, so the SDs describe the "
-        "randomness of the procedure and not the uncertainty of a new survey."),
+        "chosen for its meaning, because it makes no practical difference to the scores. This does not extend to "
+        "the clusters: with more than two clusters, the representation of missing values can change which groups "
+        "appear (Sect. 5.4). S2 is the natural choice for profiles and explanations, since it is the only strategy "
+        "that writes no answer where a question did not apply. In the stress test, it also scored highest among the "
+        "strategies with one-hot encoding. One caution concerns the SDs. The seeds change the folds but not the "
+        "children, so the SDs describe the randomness of the procedure and not the uncertainty of a new survey."),
     Heading(1, "7", "Conclusions"),
     Heading(2, "7.1", "Limitations and Responsible Use"),
     Paragraph("The following limitations apply to all results in this report.", first=True),
@@ -305,9 +306,10 @@ CONTENT = [
         "associations may describe the respondent rather than the child. Parents also tend to report positively, "
         "which can overstate flourishing [Bethell2019].", lead="One respondent."),
     Paragraph(
-        "The file has no columns for age, sex, race, income or insurance. We therefore cannot check whether the "
-        "models work equally well for these groups, and we cannot adjust for them. The subgroup analysis in Sect. "
-        "5.3 is limited to health and risk indicators.", lead="No demographic columns."),
+        "The file has no columns for age, sex, race or insurance and no direct measure of income. We therefore "
+        "cannot check whether the models work equally well for these groups, and we cannot adjust for them. The "
+        "closest item to income, ACE1, asks how often it was hard to cover basics such as food or housing. The "
+        "subgroup analysis in Sect. 5.3 is limited to health and risk indicators.", lead="No demographic columns."),
     Paragraph(
         "We did not tune hyperparameters. Tuning could change the order of the algorithms and the small "
         "differences in Sect. 5.1.", lead="Fixed settings."),

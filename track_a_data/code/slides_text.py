@@ -142,12 +142,13 @@ SLIDES = {
         "Each row compares two strategies on the same folds, repeated with five seeds. Filled markers are effects: "
         "the size of the mean exceeds the deviation over the seeds, all seeds agree, and the size is at least 0.001. "
         "We added the last condition after the first run, and it only removes effects. For these scores, the encoding "
-        "is the only decision with an effect, and it helps logistic regression but hurts kNN. The way we fill missing "
-        "values makes no practical difference. So we can choose the filling by its meaning, and S2 writes no answer "
-        "where a question does not apply. The choice of the model also depends on the encoding: with S0 we would have "
-        "picked HistGB, with the other strategies logistic regression. The last point is a stress test. We deleted "
-        "20% of all answers at random, separately in every feature. Then the filling matters: the random draw loses "
-        "the most for LogReg and HistGB, and S2 scores highest of the three strategies with one-hot encoding.",
+        "is the only decision with an effect, and it helps logistic regression but hurts kNN. The way we treat missing "
+        "values makes no practical difference to the scores, but with more than two clusters it can change the groups. "
+        "So for the scores we can choose the treatment by its meaning, and S2 writes no answer where a question does "
+        "not apply. The choice of the model also depends on the encoding: with S0 we would have picked HistGB, with "
+        "the other strategies logistic regression. The last point is a stress test. We deleted 20% of all answers at "
+        "random, separately in every feature. Then the filling matters: the random draw loses the most for LogReg and "
+        "HistGB, and S2 scores highest of the three strategies with one-hot encoding.",
         "results/strategy_effects_summary.csv, results/classifier_gap.csv, results/strategy_effects_context.json, "
         "results/stress_effects_summary.csv, results/stress_mcar20.csv"),
     23: Slide(
@@ -157,7 +158,7 @@ SLIDES = {
                 "What limits the results",
                 "Candidate features were chosen with the target",
                 "One caregiver reports target and most predictors",
-                "No age, sex, race, income or insurance data",
+                "No age, sex, race, insurance or direct income data",
                 "No hyperparameter tuning",
                 "One survey year: associations, not causes",
             ],
@@ -172,9 +173,10 @@ SLIDES = {
         },
         "Five limits matter most. The dataset authors chose the {candidates} candidate features by looking at the "
         "target, so our scores may be too high. One caregiver answers the questions behind the target and behind most "
-        "predictors. The file has no age, sex, race, income or insurance, so we cannot check fairness for these "
-        "groups. We did not tune the models. And one survey year shows associations, not causes. For the agency this "
-        "means: use the results to plan programs for groups, and never to decide about a single child.",
+        "predictors. The file has no age, sex, race or insurance and no direct measure of income, so we cannot check "
+        "fairness for these groups. We did not tune the models. And one survey year shows associations, not causes. "
+        "For the agency this means: use the results to plan programs for groups, and never to decide about a single "
+        "child.",
         "results/data_quality.json"),
 }
 

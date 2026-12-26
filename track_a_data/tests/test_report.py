@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 from docx.oxml.ns import qn
 
-from track_a_data.code import common, report, report_text, tables
+from track_a_data.code import common, report, report_text, slides_text, tables
 
 
 REPORT = common.REPORT / "report_sections.docx"
@@ -159,6 +159,19 @@ def test_findings_in_words_agree_with_the_results():
     deltas = pd.read_csv(common.RESULTS / "strategy_effects.csv")
     encoding = deltas[deltas["contrast"].eq("S0_to_S1") & deltas["classifier"].eq("LogReg")]
     assert encoding.set_index("seed")["delta_ca"].idxmax() == 464
+
+
+def test_demographic_gaps_agree_with_the_columns():
+    """Sect. 7.1 and slide 23 may call data missing only when no column of the file is about them."""
+    dictionary = pd.read_csv(common.RESULTS / "data_dictionary.csv").set_index("column")
+    described = dictionary.index + " " + dictionary["label_en"]
+    for word in ("sex", "race", "insurance"):
+        assert not described.str.contains(rf"\b{word}\b", case=False).any(), word
+    about_income = dictionary[described.str.contains("income", case=False)]
+    assert about_income.index.tolist() == ["ACEincome_23"]  # a copy of the feature ACE1
+    assert dictionary.loc["ACE1", ["label_en", "role"]].tolist() == [about_income["label_en"].item(), "predictor"]
+    mentions = [text for text in [*report_text.all_texts(), *slides_text.all_texts()] if "income" in text.lower()]
+    assert mentions and all("direct" in text for text in mentions)
 
 
 def test_findings_of_the_stress_test_agree_with_the_results():
