@@ -45,6 +45,7 @@ A run with `--skip-grid` in a clean copy of this branch gave files identical to 
 | `code/subgroup_reliability.py` | B6 | Subgroup metrics; Table 7 |
 | `code/confidence.py` | B8 | CA by prediction confidence |
 | `code/feature_blocks.csv` | B5 | Input: the block of each feature |
+| `code/answer_labels.csv` | B5 | Input: the answer texts of the most important features |
 
 ## Results
 
@@ -60,6 +61,7 @@ A run with `--skip-grid` in a clean copy of this branch gave files identical to 
 | `fold_differences.csv` | 72 | CA difference between two strategies per classifier and fold |
 | `strategy_tests_logreg.csv` | 6 | Bootstrap intervals and McNemar tests for logistic regression |
 | `predictor_importance.csv` | 624 | Importance of features and blocks for S0-S3 |
+| `answer_rates.csv` | 46 | Share of flourishing children per answer to the most important features |
 | `importance_overlap.csv` | 6 | Shared top features and blocks between two strategies |
 | `subgroup_metrics.csv` | 12 | Metrics per subgroup |
 | `subgroup_intervals.csv` | 12 | The same groups with confusion counts and 95% intervals |
@@ -69,25 +71,31 @@ Git ignores `results/oof_parts/` (predictions per pair), `grid_progress.csv` and
 
 ## Report material
 
+The sections use the table numbers of the team's report. `captions.md` maps them to the numbers here.
+
 | File in `report/` | Section | Status |
 | --- | --- | --- |
 | `section_1_introduction.md` | 1 | **Draft**, waiting for Melih's review |
 | `section_2_related_work.md` | 2 | **Draft**, waiting for Melih's review |
 | `section_3_3_classification_setup.md` | 3.3 | **Draft**, waiting for Melih's review |
+| `section_5_2_classification_results.md` | 5.2 | **Draft**, waiting for Melih's review |
+| `section_5_3_predictors_reliability.md` | 5.3 | **Draft**, waiting for Melih's review |
+| `captions.md` | - | Captions and table numbers |
+| `slide_changes.md` | Slides 3, 4, 11-16 | Changes to apply to the presentation |
+| `ai_log.md` | AI declaration | **Draft**, the team fills in the marked lines |
 | `references.csv` | References | 25 sources with the page opened, how much was read and the claim checked. Three of them are cited only by track A |
 | `literature_search_log.md` | - | Search terms, dates and how the sources were checked |
 | `table_02_classifiers.md` | 3.3 | Final |
 | `table_06_results.md`, `strategy_comparison.md` | 5.2 | Final tables |
 | `predictor_importance.md`, `table_07_subgroups.md`, `confidence_accuracy.md` | 5.3 | Final tables |
-| `appendix_metrics.md` | Appendix | Final |
+| `appendix_metrics.md`, `appendix_subgroup_intervals.md` | Appendix | Final |
 
-`figures/` holds Fig. 4-7 and images of Tables 2, 6 and 7.
+`figures/` holds Fig. 4-7, images of Tables 2, 6 and 7, and `run_all.png`, a screenshot of a run.
 
 ## Still open
 
-- Melih's review of the three drafts.
-- Text of sections 5.2 and 5.3.
-- Slides 3, 4 and 11-16.
-- `report/ai_log.md`, the statement on the use of AI tools.
+- Melih's review of the five drafts.
+- Applying `report/slide_changes.md` to the presentation.
+- The lines marked "To fill in" in `report/ai_log.md`.
 - The instructor's confirmation of the GPS definition.
 - Optional B7 (Friedman test and weighted metrics), only if time allows.
