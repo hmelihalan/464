@@ -12,7 +12,7 @@ From the repository root, after the setup in the [main README](../README.md):
 .venv\Scripts\python.exe -m flourish.validate --track a
 ```
 
-The first run does 120 cross-validation runs and writes `Data.xlsx`, which takes about 22 minutes with 12 threads. Later runs reuse both and take about half a minute; `--fresh` repeats everything. An interrupted run continues where it stopped.
+The first run does 120 cross-validation runs and writes `Data.xlsx`, which takes about 20 minutes with 12 threads. Later runs reuse both and take about half a minute; `--fresh` repeats everything. An interrupted run continues where it stopped.
 
 Another processor can change a few predictions. The contract accepts differences of up to 0.001 in AUC and CA between computers, so there is no need to commit results that differ only this much.
 
