@@ -1,6 +1,11 @@
 {
-  "rule": "highest mean CA over five folds (D8)",
+  "rule": "highest mean CA over five folds (D8); strategies within 0.001 CA are tied, first one used",
   "strategy": "S1",
+  "tied_strategies": [
+    "S1",
+    "S2",
+    "S3"
+  ],
   "algorithm": "LogReg",
   "top5": [
     "LogReg",

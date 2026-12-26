@@ -1,8 +1,9 @@
 """Make Table 6, the Appendix table, Fig. 5 and Fig. 6 from the B2 results.
 
 Run python -m track_b_classification.code.main_results after run_all. The best pair
-has the highest mean CA over the five folds (decision D8). The top five are the
-classifiers with the highest mean CA under the strategy of the best pair.
+has the highest mean CA over the five folds (decision D8). Strategies within TIE of
+it count as equal, and the first of them (S0 to S3) is used. The top five are the
+classifiers with the highest mean CA under that strategy.
 """
 import json
 from pathlib import Path
@@ -20,6 +21,7 @@ from track_b_classification.code.run_all import PARTS, RESULTS, part_path, run_p
 REPORT = Path(__file__).resolve().parents[1] / "report"
 METRICS = ["ca", "f1", "precision", "recall", "gps", "auc"]
 HEADINGS = ["CA", "F1", "Precision", "Recall", "GPS", "AUC"]
+TIE = 0.001  # contract tolerance; a smaller CA gap can change between computers
 LINES = {  # one fixed style per classifier
     "LogReg": ("#2a78d6", "-"), "LDA": ("#1baf7a", "--"), "MLP": ("#eda100", "-."),
     "HistGB": ("#008300", ":"), "AdaBoost": ("#4a3aa7", (0, (5, 1, 1, 1, 1, 1))),
@@ -40,7 +42,12 @@ def load_part(strategy, name, folds):
     """Return the per-child scores of one pair and check them against fold_metrics.csv."""
     if not part_path(strategy, name).is_file():
         PARTS.mkdir(parents=True, exist_ok=True)
-        run_pair(strategy, name)
+        stored = RESULTS / "oof_top5.csv.gz"  # a new fit can differ on another computer
+        saved = pd.read_csv(stored).query("strategy == @strategy and algorithm == @name") if stored.is_file() else []
+        if len(saved):
+            saved.drop(columns="algorithm").to_csv(part_path(strategy, name), index=False)
+        else:
+            run_pair(strategy, name)
     oof = pd.read_csv(part_path(strategy, name))
     again = pd.DataFrame([fold_metrics(p.y_true, p.y_pred, p.y_score) for _, p in oof.groupby("fold")])
     saved = folds.query("strategy == @strategy and algorithm == @name").sort_values("fold")[again.columns]
@@ -49,6 +56,13 @@ def load_part(strategy, name, folds):
         raise ValueError(f"{strategy} {name}: scores do not match fold_metrics.csv, largest gap {gap}")
     print(f"{strategy} {name}: {len(oof)} children, largest gap to fold_metrics.csv {gap:.1e}")
     return oof
+
+
+def select(summary):
+    """Return the classifier with the highest mean CA, its strategy and the strategies tied with it."""
+    best, top_ca = summary.loc[0, ["algorithm", "ca_mean"]]
+    tied = sorted(summary[summary.algorithm.eq(best) & summary.ca_mean.gt(top_ca - TIE)].strategy)
+    return tied[0], best, tied
 
 
 def cells(row):
@@ -137,7 +151,8 @@ def draw_confusion(oof, name, strategy):
 def main():
     folds = pd.read_csv(RESULTS / "fold_metrics.csv")
     summary = summarize(folds)
-    strategy, best = summary.loc[0, ["strategy", "algorithm"]]
+    strategy, best, tied = select(summary)
+    tied_ca = summary[summary.algorithm.eq(best) & summary.strategy.isin(tied)].ca_mean
     table = summary[summary.strategy.eq(strategy)]
     top = list(table.algorithm[:5])
     parts = {name: load_part(strategy, name, folds) for name in top}
@@ -147,8 +162,11 @@ def main():
     write_markdown(REPORT / "table_06_results.md", f"Table 6. Classification results under {strategy}", table,
                    ["algorithm"], [
         NOTE,
-        f"{best} with {strategy} has the highest mean CA of the {len(summary)} pairs, so it is the best model (D8). "
-        f"The table and the ROC chart use {strategy} for all classifiers. The best pair was chosen and reported on "
+        f"{best} has the highest mean CA of the {summary.algorithm.nunique()} classifiers, so it is the best one (D8). "
+        + (f"Its CA under {', '.join(tied[:-1])} and {tied[-1]} is practically equal: the values differ by at most "
+           f"{tied_ca.max() - tied_ca.min():.4f}, less than the tolerance of {TIE} between computers. We use {strategy}, "
+           "the first of them, as the main strategy. " if len(tied) > 1 else "")
+        + f"The table and the ROC chart use {strategy} for all classifiers. The best pair was chosen and reported on "
         "the same folds, so its score is slightly optimistic."])
     write_markdown(REPORT / "appendix_metrics.md", "Appendix. Results of all classifiers and strategies", summary,
                    ["algorithm", "strategy"], [
@@ -158,7 +176,8 @@ def main():
     draw_table(table, strategy)
     draw_roc(parts, table, strategy)
     confusion = draw_confusion(parts[best], best, strategy)
-    selection = {"rule": "highest mean CA over five folds (D8)", "strategy": strategy, "algorithm": best,
+    selection = {"rule": f"highest mean CA over five folds (D8); strategies within {TIE} CA are tied, first one used",
+                 "strategy": strategy, "tied_strategies": tied, "algorithm": best,
                  "top5": top, "confusion": confusion}
     (RESULTS / "selected_model.json").write_text(json.dumps(selection, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(selection))

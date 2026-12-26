@@ -6,7 +6,7 @@ This folder compares 12 classifiers under the four preprocessing strategies S0-S
 
 All values come from held-out predictions. The positive class is `flourishing_all4 = 1`, which holds for 57.7% of the 32,934 children.
 
-- **Best model:** logistic regression with S1. CA 0.7806 ± 0.0057, F1 0.8198, precision 0.7785, recall 0.8659, GPS 0.7663, AUC 0.8539 (means over five folds). Always predicting the larger class gives a CA of 0.577.
+- **Best model:** logistic regression. Its CA under S1, S2 and S3 is practically equal, so we report S1, the first of them. CA 0.7806 ± 0.0057, F1 0.8198, precision 0.7785, recall 0.8659, GPS 0.7663, AUC 0.8539 (means over five folds). Always predicting the larger class gives a CA of 0.577.
 - **Strategies:** S0 differs from the others. S1, S2 and S3 rank the classifiers almost the same way (Spearman 0.97-0.99), while S0 gives 0.75-0.78 against each of them. For logistic regression, S1 raises CA over S0 by 0.0068 (95% interval 0.0044 to 0.0092). S1, S2 and S3 differ by at most 0.0004.
 - **Predictors:** school grades are the most important single feature (AUC drop 0.0268). The largest blocks are health conditions and care needs (0.0385) and parenting strain and arguing (0.0382). These are associations, not causes.
 - **Subgroups:** for children with current autism, CA is 0.894, but always predicting the larger class already gives 0.863, and recall is 0.419. For children with no risk domain, specificity is 0.309.
@@ -25,7 +25,7 @@ Set up Python 3.11 and place the strict CSV in `data/raw/` as described in the [
 
 | Option | Effect |
 | --- | --- |
-| `--skip-grid` | Keeps the finished grid and makes only the tables and figures. Takes less than a minute if `results/oof_parts/` exists. In a fresh clone the predictions of the top five classifiers are computed again first, which took about 5.5 minutes in our test. |
+| `--skip-grid` | Keeps the finished grid and makes only the tables and figures. Takes less than a minute if `results/oof_parts/` exists. A fresh clone reads the predictions of the top five classifiers from `results/oof_top5.csv.gz`, so no model of the grid is fitted again. |
 | no option | Runs all 48 pairs of strategy and classifier again and replaces the results. This is slow: SVM-RBF alone took 17-20 minutes for each one-hot strategy. |
 | `--resume` | Continues an interrupted grid. Use it only if the classifiers and the contract did not change. |
 | `--workers N` | Number of parallel processes for the grid (default 2). |

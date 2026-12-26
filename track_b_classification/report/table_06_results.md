@@ -17,4 +17,4 @@
 
 Values are the mean ± standard deviation over the five contract folds (seed 464). The positive class is `flourishing_all4 = 1`. GPS is the harmonic mean of precision, recall, specificity and negative predictive value (De Diego et al. 2022). This definition is a working assumption until the instructor confirms it.
 
-LogReg with S1 has the highest mean CA of the 48 pairs, so it is the best model (D8). The table and the ROC chart use S1 for all classifiers. The best pair was chosen and reported on the same folds, so its score is slightly optimistic.
+LogReg has the highest mean CA of the 12 classifiers, so it is the best one (D8). Its CA under S1, S2 and S3 is practically equal: the values differ by at most 0.0004, less than the tolerance of 0.001 between computers. We use S1, the first of them, as the main strategy. The table and the ROC chart use S1 for all classifiers. The best pair was chosen and reported on the same folds, so its score is slightly optimistic.
