@@ -1,0 +1,13 @@
+strategy,algorithm,excluded_k,vote_silhouette,vote_davies_bouldin,vote_calinski_harabasz,chosen_k
+S0,kmeans,,2,2,2,2
+S0,ward,3/4/5/6,2,2,2,2
+S0,gmm,,2,2,2,2
+S1,kmeans,,2,2,2,2
+S1,ward,,2,2,2,2
+S1,gmm,,2,2,2,2
+S2,kmeans,,2,2,2,2
+S2,ward,,2,2,2,2
+S2,gmm,,2,2,2,2
+S3,kmeans,,2,2,2,2
+S3,ward,,2,2,2,2
+S3,gmm,,2,2,2,2
