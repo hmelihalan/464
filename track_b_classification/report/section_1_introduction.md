@@ -8,12 +8,12 @@ This project studies those decisions on a published dataset built from the 2023 
 
 We ask the following questions:
 
-1. **RQ2.** How do different preprocessing strategies affect the classification results, the cluster structure and the stability of both?
+1. **RQ2.** How do missing-value and preprocessing strategies affect the classification results, the cluster structure and the stability of both?
 2. **E3.** Are the same children misclassified under every strategy, and what do these children have in common?
 
 The work has three parts:
 
-- We compare four preprocessing strategies. Three planned comparisons each change a single decision: the encoding, the representation of missing values or the fill method.
+- We compare four preprocessing strategies. Three planned comparisons each change a single decision: the encoding and the scaling that comes with it, the representation of missing values, or the fill method.
 - We evaluate twelve classifiers and three clustering algorithms under all four strategies. The classifiers share the same five folds.
 - We examine where the predictions can be trusted, by predictor, by subgroup of children and by the errors that all strategies share.
 

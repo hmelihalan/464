@@ -20,13 +20,13 @@ In our search we found no study that compares preprocessing strategies for predi
 
 ## 2.3 Missing values and categorical codes
 
-In surveys, skip patterns create blocks of missing values that follow from the design of the questionnaire [Mitra2023]. Whether this pattern should be kept depends on the goal. The NSCH analytic guide calls a missing indicator the least desirable option, because it can bias estimated effects [HRSAGuide]. Sperrin et al. argue that prediction is a different task and that methods which use the pattern of missing values should be explored [Sperrin2020].
+In surveys, skip patterns create blocks of missing values that follow from the design of the questionnaire [Mitra2023]. Whether this pattern should be kept depends on the goal. For questions that were left unanswered, the NSCH analytic guide calls a missing indicator the least desirable option, because it can bias estimated effects [HRSAGuide]. This warning is not about questions that the survey skipped. Sperrin et al. argue that prediction is a different task and that methods which use the pattern of missing values should be explored [Sperrin2020].
 
-Experiments on prediction give some support to the second view. In a benchmark on health databases with gradient-boosted trees, adding indicators for imputed values improved the predictions [PerezLebel2022]. A preprint with twenty datasets reports that indicators generally helped, and that with them, more complex imputation was no better than the mean or the mode [Lenz2024]. Poulos and Valle compared imputation with one-hot encoding that keeps missing answers visible [Poulos2018]. Without added missing values, one-hot encoding generally gave the higher accuracy. They used only two datasets.
+Experiments on prediction give some support to the second view. In a benchmark on health databases with gradient-boosted trees, adding indicators for imputed values improved the predictions [PerezLebel2022]. A preprint with twenty datasets reports that indicators generally helped, and that with them, more complex imputation was no better than the mean or the mode [Lenz2024]. Poulos and Valle compared imputation with one-hot encoding that keeps missing answers visible [Poulos2018]. Without added missing values, one-hot encoding generally gave the higher accuracy. When they deleted further answers from the training data, the accuracy of models with imputation could rise, while models with one-hot encoding did not gain. They used only two datasets.
 
 Encoding is a separate decision. Turning categories into integers assumes an order and distances that may not exist. Pargent et al. describe this assumption as unreasonable in their comparison of encodings [Pargent2022]. Their study concerns features with many levels, while most NSCH questions have few.
 
-Our four strategies test these decisions one at a time: encoding, a separate level for missing answers, and the fill method.
+Our four strategies test these decisions one at a time: encoding and the scaling that comes with it, a separate level for missing answers, and the fill method.
 
 ## 2.4 Choosing and comparing classifiers
 
