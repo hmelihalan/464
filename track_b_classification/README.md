@@ -74,7 +74,7 @@ Git ignores `results/oof_parts/` (predictions per pair), `grid_progress.csv` and
 | `section_1_introduction.md` | 1 | **Draft**, waiting for Melih's review |
 | `section_2_related_work.md` | 2 | **Draft**, waiting for Melih's review |
 | `section_3_3_classification_setup.md` | 3.3 | **Draft**, waiting for Melih's review |
-| `references.csv` | References | 22 sources with the page opened, how much was read and the claim checked |
+| `references.csv` | References | 25 sources with the page opened, how much was read and the claim checked. Three of them are cited only by track A |
 | `literature_search_log.md` | - | Search terms, dates and how the sources were checked |
 | `table_02_classifiers.md` | 3.3 | Final |
 | `table_06_results.md`, `strategy_comparison.md` | 5.2 | Final tables |

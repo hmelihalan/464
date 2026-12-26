@@ -118,7 +118,10 @@ def write_report(ranks, tests):
               "come from the exact McNemar test with Holm correction for six comparisons. Both cover LogReg only and take "
               "the fitted models, the folds and the S3 fill values as given. They do not use the survey weights. "
               "Differences between folds are in `results/fold_differences.csv` and are descriptive, because five folds "
-              "with shared training data do not support a significance claim."]
+              "with shared training data do not support a significance claim.", "",
+              "The CA difference from S0 to S1 is +0.0068 here because this table uses the contract folds of seed 464. "
+              "Section 5.1 reports +0.0052 for LogReg, the mean over five fold seeds (464 to 468). Seed 464 gives the "
+              "largest of the five differences. Both values are correct and point in the same direction."]
     (REPORT / "strategy_comparison.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

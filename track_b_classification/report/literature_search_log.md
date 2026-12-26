@@ -34,4 +34,5 @@ Some sources did not come from these results. The team's earlier literature note
 - "Abstract only" means that the full text was not open to us. We cite these sources only for statements in their abstracts.
 - All 18 DOIs are registered. Crossref has no record for the arXiv DOI of Lenz2024, so its details come from the preprint.
 - Lenz2024 is a preprint.
+- CAHMI2026, CensusScreener2024 and CensusTopical2025 were added on 26 December 2026 for the sections of track A. Track A read the cited pages of CAHMI2026, and track B did not open it. The two Census lists were opened from `references/`.
 - Breiman's random forests paper is not cited, because the publisher's site was unavailable.

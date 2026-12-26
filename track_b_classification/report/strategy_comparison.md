@@ -23,3 +23,5 @@ LogReg on the same children, second strategy minus first:
 | S2 to S3 | -0.0003 | -0.0019 to +0.0014 | 388 / 379 | 1.000 |
 
 The intervals come from 10,000 paired bootstrap samples of children (seed 464). The p-values come from the exact McNemar test with Holm correction for six comparisons. Both cover LogReg only and take the fitted models, the folds and the S3 fill values as given. They do not use the survey weights. Differences between folds are in `results/fold_differences.csv` and are descriptive, because five folds with shared training data do not support a significance claim.
+
+The CA difference from S0 to S1 is +0.0068 here because this table uses the contract folds of seed 464. Section 5.1 reports +0.0052 for LogReg, the mean over five fold seeds (464 to 468). Seed 464 gives the largest of the five differences. Both values are correct and point in the same direction.

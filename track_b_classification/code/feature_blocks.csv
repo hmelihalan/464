@@ -62,8 +62,8 @@ block,block_name,column
 15,Autism,ASDBehTreat_23
 15,Autism,ASDMed_23
 15,Autism,AutismInd_23
-17,Hours of health care at home,ARRANGEHC
-17,Hours of health care at home,ATHOMEHC
+17,Weekly hours of health care,ARRANGEHC
+17,Weekly hours of health care,ATHOMEHC
 18,Depression,depress_23
 18,Depression,K2Q32A
 18,Depression,DepresSev_23
