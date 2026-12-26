@@ -180,7 +180,7 @@ def draw_table(header, rows, name, widths, groups=()):
         y = top + head - 0.25 if i == 0 else top + head + 1.15 * (i - 0.5)
         for j, cell in enumerate(row):
             ax.text(edges[j] if j else 0, y, cell, va="center" if i else "bottom", ha="right" if j else "left",
-                    fontsize=7.5 if i else 6.8, linespacing=1.05)
+                    fontsize=7.5 if i else 6.4, linespacing=1.05)
         ax.axhline(top + head + 1.15 * i, color="#cccccc" if i else "#444444", linewidth=0.7)
     save_fig(fig, "c", name)
     plt.close(fig)
@@ -242,7 +242,7 @@ def main():
     draw_profiles(table)
     write_table(table)
     print(profiles[profiles["k"].eq(MAIN_K)].round(3).to_string(index=False))
-    print(table.round(1).T.to_string(header=False))
+    print(table.round(1).to_string(index=False))
 
 
 if __name__ == "__main__":

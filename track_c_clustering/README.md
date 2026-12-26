@@ -111,5 +111,5 @@ The section files are drafts for the final report. HTML comments after the parag
 | `table_08_clusters.md`, `table_09_shared_errors.md`, `table_10_error_clusters.md` | written by the code |
 | `captions.md` | captions of all figures and tables, and the short labels |
 | `slide_changes.md` | changes for the slides and the report in the team package |
-| `ai_log.md` | `run_c1_representation.png` to `run_c6_error_profiles.png`: screenshots of the runs, made by `code/screenshots.ps1` |
+| `ai_log.md` | draft of the AI usage log; proof of the runs: `run_c1_representation.png` to `run_c6_error_profiles.png` |
 | `references_track_c.csv` | five method references to add to the shared list |

@@ -1,7 +1,7 @@
 {
   "data_sha256": "36bf8bfc0fc020435106f2d718cb7e5262c26fba12827854fd6228042adc4eab",
   "contract_version": "1",
-  "commit": "63424b07b29c82b0600bc6aad927414209bee55d",
+  "commit": "89134af3bcf98098304f696d789d4559dc78377c",
   "seed": 464,
   "versions": {
     "python": "3.11.9",
