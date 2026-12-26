@@ -26,6 +26,22 @@
 | 9 | Family resilience (10) | 0.0026 ± 0.0004 |
 | 10 | Social and relational risks, ACEs (14) | 0.0023 ± 0.0004 |
 
+| Feature | Highest share of flourishing children | Lowest share |
+| --- | --- | --- |
+| Grades Received in School (`GRADES`) | Mostly A's: 75.5% (n = 11,471) | Mostly D's or lower: 6.6% (n = 407) |
+| Argues Too Much (`K7Q70_R`) | Never: 75.3% (n = 8,448) | Always: 22.4% (n = 2,089) |
+| Difficulty Making or Keeping Friends (`MAKEFRIEND`) | No difficulty: 68.1% (n = 23,944) | A lot of difficulty: 10.3% (n = 1,940) |
+| How Much Time Spent with TV, Cellphone, Computer (`SCREENTIME`) | 1 hour: 68.8% (n = 4,554) | 4 or more hours: 43.2% (n = 8,670) |
+| Indicator 6.6: How well children share ideas or talk about things that really matter with their parents, age 6-17 years (`ShareIdeas_23`) | Very well: 70.7% (n = 19,854) | Not very well or Not very well at all: 10.9% (n = 1,713) |
+| Serious Difficulty Concentrating, Remembering, or Making Decisions (`MEMORYCOND`) | No: 64.4% (n = 28,500) | Yes: 12.6% (n = 4,250) |
+| Combination of Whole Child Risk Index domains - medical, social and relational health risks (`RiskCombo_23`) | Not qualifying for all 3 risk domains: 75.5% (n = 11,258) | All 3 risk domains: 23.8% (n = 3,475) |
+| Share Ideas or Talk About Things That Matter (`K8Q21`) | Very well: 70.7% (n = 19,854) | Not well at all: 5.9% (n = 376) |
+| Count of medical health risks - 4 components, age 0-17 years (`MedRiskct_23`) | No risk: 71.7% (n = 19,168) | Met 4 risk criteria: 16.4% (n = 348) |
+| Indicator 6.3: Overall physical and mental health status of children's mothers (`MotherHSt_23`) | Physical & mental health BOTH excellent or very good: 67.8% (n = 16,695) | One or both of physical & mental health are NOT excellent/very good: 44.3% (n = 12,174) |
+| Parent felt that their child does things that bother them during the past month (`bother_23`) | Never: 77.0% (n = 13,411) | Usually or always: 8.7% (n = 997) |
+
+The shares are counted in all 32,934 children without a model and leave out missing answers. `results/answer_rates.csv` has every answer. The last row is the feature that ranks first under S0.
+
 | Strategies | Shared in top 10 features | Shared in top 5 blocks |
 | --- | ---: | ---: |
 | S0, S1 | 6 | 5 |

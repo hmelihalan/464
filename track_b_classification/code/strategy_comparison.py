@@ -121,7 +121,10 @@ def write_report(ranks, tests):
               "with shared training data do not support a significance claim.", "",
               "The CA difference from S0 to S1 is +0.0068 here because this table uses the contract folds of seed 464. "
               "Section 5.1 reports +0.0052 for LogReg, the mean over five fold seeds (464 to 468). Seed 464 gives the "
-              "largest of the five differences. Both values are correct and point in the same direction."]
+              "largest of the five differences. Both values are correct and point in the same direction.", "",
+              "From S1 to S2 the sign depends on the folds: the difference is -0.0002 here and +0.0010 in the mean over the "
+              "five seeds. The bootstrap interval describes one set of folds. Three of the five seeds give a difference "
+              "outside it, so it is too narrow for the variation between fold splits."]
     (REPORT / "strategy_comparison.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

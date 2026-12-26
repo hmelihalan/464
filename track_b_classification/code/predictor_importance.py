@@ -10,7 +10,9 @@ filled values move with the column.
 feature_blocks.csv comes from research/v2/out/05_feature_blocks.csv on
 feature/preprocess-research-goktug (64dbdaf). The five old names are replaced as in
 contract/DECISIONS.md section 7, the block of ASDDrType_23 is left out because it is
-not a feature, and the block names were added here.
+not a feature, and the block names were added here. answer_labels.csv has the answer
+texts of the features in results/answer_rates.csv, from the public NSCH 2023 variable
+lists and codebook.
 """
 import re
 import textwrap
@@ -100,6 +102,19 @@ def top_rows(table, strategy, level, size=10):
     return table[table.strategy.eq(strategy) & table.level.eq(level) & table["rank"].le(size)]
 
 
+def answer_rates(table):
+    """Return the share of flourishing children per answer, for each feature that is in the top 10 of S1 or first in S0."""
+    X, y, _ = load_xy()
+    answers = pd.read_csv(Path(__file__).with_name("answer_labels.csv")).set_index(["name", "code"])["answer"]
+    main, first = top_rows(table, MAIN, "feature"), top_rows(table, "S0", "feature", 1)
+    rows = []
+    for name in dict.fromkeys([*main["name"], *first["name"]]):
+        groups = y.groupby(X[name]).agg(["size", "mean"])  # missing answers are left out
+        rows += [{"name": name, "code": int(code), "answer": answers[name, code], "n": int(r["size"]),
+                  "share_flourishing": r["mean"]} for code, r in groups.iterrows()]
+    return pd.DataFrame(rows)
+
+
 def overlaps(table):
     """Return the shared top 10 features and top 5 blocks per strategy pair."""
     rows = []
@@ -140,7 +155,7 @@ def draw(table):
     plt.close(fig)
 
 
-def write_report(table, shared):
+def write_report(table, shared, rates):
     lines = [f"## Predictor importance for LogReg with {MAIN}", ""]
     for level, title in (("feature", "Feature"), ("block", "Block (features)")):
         lines += [f"| Rank | {title} | " + ("Block | " if level == "feature" else "") + "AUC drop |",
@@ -149,6 +164,14 @@ def write_report(table, shared):
             what = f"{r.label} (`{r.name}`) | {r.block}" if level == "feature" else f"{r.name} ({r.n_features})"
             lines.append(f"| {r.rank} | {what} | {r.importance_mean:.4f} ± {r.importance_std:.4f} |")
         lines.append("")
+    labels = table.drop_duplicates("name").set_index("name").label
+    lines += ["| Feature | Highest share of flourishing children | Lowest share |", "| --- | --- | --- |"]
+    for name, part in rates.groupby("name", sort=False):
+        ends = [part.loc[part.share_flourishing.idxmax()], part.loc[part.share_flourishing.idxmin()]]
+        lines.append(f"| {labels[name]} (`{name}`) | "
+                     + " | ".join(f"{r.answer}: {r.share_flourishing:.1%} (n = {r.n:,})" for r in ends) + " |")
+    lines += ["", "The shares are counted in all 32,934 children without a model and leave out missing answers. "
+              "`results/answer_rates.csv` has every answer. The last row is the feature that ranks first under S0.", ""]
     top = [set(top_rows(table, s, "feature")["name"]) for s in STRATEGIES]
     common = sorted(set.intersection(*top))
     lines += ["| Strategies | Shared in top 10 features | Shared in top 5 blocks |", "| --- | ---: | ---: |"]
@@ -177,8 +200,10 @@ def main():
     shared = overlaps(table)
     table.to_csv(RESULTS / "predictor_importance.csv", index=False)
     shared.to_csv(RESULTS / "importance_overlap.csv", index=False)
+    rates = answer_rates(table)
+    rates.to_csv(RESULTS / "answer_rates.csv", index=False)
     draw(table)
-    write_report(table, shared)
+    write_report(table, shared, rates)
 
 
 if __name__ == "__main__":
