@@ -21,7 +21,7 @@ import pandas as pd
 import xlsxwriter
 
 from build_strict_feature_manifest import DATA, EXPECTED_SHA256, TARGET
-from flourish import CONTRACT_VERSION, ROOT
+from flourish import CONTRACT, CONTRACT_VERSION, ROOT
 from flourish.data import FEATURES, load_folds
 from track_a_data.code.common import RESULTS, read_raw, read_xy
 
@@ -132,8 +132,9 @@ def _is_current(inputs: str) -> bool:
 def main(fresh: bool = False) -> None:
     tables = {name: pd.read_csv(RESULTS / f"{name}.csv", keep_default_na=False)
               for name in ("data_dictionary", "exclusions")}
-    sources = [Path(__file__), *(RESULTS / f"{name}.csv" for name in tables), RESULTS / "data_quality.json"]
-    digest = hashlib.sha256(EXPECTED_SHA256.encode())
+    sources = [Path(__file__), CONTRACT / "folds_seed464.csv", RESULTS / "data_quality.json",
+               *(RESULTS / f"{name}.csv" for name in tables)]
+    digest = hashlib.sha256(f"{EXPECTED_SHA256} {CONTRACT_VERSION}".encode())
     for source in sources:
         digest.update(source.read_bytes().replace(b"\r\n", b"\n"))
     inputs = digest.hexdigest()
@@ -153,11 +154,12 @@ def main(fresh: bool = False) -> None:
             for name, table in sheets.items()
         },
     }
-    CHECK.write_text(json.dumps(check, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Wrote {WORKBOOK.relative_to(ROOT).as_posix()}, {check['megabytes']} MB")
     print(pd.DataFrame(check["sheets"]).T.to_string(float_format="{:.0f}".format, na_rep="-"))
     if any(different.values()):
         raise SystemExit("Data.xlsx differs from the source data")
+    # Written last, so that the next run does not accept a workbook that failed the comparison.
+    CHECK.write_text(json.dumps(check, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

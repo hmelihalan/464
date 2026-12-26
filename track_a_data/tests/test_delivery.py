@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import openpyxl
@@ -47,6 +48,46 @@ def test_read_back_refuses_a_missing_row(tmp_path, small_sheets):
     delivery.write_workbook(path, small_sheets | {"raw_data": small_sheets["raw_data"].iloc[:2]})
     with pytest.raises(ValueError, match="raw_data"):
         delivery.different_cells(path, "raw_data", small_sheets["raw_data"])
+
+
+@pytest.fixture
+def small_delivery(tmp_path, monkeypatch, small_sheets):
+    """Let main() write a small workbook into a temporary folder. Return the list of written workbooks."""
+    written, write = [], delivery.write_workbook
+    monkeypatch.setattr(delivery, "ROOT", tmp_path)
+    monkeypatch.setattr(delivery, "WORKBOOK", tmp_path / "Data.xlsx")
+    monkeypatch.setattr(delivery, "CHECK", tmp_path / "check.json")
+    monkeypatch.setattr(delivery, "raw_data", lambda: small_sheets["raw_data"])
+    monkeypatch.setattr(delivery, "modelling_data", lambda: small_sheets["modelling_data"])
+    monkeypatch.setattr(delivery, "ProcessPoolExecutor", ThreadPoolExecutor)  # processes would not see the small sheets
+    monkeypatch.setattr(delivery, "write_workbook", lambda path, sheets: written.append(path) or write(path, sheets))
+    return written
+
+
+def test_a_workbook_that_differs_from_the_data_is_never_accepted(small_delivery, small_sheets, monkeypatch):
+    write = delivery.write_workbook
+    broken = small_sheets["raw_data"].astype(float)
+    broken.iloc[1, 1] = np.nan
+    monkeypatch.setattr(delivery, "write_workbook", lambda path, sheets: write(path, sheets | {"raw_data": broken}))
+    for attempt in (1, 2):
+        with pytest.raises(SystemExit, match="differs from the source data"):
+            delivery.main()
+        assert len(small_delivery) == attempt
+
+
+def test_workbook_is_kept_until_the_folds_or_the_contract_change(small_delivery, tmp_path, monkeypatch):
+    delivery.main()
+    delivery.main()
+    assert len(small_delivery) == 1
+    (tmp_path / "folds_seed464.csv").write_text("child_id,fold\n0,1\n")
+    monkeypatch.setattr(delivery, "CONTRACT", tmp_path)
+    delivery.main()
+    assert len(small_delivery) == 2
+    monkeypatch.setattr(delivery, "CONTRACT_VERSION", "2")
+    delivery.main()
+    assert len(small_delivery) == 3
+    delivery.main(fresh=True)
+    assert len(small_delivery) == 4
 
 
 def test_modelling_data_holds_the_model_input_before_filling():
