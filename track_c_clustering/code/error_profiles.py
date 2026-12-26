@@ -17,8 +17,8 @@ from flourish.data import load_xy
 from flourish.plotstyle import save_fig
 from track_c_clustering.code import REPORT, RESULTS
 from track_c_clustering.code.cluster_grid import ALGORITHMS, KS, choose_k, cluster
-from track_c_clustering.code.cluster_profiles import (MISSING, STATEMENTS, answer_meanings, distinguishing,
-                                                      feature_blocks)
+from track_c_clustering.code.cluster_profiles import (ERROR_STATEMENTS, MISSING, answer_meanings,
+                                                      distinguishing, feature_blocks, strengths)
 from track_c_clustering.code.representation import represent
 from track_c_clustering.code.shared_errors import ERRORS, FN, FP, draw_table, markdown
 
@@ -45,7 +45,23 @@ def cluster_errors(X, wrong):
 
 
 def shares(X, y, inside):
-    return {short: 100 * X.loc[inside, feature].isin(codes).mean() for _, short, feature, codes in STATEMENTS}
+    return {short: 100 * X.loc[inside, feature].isin(codes).mean() for _, short, feature, codes in ERROR_STATEMENTS}
+
+
+def adjusted_gaps(X, special, error, correct):
+    """Compare errors with correct children of the same class, before and after both get the same special needs share.
+
+    The correct children are weighted so that their share of special needs equals that of the errors.
+    """
+    share = special[error].mean()
+    rows = []
+    for _, short, feature, codes in ERROR_STATEMENTS[1:]:
+        answer = 100 * X[feature].isin(codes).to_numpy()
+        adjusted = share * answer[correct & special].mean() + (1 - share) * answer[correct & ~special].mean()
+        rows.append(dict(statement=short, error=answer[error].mean(), correct=answer[correct].mean(),
+                         correct_adjusted=adjusted, gap=answer[correct].mean() - answer[error].mean(),
+                         gap_adjusted=adjusted - answer[error].mean()))
+    return pd.DataFrame(rows).assign(special_needs_error=100 * share, special_needs_correct=100 * special[correct].mean())
 
 
 def draw(profile):
@@ -54,7 +70,7 @@ def draw(profile):
               ("Predicted not flourishing, but flourishing", "fn", "tp", "tn",
                ("False negatives", "Same class, correct (flourishing)", "Predicted class, correct (not flourishing)"))]
     table = profile.set_index("group")
-    shorts = [short for _, short, _, _ in STATEMENTS]
+    shorts = [short for _, short, _, _ in ERROR_STATEMENTS]
     fig, axes = plt.subplots(1, 2, figsize=(9.4, 4.8), sharey=True, layout="constrained")
     for ax, (title, *groups, names) in zip(axes, panels):
         for row, short in enumerate(shorts):
@@ -65,7 +81,7 @@ def draw(profile):
                        edgecolor="white", linewidth=0.8, zorder=3 if group in ("fp", "fn") else 2,
                        label=f"{name}: {table.loc[group, 'children']:,}")
         ax.set(xlim=(-3, 103), ylim=(len(shorts) - 0.5, -0.5), xlabel="Share of the group (%)")
-        ax.set_yticks(range(len(shorts)), [text for text, _, _, _ in STATEMENTS])
+        ax.set_yticks(range(len(shorts)), [text for text, _, _, _ in ERROR_STATEMENTS])
         ax.tick_params(axis="y", length=0)
         ax.grid(axis="x")
         ax.set_title(title, loc="left")
@@ -121,25 +137,35 @@ def main():
     against = pd.DataFrame(rows)
     against.to_csv(RESULTS / "e3_group_pattern.csv", index=False)
 
+    gaps = pd.concat([adjusted_gaps(X, special, groups["fp"], groups["tn"]).assign(comparison=FP),
+                      adjusted_gaps(X, special, groups["fn"], groups["tp"]).assign(comparison=FN)], ignore_index=True)
+    gaps.to_csv(RESULTS / "e3_adjusted_gaps.csv", index=False)
+
     names = pd.read_csv(CONTRACT / "feature_labels.csv", index_col="column")["label_en"]
     filled, blocks, meanings = X.fillna(MISSING), feature_blocks(), answer_meanings()
-    parts = []
+    parts, ranks = [], {}
     for error, value in ((FP, 0), (FN, 1)):
         use = (wrong | right) & (y == value)
-        part = distinguishing(filled[use], pd.Series(wrong[use].astype(int), index=filled.index[use]), blocks, names, meanings)
+        is_error = pd.Series(wrong[use].astype(int), index=filled.index[use])
+        part = distinguishing(filled[use], is_error, blocks, names, meanings)
+        strength = strengths(filled[use], is_error)
+        ranks |= {f"{error}_cramers_v": strength, f"{error}_rank": strength.rank(ascending=False).astype(int)}
         parts.append(part.rename(columns={"cluster_0": "correct", "cluster_1": "error"}).assign(comparison=error))
     leading = pd.concat(parts, ignore_index=True)
     leading.to_csv(RESULTS / "e3_error_features.csv", index=False)
 
+    pd.DataFrame(ranks).rename_axis("feature").sort_values("false_positive_rank").to_csv(
+        RESULTS / "e3_feature_ranks.csv")
+
     draw(profile)
     shown = {f"cluster_{c}": name for c, name in enumerate(E3_NAMES)} | {
         "all_errors": "All shared errors", "tn": "Correct, not flourishing", "tp": "Correct, flourishing"}
-    header = ["Group", "Children", "False positive", "False negative", *[short for _, short, _, _ in STATEMENTS]]
+    header = ["Group", "Children", "False positive", "False negative", *[short for _, short, _, _ in ERROR_STATEMENTS]]
     table = []
     for group, name in shown.items():
         line = profile.set_index("group").loc[group]
         split = ["-" if group in ("tn", "tp") else f"{line[e] / line['children']:.1%}" for e in (FP, FN)]
-        table.append([name, f"{line['children']:,.0f}", *split, *[f"{line[short]:.1f}%" for _, short, _, _ in STATEMENTS]])
+        table.append([name, f"{line['children']:,.0f}", *split, *[f"{line[short]:.1f}%" for _, short, _, _ in ERROR_STATEMENTS]])
     (REPORT / "table_10_error_clusters.md").write_text(markdown(header, table), encoding="utf-8")
     draw_table([textwrap.fill(word, 10, break_long_words=False) for word in header], table, "table10_error_clusters",
                (2.3, 0.8, 0.8, 0.9, 0.8, 0.8, 0.8, 1, 0.8, 0.8, 1.1, 0.9), size=(12, 3.2))
@@ -148,6 +174,7 @@ def main():
     print(agreement.round(3).to_string(index=False))
     print(profile.round(1).T.to_string(header=False))
     print(against.round(3).to_string(index=False))
+    print(gaps.round(1).to_string(index=False))
     print(leading.drop_duplicates(["comparison", "feature"])[["comparison", "rank", "feature", "label_en", "cramers_v"]].round(3).to_string(index=False))
 
 

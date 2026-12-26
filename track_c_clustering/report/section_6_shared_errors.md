@@ -24,10 +24,10 @@ These groups largely repeat the two clusters of all children (ARI 0.86). The err
 
 ## 6.3 How do the misclassified children differ?
 
-**False positives look like children who flourish.** Only 4.3% of them are hard to care for at least sometimes, against 50.5% of the correctly classified children who do not flourish either (Fig. 12). For difficulties with friends, the shares are 15.4% and 61.5%. These values are close to those of the correctly classified children who flourish, 2.0% and 8.7%.
+**False positives look like children who flourish.** Only 4.3% of them are hard to care for at least sometimes, against 50.5% of the correctly classified children who do not flourish either (Fig. 12). For difficulties with friends, the shares are 15.4% and 61.5%. These values are close to those of the correctly classified children who flourish, 2.0% and 8.7%. The other leading features show the same pattern, compared again with the correctly classified children who do not flourish: 30.6% against 71.8% do not share ideas very well, 11.5% against 38.3% have grades of mostly B's and C's or lower, 14.3% against 53.0% had the school contact the family about problems, and 37.0% against 69.1% were bullied in the past year.
 
-**False negatives lie between the two classes.** Of these children, 28.6% are hard to care for at least sometimes and 46.3% have difficulties with friends. Both shares are well above those of the correctly classified children who flourish, and below those of the children who do not.
-<!-- Numbers: results/e3_cluster_profiles.csv -->
+**False negatives lie between the two classes.** Of these children, 28.6% are hard to care for at least sometimes and 46.3% have difficulties with friends. Both shares are well above those of the correctly classified children who flourish, and below those of the children who do not. The other four features also lie between the two classes: 62.4% do not share ideas very well, 22.8% have lower grades, 38.7% had contact from the school and 62.0% were bullied. For the correctly classified children who flourish, the shares are 18.8%, 5.6%, 9.0% and 29.4%.
+<!-- Numbers: results/e3_cluster_profiles.csv; choice of the features: results/e3_error_features.csv, e3_feature_ranks.csv -->
 
 **The model misses children who differ from the usual outcome of their group.** Section 5.3 showed a low specificity for children without special health care needs and a low recall for children with them. The shared errors show the same pattern under every strategy:
 
@@ -42,6 +42,11 @@ These groups largely repeat the two clusters of all children (ARI 0.86). The err
 
 ## 6.4 What follows from this
 
-The largest gap concerns children without special health care needs who do not flourish. Almost half of them (46.8%) are missed whatever the preprocessing, because their answers show few of the usual signs. A programme that used this model alone to find children who need support would overlook them. Changing the preprocessing does not solve this. Information that the 131 features do not contain might help, but we did not test that.
+The largest gap concerns children without special health care needs who do not flourish. At the usual threshold of 0.5, almost half of them (46.8%) are missed under all four strategies, because their answers show few of the usual signs. A programme that used this model alone to find children who need support would overlook them. Changing the preprocessing does not solve this.
+
+The threshold does change it, at a price. If a child is predicted to flourish only from a probability of 0.6, the share missed under all four strategies falls from 46.8% to 34.7%. In the same group, the share of flourishing children who are wrongly flagged under all four strategies rises from 7.2% to 12.8%, and the accuracy of S1 falls from 0.781 to 0.776. We did not tune the threshold. Which error matters more is a decision for the programme.
+<!-- Numbers: results/e3_thresholds.csv -->
+
+Information that the 131 features do not contain might help, but we did not test that.
 
 **Limits.** A misclassified child is, by definition, one whose answers point to the other class. Some similarity to that class is therefore expected and is not a separate finding. The profiles do not explain why these children differ. Parents report both the features and the target, and their reports tend to be positive [Bethell2019], so some shared errors may reflect the reporting. The analysis covers one classifier and unweighted data.

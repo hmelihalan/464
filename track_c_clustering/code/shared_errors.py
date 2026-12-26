@@ -13,12 +13,14 @@ from sklearn.linear_model import LogisticRegression
 from threadpoolctl import threadpool_limits
 
 from flourish import STRATEGIES
+from flourish.data import load_xy
 from flourish.oof import oof_predict
 from flourish.plotstyle import save_fig
 from track_c_clustering.code import REPORT, RESULTS
 
 ERRORS = [f"err_{strategy}" for strategy in STRATEGIES]
 FP, FN = "false_positive", "false_negative"
+THRESHOLDS = (0.4, 0.5, 0.6)
 ERROR_COLORS = {FP: "#D55E00", FN: "#0072B2"}
 
 
@@ -34,6 +36,25 @@ def expected_if_independent(rates):
     for rate in rates:
         shares = np.convolve(shares, [1 - rate, rate])
     return shares
+
+
+def threshold_check(predictions, special):
+    """Return the accuracy per strategy and the always misclassified share per group for other thresholds.
+
+    0.5 is the threshold of the study. A higher threshold finds more children who do not
+    flourish and flags more children who do.
+    """
+    y = predictions["S0"]["y_true"].eq(1).to_numpy()
+    rows = []
+    for threshold in THRESHOLDS:
+        wrong = {s: part["y_score"].ge(threshold).to_numpy() != y for s, part in predictions.items()}
+        always = np.logical_and.reduce(list(wrong.values()))
+        rows.append(dict(threshold=threshold) | {f"ca_{s}": 1 - w.mean() for s, w in wrong.items()}
+                    | {"always_wrong": int(always.sum())}
+                    | {f"{group}_{outcome}": always[inside & (y == value)].mean()
+                       for group, inside in (("no_special_needs", ~special), ("special_needs", special))
+                       for outcome, value in (("not_flourishing", False), ("flourishing", True))})
+    return pd.DataFrame(rows)
 
 
 def draw(counts):
@@ -111,6 +132,14 @@ def main():
     pairs["shared_share"] = pairs["both"] / pairs["either"]
     pairs.to_csv(RESULTS / "e3_error_pairs.csv", index=False)
 
+    X, _, child_id = load_xy()
+    if not child_id.equals(first["child_id"]):
+        raise ValueError("The predictions are not in file order")
+    thresholds = threshold_check(predictions, X["SC_CSHCN"].eq(1).to_numpy())
+    if thresholds.set_index("threshold").loc[0.5, "always_wrong"] != members["always_wrong"].sum():
+        raise ValueError("The threshold 0.5 does not give the errors of e3_membership.csv")
+    thresholds.to_csv(RESULTS / "e3_thresholds.csv", index=False)
+
     header = ["Children misclassified", "Children", "Share", "False positive", "False negative", "FP rate", "FN rate"]
     negatives, positives = (members["y_true"].eq(value) for value in (0, 1))
     groups = {f"under {s}": members[f"err_{s}"].eq(1) for s in STRATEGIES}
@@ -124,6 +153,7 @@ def main():
     print(markdown(header, table))
     print(counts.round(3).to_string(index=False))
     print(pairs.round(3).to_string(index=False))
+    print(thresholds.round(4).T.to_string(header=False))
 
 
 if __name__ == "__main__":

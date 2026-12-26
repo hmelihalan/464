@@ -18,7 +18,7 @@ S0 and S1 differ in the encoding together with the scaling that belongs to it: S
 The other two algorithms are less stable themselves. A different sample lowers the ARI of approximate Ward within one strategy to as little as 0.58 for k = 2 and 0.39 for k = 3. GMM with k = 3 falls to 0.48 with other seeds. Low agreement between strategies cannot be attributed to the strategy alone in these cases.
 <!-- Numbers: results/cluster_seed_stability.csv -->
 
-**The algorithm matters more than the strategy.** With k = 2 and the same strategy, k-means and approximate Ward agree at 0.84 to 0.90, but k-means and GMM agree at only 0.17 to 0.30. The lowest agreement of k-means between two strategies is 0.73.
+**GMM differs from k-means more than any strategy does.** With k = 2 and the same strategy, k-means and approximate Ward agree at 0.84 to 0.90, but k-means and GMM agree at only 0.17 to 0.30. The lowest agreement of k-means between two strategies is 0.73.
 <!-- Numbers: results/algorithm_agreement.csv, cluster_stability.csv -->
 
 **The two clusters follow special health care needs.** Table 8 and Fig. 9 describe the k-means clusters of S2, the representation that E3 also uses. In the smaller cluster (9,738 children, 29.6%), 91.1% have special health care needs, against 5.7% in the larger one (23,196 children, 70.4%). Difficulties with friends (54.1% against 15.5%) and current depression (21.5% against 0.6%) are also more common. The target was not used, yet the flourishing rates differ clearly: **28.0% in the smaller cluster and 70.1% in the larger one**, compared with 57.7% for all children.

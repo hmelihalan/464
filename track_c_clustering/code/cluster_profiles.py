@@ -52,6 +52,15 @@ STATEMENTS = [
 ]
 
 
+# E3 needs other answers: those that separate errors from correct children of the same class (e3_error_features.csv).
+ERROR_STATEMENTS = STATEMENTS[:4] + [
+    ("Does not share ideas very well", "Ideas not shared very well", "K8Q21", {2, 3, 4}),
+    ("Grades are mostly B's and C's or lower", "Grades B-C or lower", "GRADES", {3, 4, 5}),
+    ("School contacted the family about problems", "School contact", "K7Q04R_R", {2, 3}),
+    ("Was bullied in the past 12 months", "Bullied", "BULLIED_R", {2, 3, 4, 5}),
+]
+
+
 def feature_blocks():
     """Return the block number of every feature. Features in one block repeat the same information."""
     table = pd.read_csv(ROOT / "track_c_clustering/code/feature_blocks.csv")
@@ -76,14 +85,19 @@ def answer_text(meanings, feature, code):
     return "No answer or not applicable" if code == MISSING else meanings[feature, code]
 
 
+def strengths(filled, cluster):
+    """Return Cramer's V between every feature and the cluster, strongest first."""
+    return pd.Series({name: association(pd.crosstab(filled[name], cluster).to_numpy(), "cramer")
+                      for name in FEATURES}).sort_values(ascending=False)
+
+
 def distinguishing(filled, cluster, blocks, labels, meanings):
     """Return the strongest feature of each of the TOP blocks and its answers per cluster.
 
     Cramer's V is 0 if the answers are the same in all clusters and 1 if the
     cluster fixes the answer.
     """
-    strength = pd.Series({name: association(pd.crosstab(filled[name], cluster).to_numpy(), "cramer")
-                          for name in FEATURES}).sort_values(ascending=False)
+    strength = strengths(filled, cluster)
     best = strength[~strength.index.map(blocks).duplicated()].head(TOP)
     rows = []
     for rank, (name, value) in enumerate(best.items(), start=1):
