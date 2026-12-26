@@ -65,7 +65,8 @@ def answer_meanings():
     """Return the text of every observed code, from the frozen mapping script."""
     with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
         map_strict_values.main(ROOT / map_strict_values.DEFAULT_INPUT, Path(folder))
-        table = pd.read_csv(Path(folder) / "observed_value_meanings.csv", encoding="utf-8-sig")
+        table = pd.read_csv(Path(folder) / "observed_value_meanings.csv", encoding="utf-8-sig",
+                            keep_default_na=False)  # "None" is an answer
     table = table[table["column"].isin(FEATURES)]
     codes = pd.to_numeric(table["observed_value"])
     return {(name, code): text for name, code, text in zip(table["column"], codes, table["meaning"])}
