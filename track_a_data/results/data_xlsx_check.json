@@ -1,0 +1,30 @@
+{
+  "file": "Data.xlsx",
+  "megabytes": 24.42,
+  "sha256": "3108f56af8cfa476db51074d71b9a479106348e025261374e276e645693f5c14",
+  "inputs": "575761fdfb3613929a1eedbc6d382ab1008c662692e7510eb5f435dde44588fb",
+  "sheets": {
+    "README": {
+      "rows": 13,
+      "columns": 2
+    },
+    "raw_data": {
+      "rows": 32934,
+      "columns": 155,
+      "different_cells": 0
+    },
+    "modelling_data": {
+      "rows": 32934,
+      "columns": 134,
+      "different_cells": 0
+    },
+    "data_dictionary": {
+      "rows": 155,
+      "columns": 9
+    },
+    "exclusions": {
+      "rows": 29,
+      "columns": 4
+    }
+  }
+}

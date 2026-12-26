@@ -1,0 +1,5 @@
+# Rebuilt by python -m track_a_data.code.run_all
+results/Data.xlsx
+cache/
+# Word and PowerPoint lock files
+~$*

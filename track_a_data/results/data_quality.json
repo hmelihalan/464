@@ -1,0 +1,137 @@
+{
+  "file": {
+    "name": "nsch_2023_ml_ready_strict.csv",
+    "sha256": "36bf8bfc0fc020435106f2d718cb7e5262c26fba12827854fd6228042adc4eab",
+    "rows": 32934,
+    "columns": 155,
+    "features": 131,
+    "other_columns": 24
+  },
+  "published_sample_flow": {
+    "source": "Arcos-Argudo et al. 2026, Data 11(5):103, Table 2",
+    "raw_nsch_2023_records": 55162,
+    "aged_6_to_17": 33638,
+    "valid_answers_to_all_four_items": 32934,
+    "removed_without_valid_answers": 704
+  },
+  "published_selection": {
+    "source": "Arcos-Argudo et al. 2026, Data 11(5):103, Sect. 2.4",
+    "method": "mutual information with the target on the training partition",
+    "candidate_predictors": 150,
+    "children_used": 23053,
+    "children_held_out": 9881
+  },
+  "target": {
+    "column": "flourishing_all4",
+    "flourishing": 18990,
+    "not_flourishing": 13944,
+    "flourishing_share": 0.576608,
+    "flourishing_share_weighted": 0.59716,
+    "per_fold": [
+      {
+        "fold": 0,
+        "children": 6587,
+        "flourishing": 3798,
+        "not_flourishing": 2789,
+        "flourishing_share": 0.57659
+      },
+      {
+        "fold": 1,
+        "children": 6587,
+        "flourishing": 3798,
+        "not_flourishing": 2789,
+        "flourishing_share": 0.57659
+      },
+      {
+        "fold": 2,
+        "children": 6587,
+        "flourishing": 3798,
+        "not_flourishing": 2789,
+        "flourishing_share": 0.57659
+      },
+      {
+        "fold": 3,
+        "children": 6587,
+        "flourishing": 3798,
+        "not_flourishing": 2789,
+        "flourishing_share": 0.57659
+      },
+      {
+        "fold": 4,
+        "children": 6586,
+        "flourishing": 3798,
+        "not_flourishing": 2788,
+        "flourishing_share": 0.576678
+      }
+    ]
+  },
+  "identifier": {
+    "column": "child_id",
+    "unique_values": 32934,
+    "minimum": 0,
+    "maximum": 32933
+  },
+  "duplicate_rows": {
+    "all_columns": 0,
+    "ignoring_child_id": 0,
+    "same_answers_to_all_features": 20
+  },
+  "features": {
+    "types": {
+      "nominal": 42,
+      "ordinal": 36,
+      "binary": 36,
+      "count": 11,
+      "mixed": 6
+    },
+    "where_zero_means_not_applicable": 9,
+    "with_structural_na": 14,
+    "without_structural_na": 117,
+    "without_na": 19,
+    "mean_na_share_without_structural_na": 0.008501,
+    "revealed_by_another_question": 4,
+    "blocks": 25,
+    "largest_block": 40
+  },
+  "duplicate_columns": 18,
+  "constant_columns": 0,
+  "codes": {
+    "distinct_column_value_pairs": 728,
+    "undocumented_values": 0,
+    "blank_cells": 0,
+    "feature_cells_with_code_90": 0,
+    "feature_cells_with_code_95": 40760,
+    "feature_cells_with_code_96": 0,
+    "feature_cells_with_code_99": 40687
+  },
+  "missing": {
+    "cells": 249155,
+    "share_of_cells": 0.05775024,
+    "by_cause": {
+      "legitimate_skip": 40760,
+      "not_applicable": 167708,
+      "nonresponse": 40687
+    },
+    "share_not_nonresponse": 0.8367,
+    "children_with_any": 31989,
+    "share_of_children_with_any": 0.971306,
+    "children_without_any": 945,
+    "median_cells_per_child": 7.0,
+    "highest_feature": {
+      "column": "SpEdAge_23",
+      "na_share": 0.811745
+    },
+    "never_received_special_education": 26552
+  },
+  "leakage": {
+    "target_variables_removed_by_the_authors": 13,
+    "of_these_in_the_file": 0,
+    "best_single_feature": {
+      "column": "K8Q32",
+      "auc": 0.712207
+    },
+    "smallest_group_of_children": 30,
+    "lowest_target_rate_of_an_answer": 0.042373,
+    "highest_target_rate_of_an_answer": 0.769667
+  }
+}

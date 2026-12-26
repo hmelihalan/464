@@ -1,0 +1,3 @@
+# run_all writes these files with LF. Without this rule Git on Windows lists them as changed after every run.
+*.csv text eol=lf
+*.json text eol=lf

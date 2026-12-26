@@ -1,0 +1,15 @@
+{
+  "na_contrasts": 6,
+  "largest_na_delta_auc": 0.00080508,
+  "largest_na_delta_ca": 0.00153034,
+  "na_contrasts_with_effect": {
+    "auc": 0,
+    "ca": 0
+  },
+  "na_contrasts_with_consistent_sign_auc": 5,
+  "fold_sd_auc": {
+    "LogReg": 0.002978,
+    "HistGB": 0.003417,
+    "kNN": 0.004388
+  }
+}

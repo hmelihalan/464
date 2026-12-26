@@ -1,0 +1,30 @@
+column,in_file,reason,representative
+child_id,yes,Row number without meaning for the child. It is used only to join tables.,
+flourishing_all4,yes,Target. It is used unchanged and never enters the predictors.,
+FWC,yes,Survey weight. The assignment excludes it.,
+STRATUM,yes,Sampling stratum. The assignment excludes it.,
+FIPSST,yes,State code of the sampling design. The assignment excludes it.,
+MakeFriend_23,yes,Exact duplicate: equals MAKEFRIEND for every child.,MAKEFRIEND
+DiffMem_23,yes,Exact duplicate: equals MEMORYCOND for every child.,MEMORYCOND
+ADHDSevInd_23,yes,Exact duplicate: equals ADHDSev_23 for every child.,ADHDSev_23
+ADHD_23,yes,Exact duplicate: equals ADHDind_23 for every child.,ADHDind_23
+CSHCN_23,yes,Exact duplicate: equals SC_CSHCN for every child.,SC_CSHCN
+argue_23,yes,Exact duplicate: equals K7Q70_R for every child.,K7Q70_R
+MentHCare_23,yes,Exact duplicate: equals K4Q22_R for every child.,K4Q22_R
+bullied_23,yes,Exact duplicate: equals BULLIED_R for every child.,BULLIED_R
+bully_23,yes,Exact duplicate: equals BULLY for every child.,BULLY
+PickyEat_23,yes,Exact duplicate: equals ENGAGE_PICKY for every child.,ENGAGE_PICKY
+AutismSev_23,yes,Exact duplicate: equals ASDSevInd_23 for every child.,ASDSevInd_23
+ScreenTime_23,yes,Exact duplicate: equals SCREENTIME for every child.,SCREENTIME
+LowInterest_23,yes,Exact duplicate: equals ENGAGE_INTEREST for every child.,ENGAGE_INTEREST
+autism_23,yes,Exact duplicate: equals AutismInd_23 for every child.,AutismInd_23
+npmCareCoorR_23,yes,Exact duplicate: equals CareCoor_23 for every child.,CareCoor_23
+CareCoorR_23,yes,Exact duplicate: equals CareCoor_23 for every child.,CareCoor_23
+ASDDrType_23,yes,"95.5% of its cells are NA, above the 90% limit. It is defined only for children with an autism diagnosis.",
+SchlMiss_23,yes,Exact duplicate: equals K7Q02R_R for every child.,K7Q02R_R
+ACEincome_23,yes,Exact duplicate: equals ACE1 for every child.,ACE1
+K6Q71_R,no,Target item (interest and curiosity in learning new things).,
+K7Q84_R,no,Target item (works to finish tasks that are started).,
+K7Q85_R,no,Target item (stays calm and in control when faced with a challenge).,
+K7Q82_R,no,Target item (cares about doing well in school).,
+K7Q83_R,no,School engagement item next to the target items (does all required homework).,
