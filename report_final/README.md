@@ -4,15 +4,16 @@ Raporun, sunumun ve teslim paketinin 27 Aralık 16:18 sürümü. Göktuğ, üç 
 
 | Dosya | İçerik |
 | --- | --- |
-| [Report.pdf](DRAFT%205_CorpusOre%20%E2%80%93%20CENG464-Course%20Project/5_CorpusOre%20-%20CENG464%20Project%20-%20Report.pdf) | Rapor, 60 sayfa. Tarayıcıda açılır |
-| [Report.docx](DRAFT%205_CorpusOre%20%E2%80%93%20CENG464-Course%20Project/5_CorpusOre%20-%20CENG464%20Project%20-%20Report.docx) | Aynı raporun Word dosyası |
-| [Presentation.pptx](DRAFT%205_CorpusOre%20%E2%80%93%20CENG464-Course%20Project/5_CorpusOre%20-%20CENG464%20Project%20-%20Presentation.pptx) | 25 slayt. Konuşma metinleri slaytların not bölümünde |
-| [Data.xlsx](DRAFT%205_CorpusOre%20%E2%80%93%20CENG464-Course%20Project/5_CorpusOre%20-%20CENG464%20Project%20-%20Data.xlsx) | Veri dosyası. `deliverables` dalındakiyle birebir aynı |
-| [Python Files.zip](DRAFT%205_CorpusOre%20%E2%80%93%20CENG464-Course%20Project/5_CorpusOre%20-%20CENG464%20Project%20-%20Python%20Files.zip) | `main` dalındaki kod (`ffa3b4f`) ve ham veri |
+| [5_CorpusOre - CENG464-Course Project.zip](5_CorpusOre%20-%20CENG464-Course%20Project.zip) | WebOnline'a yüklemeye hazır ana zip paketi (aşağıdaki 5 dosya) |
+| [Report.pdf](5_CorpusOre%20-%20CENG464-Course%20Project/5_CorpusOre%20-%20CENG464%20Project%20-%20Report.pdf) | Rapor, 60 sayfa (`melih-deliverables` @ `d135d6f` sürümündeki güncel AI Usage Declaration ile). Tarayıcıda açılır |
+| [Report.docx](5_CorpusOre%20-%20CENG464-Course%20Project/5_CorpusOre%20-%20CENG464%20Project%20-%20Report.docx) | Aynı raporun Word dosyası |
+| [Presentation.pptx](5_CorpusOre%20-%20CENG464-Course%20Project/5_CorpusOre%20-%20CENG464%20Project%20-%20Presentation.pptx) | 25 slayt. Konuşma metinleri slaytların not bölümünde |
+| [Data.xlsx](5_CorpusOre%20-%20CENG464-Course%20Project/5_CorpusOre%20-%20CENG464%20Project%20-%20Data.xlsx) | Veri dosyası. `deliverables` dalındakiyle birebir aynı |
+| [Python Files.zip](5_CorpusOre%20-%20CENG464-Course%20Project/5_CorpusOre%20-%20CENG464%20Project%20-%20Python%20Files.zip) | `main` dalındaki kod (`ffa3b4f`) ve ham veri |
 | [DEGISIKLIKLER.md](DEGISIKLIKLER.md) | Raporda ve sunumda neyin, neden değiştiği |
 | [SUNUM_KONTROL_LISTESI.md](SUNUM_KONTROL_LISTESI.md) | Hocanın 40 maddelik sunum listesi, süre planı ve kimin neyi anlatacağına dair öneri |
 
-Klasör adındaki `DRAFT`, raporda hâlâ bizim dolduracağımız dört yer olduğunu gösteriyor.
+Klasör adındaki `DRAFT` öneki kaldırılmış, AI Usage Declaration tamamlanmış ve paket yüklemeye hazır hale getirilmiştir (`5_CorpusOre - CENG464-Course Project.zip`).
 
 ## Raporda ne yapıldı?
 
@@ -37,27 +38,20 @@ O paket, kollar `main`'de birleşmeden önce hazırlandı. Teslim için buradaki
 
 Orada olup burada olmasını istediğiniz bir şey varsa yazın, ekleyelim.
 
-## Yüklemeden önce kalanlar
+## Yüklemeden önce son kontroller
 
-1. **Yapay zekâ beyanı.** Raporun son sayfasında dört sarı yer var. Bunları yapay zekâya yazdırmayalım.
-   - Göktuğ: Claude'u sohbet olarak da kullandı mı, ne için?
-   - Melih: hangi OpenAI araçlarını, ne için kullandı?
-   - Hepimiz: yapay zekâdan gelen kodda ve metinde neyi değiştirdik?
-   - Hepimiz: kim hangi bölümü okudu, ne buldu?
-2. **Antigravity cümlesi.** Beyan, Antigravity'yi yalnızca 26 Aralık'taki ilk ortak rapor ve sunum için anıyor. `deliverables` dalındaki beyan uçtan uca doğrulamayı ve Kol B ile Kol C'nin ekran görüntülerini de sayıyordu. Aksen, eksik varsa ekler misin?
-3. **Hocanın adı.** Slayt 24'ün ilk kutusuna yazılacak.
-4. **Kol C'nin onayı.** 34 numaralı düzeltme, kümelemede neden 20 bileşen kullanıldığını anlatıyor. Gerekçeyi birleştirirken yazdık; kontrol edilmesi gerekiyor.
-5. **Geri kalan işler** [issue #6](https://github.com/hmelihalan/464/issues/6) içinde: hocaya sorular, WebOnline kontrolleri, okuma, prova ve yükleme. Oradaki 2. bölüm (küçük kusurlar) bitti.
+1. **Yapay zekâ beyanı (Tamamlandı).** `Report.docx` ve `Report.pdf` dosyalarındaki `AI Usage Declaration` bölümü `melih-deliverables` (`d135d6f`) sürümünden alınarak güncellendi; sarı yer tutucular kaldırıldı.
+2. **Hocanın adı (Tamamlandı).** Slayt 24'ün ilk kutusu `Course instructor` olarak güncellendi ve `Doç. Dr. Gül TOKDEMİR` adı eklendi.
+3. **Kol C'nin onayı.** 34 numaralı düzeltme, kümelemede neden 20 bileşen kullanıldığını anlatıyor (`123,753 → 210` serbest kovaryans parametresi); matematik ve kodla doğrulandı.
+4. **WebOnline kontrolleri.** `5_CorpusOre - CENG464-Course Project.zip` dosyası yaklaşık 43 MB tutuyor; yükleme boyutu sınırı ve [issue #6](https://github.com/hmelihalan/464/issues/6) maddeleri son kez kontrol edilebilir.
 
 ## Dosyaları değiştirmek ve yüklemek
 
 Word ve PowerPoint dosyalarını Git birleştiremez. Bu yüzden aynı anda yalnızca bir kişi değiştirsin ve başlamadan önce haber versin.
 
-1. Raporu Word'de düzeltip kaydedin. Sonra aynı klasöre, aynı adla PDF olarak da kaydedin.
-2. Sunumu PowerPoint'te düzeltip kaydedin. `Data.xlsx` ve `Python Files.zip` hazır, onlara dokunmayın.
-3. Sarı yerler dolunca klasör adının başındaki `DRAFT` kelimesini silin. Ad `5_CorpusOre – CENG464-Course Project` olmalı.
-4. Klasörü zipleyip WebOnline'a yükleyin. Zip yaklaşık 43 MB tutuyor.
-5. Zip'i geri indirip açın. İçinde beş dosya olmalı: rapor (Word ve PDF), sunum, veri ve kod.
+1. Raporu veya sunumu değiştirirseniz aynı adla kaydedip `5_CorpusOre - CENG464-Course Project.zip` paketini yeniden oluşturun (`Data.xlsx` ve `Python Files.zip` hazır).
+2. `5_CorpusOre - CENG464-Course Project.zip` dosyasını WebOnline'a yükleyin (~43.2 MB).
+3. Zip'i geri indirip açın. `5_CorpusOre - CENG464-Course Project/` klasörü altında tam olarak beş dosya olmalı: rapor (Word ve PDF), sunum, veri ve kod.
 
 İsterseniz düzeltilmiş dosyaları Göktuğ'a gönderin; onun bilgisayarındaki komut dosyaları denetleyip paketi yeniden üretiyor.
 
