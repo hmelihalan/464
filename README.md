@@ -5,7 +5,7 @@ This branch holds the report and the work on classification (Track B) and on clu
 | Folder | Content |
 | --- | --- |
 | `report/` | The group's report as Word and PDF. The yellow lines in the AI Usage Declaration are still to be filled in by the team |
-| `presentation/` | The 25 slides of the group as PowerPoint and PDF, updated to the results on `main` |
+| `presentation/` | The 25 slides of the group as PowerPoint and PDF, with the results on `main`. `v2` follows the presentation guide of the course; the other file is the version before it |
 | `track_b_classification/` | Classification: code, results, figures and report sections |
 | `track_c_clustering/` | Clustering and E3: code, results, figures and report sections |
 
