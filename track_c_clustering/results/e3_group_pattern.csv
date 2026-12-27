@@ -1,0 +1,5 @@
+group,outcome,children,share_of_group,always_wrong,always_wrong_rate
+No special health care needs,flourishing,15509,0.6823441418452197,1124,0.0724740473273583
+No special health care needs,not flourishing,7220,0.31765585815478026,3380,0.46814404432132967
+Special health care needs,flourishing,3481,0.34110730034296916,966,0.27750646365986786
+Special health care needs,not flourishing,6724,0.6588926996570309,774,0.11511005353955979

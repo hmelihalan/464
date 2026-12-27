@@ -1,0 +1,121 @@
+solution,rank,block,feature,label_en,cramers_v,code,answer,cluster_0,cluster_1,cluster_2
+S2_kmeans_k2,1,19,CSHCNComplexExp_23,Complexity of special health care needs (expanded CSHCN criteria),0.8805334297826828,1.0,CSHCN with more complex needs based on the CSHCN Screener,1.3579927573719608,76.60710618196755,
+S2_kmeans_k2,1,19,CSHCNComplexExp_23,Complexity of special health care needs (expanded CSHCN criteria),0.8805334297826828,2.0,CSHCN with less complex needs based on the CSHCN Screener,4.384376616658044,14.510166358595194,
+S2_kmeans_k2,1,19,CSHCNComplexExp_23,Complexity of special health care needs (expanded CSHCN criteria),0.8805334297826828,3.0,Does not meet CSHCN Screener criteria but has 1 or more conditions AND 1 or more functional difficulties,5.039662010691499,6.366810433353871,
+S2_kmeans_k2,1,19,CSHCNComplexExp_23,Complexity of special health care needs (expanded CSHCN criteria),0.8805334297826828,4.0,Does not meet either CSHCN Screener or expanded CSHCN criteria,89.2179686152785,2.5159170260833847,
+S2_kmeans_k2,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.7725015066667676,-1.0,No answer or not applicable,1.345059493016037,1.0371739576915178,
+S2_kmeans_k2,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.7725015066667676,1.0,Not qualifying for all 3 risk domains,48.478185894119676,0.1334976381187102,
+S2_kmeans_k2,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.7725015066667676,2.0,Medical Health Risk (MHR) domain only,10.635454388687705,28.814951735469297,
+S2_kmeans_k2,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.7725015066667676,3.0,Social Health Risk (SHR) domain only,7.553026383859287,0.08215239268843705,
+S2_kmeans_k2,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.7725015066667676,4.0,Relational Health Risk (RHR) domain only,17.47284014485256,0.42103101252823993,
+S2_kmeans_k2,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.7725015066667676,5.0,"MHR and SHR, not RHR",2.0305225038799795,12.199630314232902,
+S2_kmeans_k2,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.7725015066667676,6.0,"MHR and RHR, not SHR",3.3152267632350405,24.92298213185459,
+S2_kmeans_k2,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.7725015066667676,7.0,"SHR and RHR, not MHR",7.535782031384722,0.5956048469911687,
+S2_kmeans_k2,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.7725015066667676,8.0,All 3 risk domains,1.6339023969649942,31.79297597042514,
+S2_kmeans_k2,3,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.46124761813253623,-1.0,No answer or not applicable,1.0605276771857217,0.9344834668309715,
+S2_kmeans_k2,3,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.46124761813253623,1.0,Never,72.90912226245905,33.55925241322654,
+S2_kmeans_k2,3,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.46124761813253623,2.0,Rarely,19.09380927746163,23.70096529061409,
+S2_kmeans_k2,3,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.46124761813253623,3.0,Sometimes,6.182100362131402,26.42226329841857,
+S2_kmeans_k2,3,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.46124761813253623,4.0,Usually,0.5690636316606311,10.217703840624358,
+S2_kmeans_k2,3,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.46124761813253623,5.0,Always,0.18537678910156924,5.16533169028548,
+S2_kmeans_k2,4,14,therapy_23,Children qualifying on the CSHCN Screener specialized therapy criteria,0.4359454094061474,1.0,Yes,0.29315399206759785,26.09365372766482,
+S2_kmeans_k2,4,14,therapy_23,Children qualifying on the CSHCN Screener specialized therapy criteria,0.4359454094061474,2.0,No,99.7068460079324,73.90634627233517,
+S2_kmeans_k2,5,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.43291558381327955,-1.0,No answer or not applicable,0.3664424900844973,0.31834052166769355,
+S2_kmeans_k2,5,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.43291558381327955,1.0,No difficulty,84.09639593033282,45.5637707948244,
+S2_kmeans_k2,5,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.43291558381327955,2.0,A little difficulty,14.541300224176581,36.56808379544054,
+S2_kmeans_k2,5,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.43291558381327955,3.0,A lot of difficulty,0.9958613554061045,17.549804888067367,
+S2_kmeans_k2,6,17,ARRANGEHC,Hours Spent Arranging Health Medical Care,0.40423860235118575,-1.0,No answer or not applicable,0.5000862217623728,0.43130006161429446,
+S2_kmeans_k2,6,17,ARRANGEHC,Hours Spent Arranging Health Medical Care,0.40423860235118575,2.0,Less than 1 hour per week,4.082600448353165,23.238858081741633,
+S2_kmeans_k2,6,17,ARRANGEHC,Hours Spent Arranging Health Medical Care,0.40423860235118575,3.0,1-4 hours per week,0.5000862217623728,9.02649414664202,
+S2_kmeans_k2,6,17,ARRANGEHC,Hours Spent Arranging Health Medical Care,0.40423860235118575,4.0,5-10 hours per week,0.05604414554233488,1.3452454302731567,
+S2_kmeans_k2,6,17,ARRANGEHC,Hours Spent Arranging Health Medical Care,0.40423860235118575,5.0,11 or more hours per week,0.047421969305052596,0.9550215650030808,
+S2_kmeans_k2,6,17,ARRANGEHC,Hours Spent Arranging Health Medical Care,0.40423860235118575,6.0,This child does not need health care coordinated on a weekly basis,94.8137609932747,65.00308071472581,
+S2_kmeans_k2,7,24,K2Q01,General Health,0.4010883960402022,-1.0,No answer or not applicable,0.23279875840662181,0.20538098172109262,
+S2_kmeans_k2,7,24,K2Q01,General Health,0.4010883960402022,1.0,Excellent,73.70667356440765,36.331895666461286,
+S2_kmeans_k2,7,24,K2Q01,General Health,0.4010883960402022,2.0,Very Good,22.24090360406967,39.0223865270076,
+S2_kmeans_k2,7,24,K2Q01,General Health,0.4010883960402022,3.0,Good,3.677358165200897,19.68576709796673,
+S2_kmeans_k2,7,24,K2Q01,General Health,0.4010883960402022,4.0,Fair,0.1336437316778755,4.251386321626617,
+S2_kmeans_k2,7,24,K2Q01,General Health,0.4010883960402022,5.0,Poor,0.00862217623728229,0.5031834052166769,
+S2_kmeans_k2,8,18,depress_23,"Children who currently have depression, age 3-17 years",0.39988380440571497,-1.0,No answer or not applicable,0.5000862217623728,0.8215239268843705,
+S2_kmeans_k2,8,18,depress_23,"Children who currently have depression, age 3-17 years",0.39988380440571497,1.0,Does not have condition,98.15916537334023,73.95769151776545,
+S2_kmeans_k2,8,18,depress_23,"Children who currently have depression, age 3-17 years",0.39988380440571497,2.0,"Ever told, but does not currently have condition",0.7759958613554061,3.6865886218936126,
+S2_kmeans_k2,8,18,depress_23,"Children who currently have depression, age 3-17 years",0.39988380440571497,3.0,Currently has condition,0.56475254354199,21.534195933456562,
+S2_kmeans_k3,1,19,CSHCNExpanded_23,Children who meet the expanded criteria for special health care needs,0.9284475031034837,1.0,Meets expanded CSHCN criteria,3.1574476118557673,95.49929676511954,97.8213977566868
+S2_kmeans_k3,1,19,CSHCNExpanded_23,Children who meet the expanded criteria for special health care needs,0.9284475031034837,2.0,Does not meet expanded CSHCN criteria,96.84255238814423,4.50070323488045,2.1786022433132013
+S2_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.6693239055599646,-1.0,No answer or not applicable,1.368699263734189,1.2376933895921238,0.7549611734253667
+S2_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.6693239055599646,1.0,Not qualifying for all 3 risk domains,51.09967906362092,6.061884669479607,0.0
+S2_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.6693239055599646,2.0,Medical Health Risk (MHR) domain only,6.885973192373042,49.12798874824191,6.924072476272649
+S2_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.6693239055599646,3.0,Social Health Risk (SHR) domain only,7.910137813856901,1.1814345991561181,0.0
+S2_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.6693239055599646,4.0,Relational Health Risk (RHR) domain only,18.652067207853502,1.9831223628691983,0.021570319240724764
+S2_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.6693239055599646,5.0,"MHR and SHR, not RHR",1.5244478006418727,11.687763713080168,10.893011216566006
+S2_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.6693239055599646,6.0,"MHR and RHR, not SHR",2.732678874834812,19.760900140646974,26.143226919758412
+S2_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.6693239055599646,7.0,"SHR and RHR, not MHR",8.16971870870304,0.9423347398030942,0.1725625539257981
+S2_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.6693239055599646,8.0,All 3 risk domains,1.6565980743817255,8.016877637130802,55.09059534081104
+S2_kmeans_k3,3,14,func_23,Children qualifying on the CSHCN Screener functional limitations criteria,0.516483936694819,1.0,Yes,0.0,7.20112517580872,38.826574633304574
+S2_kmeans_k3,3,14,func_23,Children qualifying on the CSHCN Screener functional limitations criteria,0.516483936694819,2.0,No,100.0,92.79887482419127,61.17342536669542
+S2_kmeans_k3,4,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.3951803236067344,-1.0,No answer or not applicable,1.0524825372852558,1.0970464135021099,0.7765314926660914
+S2_kmeans_k3,4,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.3951803236067344,1.0,Never,73.25372852558051,52.911392405063296,19.34857635893011
+S2_kmeans_k3,4,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.3951803236067344,2.0,Rarely,18.906928450066076,26.146272855133613,18.809318377911993
+S2_kmeans_k3,4,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.3951803236067344,3.0,Sometimes,6.0128374551633,17.074542897327706,32.76531492666091
+S2_kmeans_k3,4,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.3951803236067344,4.0,Usually,0.5710779686615065,2.3066104078762306,18.162208800690248
+S2_kmeans_k3,4,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.3951803236067344,5.0,Always,0.20294506324334527,0.4641350210970464,10.138050043140638
+S2_kmeans_k3,5,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.36742968948416266,-1.0,No answer or not applicable,0.3728525580517274,0.33755274261603374,0.28041415012942195
+S2_kmeans_k3,5,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.36742968948416266,1.0,No difficulty,84.50538040400227,66.9901547116737,27.523727351164794
+S2_kmeans_k3,5,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.36742968948416266,2.0,A little difficulty,14.191995469133472,27.862165963431785,41.97584124245039
+S2_kmeans_k3,5,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.36742968948416266,3.0,A lot of difficulty,0.9297715688125353,4.810126582278481,30.220017256255392
+S2_kmeans_k3,6,17,ARRANGEHC,Hours Spent Arranging Health Medical Care,0.3279307590072492,-1.0,No answer or not applicable,0.4955635265244478,0.37974683544303794,0.5608283002588439
+S2_kmeans_k3,6,17,ARRANGEHC,Hours Spent Arranging Health Medical Care,0.3279307590072492,2.0,Less than 1 hour per week,3.6058146120445533,16.17440225035162,27.95513373597929
+S2_kmeans_k3,6,17,ARRANGEHC,Hours Spent Arranging Health Medical Care,0.3279307590072492,3.0,1-4 hours per week,0.42004908438738914,2.967651195499297,14.991371872303711
+S2_kmeans_k3,6,17,ARRANGEHC,Hours Spent Arranging Health Medical Care,0.3279307590072492,4.0,5-10 hours per week,0.056635831602794035,0.23909985935302389,2.4805867126833476
+S2_kmeans_k3,6,17,ARRANGEHC,Hours Spent Arranging Health Medical Care,0.3279307590072492,5.0,11 or more hours per week,0.051916178969227865,0.19690576652601968,1.7040552200172563
+S2_kmeans_k3,6,17,ARRANGEHC,Hours Spent Arranging Health Medical Care,0.3279307590072492,6.0,This child does not need health care coordinated on a weekly basis,95.37002076647158,80.042194092827,52.30802415875755
+S2_kmeans_k3,7,24,K2Q01,General Health,0.3200202153311279,-1.0,No answer or not applicable,0.2312629790447423,0.23909985935302389,0.1725625539257981
+S2_kmeans_k3,7,24,K2Q01,General Health,0.3200202153311279,1.0,Excellent,75.12271096847272,49.57805907172996,25.73339085418464
+S2_kmeans_k3,7,24,K2Q01,General Health,0.3200202153311279,2.0,Very Good,21.09212761940721,37.679324894514764,39.063848144952544
+S2_kmeans_k3,7,24,K2Q01,General Health,0.3200202153311279,3.0,Good,3.4123088540683404,11.251758087201125,26.898188093183776
+S2_kmeans_k3,7,24,K2Q01,General Health,0.3200202153311279,4.0,Fair,0.12743062110628658,1.1533052039381153,7.24762726488352
+S2_kmeans_k3,7,24,K2Q01,General Health,0.3200202153311279,5.0,Poor,0.014158957900698509,0.09845288326300984,0.8843830888697153
+S2_kmeans_k3,8,18,depress_23,"Children who currently have depression, age 3-17 years",0.3148968205819138,-1.0,No answer or not applicable,0.5097224844251463,0.5907172995780591,0.992234685073339
+S2_kmeans_k3,8,18,depress_23,"Children who currently have depression, age 3-17 years",0.3148968205819138,1.0,Does not have condition,98.39059845195393,87.13080168776372,63.179465056082826
+S2_kmeans_k3,8,18,depress_23,"Children who currently have depression, age 3-17 years",0.3148968205819138,2.0,"Ever told, but does not currently have condition",0.6749103265999623,2.9535864978902953,4.012079378774805
+S2_kmeans_k3,8,18,depress_23,"Children who currently have depression, age 3-17 years",0.3148968205819138,3.0,Currently has condition,0.42476873702095524,9.324894514767932,31.816220880069025
+S1_kmeans_k3,1,19,SC_CSHCN,Special Health Care Needs Status of Child,0.8058545085174434,1.0,Special Health Care Needs,9.298484957277232,9.038642789820923,94.68857925449565
+S1_kmeans_k3,1,19,SC_CSHCN,Special Health Care Needs Status of Child,0.8058545085174434,2.0,No Special Health Care Needs,90.70151504272278,90.96135721017907,5.311420745504346
+S1_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5478874012030244,-1.0,No answer or not applicable,2.4413010698642923,0.0,0.8693581040847921
+S1_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5478874012030244,1.0,Not qualifying for all 3 risk domains,55.410353988655125,33.3741753063148,0.0
+S1_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5478874012030244,2.0,Medical Health Risk (MHR) domain only,13.04660012924535,11.545711592836946,26.56901274264618
+S1_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5478874012030244,3.0,Social Health Risk (SHR) domain only,6.692037050333884,7.803958529688973,0.0
+S1_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5478874012030244,4.0,Relational Health Risk (RHR) domain only,13.958497881812306,20.216776625824696,0.059545075622246035
+S1_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5478874012030244,5.0,"MHR and SHR, not RHR",1.8955984777769799,3.2610744580584354,12.492556865547218
+S1_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5478874012030244,6.0,"MHR and RHR, not SHR",2.2187118546707834,6.7389255419415655,25.866380850303678
+S1_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5478874012030244,7.0,"SHR and RHR, not MHR",3.5255259567746102,12.243166823751178,0.19054424199118733
+S1_kmeans_k3,2,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5478874012030244,8.0,All 3 risk domains,0.8113735908666618,4.816211121583412,33.952602119804695
+S1_kmeans_k3,3,4,STRENGTHS,Facing Problems - How Often Draw on Strengths,0.47197810614409175,-1.0,No answer or not applicable,5.586271271630645,0.4241281809613572,2.3818030248898414
+S1_kmeans_k3,3,4,STRENGTHS,Facing Problems - How Often Draw on Strengths,0.47197810614409175,1.0,All of the time,88.66949091692396,18.642789820923657,46.504704060974156
+S1_kmeans_k3,3,4,STRENGTHS,Facing Problems - How Often Draw on Strengths,0.47197810614409175,2.0,Most of the time,5.492927407194658,68.23751178133836,38.990115517446704
+S1_kmeans_k3,3,4,STRENGTHS,Facing Problems - How Often Draw on Strengths,0.47197810614409175,3.0,Some of the time,0.21540891792920228,11.508011310084825,11.230201262355603
+S1_kmeans_k3,3,4,STRENGTHS,Facing Problems - How Often Draw on Strengths,0.47197810614409175,4.0,None of the time,0.03590148632153371,1.1875589066918002,0.8931761343336906
+S1_kmeans_k3,4,14,therapy_23,Children qualifying on the CSHCN Screener specialized therapy criteria,0.46426426668563636,1.0,Yes,0.6605873483162203,0.49010367577756836,29.3557222817673
+S1_kmeans_k3,4,14,therapy_23,Children qualifying on the CSHCN Screener specialized therapy criteria,0.46426426668563636,2.0,No,99.33941265168377,99.50989632422244,70.6442777182327
+S1_kmeans_k3,5,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.3830068421292141,-1.0,No answer or not applicable,1.7591728297551519,0.2544769085768143,0.7740859830891985
+S1_kmeans_k3,5,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.3830068421292141,1.0,Never,82.58059883679184,58.00188501413761,30.070263189234247
+S1_kmeans_k3,5,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.3830068421292141,2.0,Rarely,11.833129891577512,29.660697455230917,23.12730737168036
+S1_kmeans_k3,5,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.3830068421292141,3.0,Sometimes,3.4465426868672364,10.61262959472196,28.593545313802547
+S1_kmeans_k3,5,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.3830068421292141,4.0,Usually,0.22258921519350902,1.2064090480678606,11.527926640466832
+S1_kmeans_k3,5,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.3830068421292141,5.0,Always,0.15796653981474834,0.2639019792648445,5.9068715017268065
+S1_kmeans_k3,6,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.3356328637119649,-1.0,No answer or not applicable,0.44517843038701804,0.29217719132893494,0.2739073478623318
+S1_kmeans_k3,6,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.3356328637119649,1.0,No difficulty,89.05722696919652,75.95664467483506,41.46719066333214
+S1_kmeans_k3,6,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.3356328637119649,2.0,A little difficulty,9.937531413800532,21.894439208294063,38.4303918065976
+S1_kmeans_k3,6,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.3356328637119649,3.0,A lot of difficulty,0.5600631866159259,1.8567389255419415,19.828510182207932
+S1_kmeans_k3,7,3,A1_MENTHEALTH,Adult 1 - Mental or Emotional Health,0.31120550832930577,-1.0,No answer or not applicable,5.026208085014719,0.49952874646559847,2.3103489341431462
+S1_kmeans_k3,7,3,A1_MENTHEALTH,Adult 1 - Mental or Emotional Health,0.31120550832930577,1.0,Excellent,44.0870252028434,13.770028275212065,14.75526973919257
+S1_kmeans_k3,7,3,A1_MENTHEALTH,Adult 1 - Mental or Emotional Health,0.31120550832930577,2.0,Very Good,39.21878365764343,43.71347785108388,35.453138025485295
+S1_kmeans_k3,7,3,A1_MENTHEALTH,Adult 1 - Mental or Emotional Health,0.31120550832930577,3.0,Good,10.619659653909672,33.817153628652214,33.29760628795999
+S1_kmeans_k3,7,3,A1_MENTHEALTH,Adult 1 - Mental or Emotional Health,0.31120550832930577,4.0,Fair,0.9477992388884899,7.417530631479736,12.599738001667262
+S1_kmeans_k3,7,3,A1_MENTHEALTH,Adult 1 - Mental or Emotional Health,0.31120550832930577,5.0,Poor,0.1005241617002944,0.7822808671065032,1.5838990115517446
+S1_kmeans_k3,8,24,K2Q01,General Health,0.3063585024573797,-1.0,No answer or not applicable,0.26567099877934947,0.21677662582469368,0.1667262117422889
+S1_kmeans_k3,8,24,K2Q01,General Health,0.3063585024573797,1.0,Excellent,80.71372154807209,60.9990574929312,34.79814219364059
+S1_kmeans_k3,8,24,K2Q01,General Health,0.3063585024573797,2.0,Very Good,16.46442162705536,32.120640904806784,38.79957127545552
+S1_kmeans_k3,8,24,K2Q01,General Health,0.3063585024573797,3.0,Good,2.4628419616572126,6.371347785108389,20.852685482910562
+S1_kmeans_k3,8,24,K2Q01,General Health,0.3063585024573797,4.0,Fair,0.0861635671716809,0.27332704995287466,4.81124211027748
+S1_kmeans_k3,8,24,K2Q01,General Health,0.3063585024573797,5.0,Poor,0.007180297264306742,0.018850141376060323,0.571632725973562

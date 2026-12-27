@@ -1,0 +1,23 @@
+{
+  "rule": "highest mean CA over five folds (D8); strategies within 0.001 CA are tied, first one used",
+  "strategy": "S1",
+  "tied_strategies": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "algorithm": "LogReg",
+  "top5": [
+    "LogReg",
+    "LDA",
+    "MLP",
+    "HistGB",
+    "AdaBoost"
+  ],
+  "confusion": {
+    "tn": 9264,
+    "fp": 4680,
+    "fn": 2547,
+    "tp": 16443
+  }
+}

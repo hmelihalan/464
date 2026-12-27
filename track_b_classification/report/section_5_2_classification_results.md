@@ -1,0 +1,15 @@
+## 5.2 Classification results and strategy sensitivity
+
+Twelve classifiers, four strategies and five folds give 240 fitted models. Logistic regression (LogReg) has the highest mean CA, 0.781 ± 0.006 under S1, so it is the best classifier by our selection rule. Its CA under S1, S2 and S3 is practically equal: the three means differ by at most 0.0004, which is less than the 0.001 that a run on another computer can change. We report S1 as the main strategy because it comes first, not because it is better than S2 or S3.
+
+Table 7 gives all classifiers under S1. LogReg is 20.4 percentage points above the majority baseline of 0.577. The next four are linear discriminant analysis (LDA), the multilayer perceptron (MLP), histogram gradient boosting (HistGB) and AdaBoost. The top five lie within 0.0033 in CA and 0.0026 in AUC, and their ROC curves almost coincide (Fig. 5). Naive Bayes (0.739) and k-nearest neighbours (0.736) have the lowest CA. The appendix lists all 48 combinations with their standard deviations.
+
+LogReg finds 86.6% of the flourishing children and 66.4% of the others (Fig. 6). It predicts flourishing for 4,680 children who are not flourishing and misses 2,547 who are. A higher recall than specificity fits a sample in which 57.7% of the children are flourishing.
+
+**Effect of the strategy.** The step from S0 to S1 changes the encoding and the scaling that comes with it. Its effect depends on the classifier (Fig. 4). Mean CA rises in seven of the twelve classifiers and falls in five. It rises in all five folds for LogReg (+0.0068), LDA (+0.0064) and MLP (+0.0059). It falls in all five folds for k-nearest neighbours (-0.0064) and random forest (-0.0032). The small mean decreases of the decision tree, HistGB and extremely randomized trees do not have the same sign in every fold. The best classifier also changes: HistGB leads under S0 with 0.778, and LogReg leads under the other three strategies.
+
+The three one-hot strategies rank the classifiers in nearly the same order (Table 8). The Spearman correlation of mean CA is between 0.97 and 0.99 among S1, S2 and S3, and between 0.75 and 0.78 when S0 is one of the two strategies.
+
+**Same children, different strategy.** Table 9 compares the strategies for LogReg on the same 32,934 children. Moving from S0 to a one-hot strategy raises CA by 0.0064 to 0.0068, and all three adjusted p-values are below 0.001. The differences among S1, S2 and S3 are at most 0.0004, with adjusted p-values of 1.000.
+
+These intervals describe one set of folds. Section 5.1 repeats the comparison with five fold seeds. There, the mean difference from S0 to S1 is +0.0052, smaller than the +0.0068 found here but with the same sign under every seed. From S1 to S2 the sign changes: it is -0.0002 here and +0.0010 in the mean over the five seeds. Three of these five seeds lie outside our bootstrap interval of -0.0015 to +0.0012. The interval is therefore too narrow for the variation between fold splits. We conclude that one-hot encoding with its scaling helps LogReg, and that our data do not separate S1, S2 and S3.

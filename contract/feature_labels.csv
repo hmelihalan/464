@@ -1,0 +1,156 @@
+column,label_en
+child_id,Row number assigned by the dataset authors
+flourishing_all4,Flourishing: all four items answered always or usually
+FWC,Selected Child Weight (Operational)
+STRATUM,Sampling Stratum (Operational)
+FIPSST,State FIPS Code (Operational)
+K8Q31,How Often Have You Felt - Child Hard to Care For
+DiffCare_23,Parent felt child is much harder to care for than most children during the past month
+K8Q32,How Often Have You Felt - Child Really Bothers You
+bother_23,Parent felt that their child does things that bother them during the past month
+MedRiskct_23,"Count of medical health risks - 4 components, age 0-17 years"
+MEDB10ScrQ5_23,"Indicator 2.10: Children with mental, emotional, developmental or behavioral problems, age 3-17 years"
+CondCnt_23,Number of current health conditions reported from a list of 24
+MedRisk2more_23,Children who met 2 or more medical health risks from 4 risk components
+mhneeds_23,"Children with special health care needs who have ongoing emotional, behavioral or developmental issues for which treatment or counseling is needed"
+RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks"
+CSHCNComplexExp_23,Complexity of special health care needs (expanded CSHCN criteria)
+SC_K2Q22,Child Needs Treatment for Emotion Develop Behave
+qualnum4_23,Number of CSHCN Screener criteria CSHCN met
+CSHCNtype_23,Children with specific types of special health care needs based on CSHCN screening criteria
+MakeFriend_23,Difficulty Making or Keeping Friends
+MAKEFRIEND,Difficulty Making or Keeping Friends
+mhealth_23,"Children qualifying on the CSHCN Screener ongoing emotional, developmental or behavioral criteria for which treatment or counseling is needed"
+CSHCNComplex_23,Complexity of health care needs
+GRADES,Grades Received in School
+K8Q21,Share Ideas or Talk About Things That Matter
+ShareIdeas_23,"Indicator 6.6: How well children share ideas or talk about things that really matter with their parents, age 6-17 years"
+MEMORYCOND,"Serious Difficulty Concentrating, Remembering, or Making Decisions"
+DiffMem_23,"Serious Difficulty Concentrating, Remembering, or Making Decisions"
+Cond2more_23,Indicator 1.9: Number of current or lifelong health conditions reported from a list of 24 health conditions
+WCRIdomains_23,"Whole Child Risk Index: number of risk domains - 3 domains: medical, social health and relational health risks"
+MedRisk1more_23,Children who met 1 or more medical health risks from 4 risk components
+behavior_23,"Children who currently have behavioral or conduct problems, age 3- 17 years"
+K2Q34A,Behavior Problems
+ADHDSev_23,"Parent-rated severity of child's current ADD/ADHD, age 3-17 years"
+ADHDSevInd_23,"Indicator 2.7a: Parent-rated severity of current ADD/ADHD, age 3-17 years"
+CSHCNExpanded_23,Children who meet the expanded criteria for special health care needs
+ADHDBehTreat_23,"Indicator 2.7c: Received behavioral treatment for ADD/ADHD, age 3-17 years"
+ADHDind_23,"Indicator 2.7: Children who currently have Attention Deficit Disorder (ADD) or Attention-Deficit Hyperactivity Disorder (ADHD), age 3-17 years"
+ADHD_23,"Children who currently have Attention Deficit Disorder (ADD) or Attention-Deficit Hyperactivity Disorder (ADHD), age 3-17 years"
+CSHCN_23,Special Health Care Needs Status of Child
+SC_CSHCN,Special Health Care Needs Status of Child
+K2Q31A,ADD/ADHD
+K7Q04R_R,Times School Contacted Household About Problems
+ADHDMed_23,"Indicator 2.7b: Children currently taking medication for ADD/ADHD, age 3-17 years"
+K8Q34,How Often Have You Felt - Angry with Child
+angry_23,Parent felt angry with child during the past month
+K7Q70_R,Argues Too Much
+argue_23,Argues Too Much
+DailyAct_23,Indicator 1.12: Children whose health conditions consistently and often greatly affect their daily activities during the past 12 months among children who have any condition
+HCABILITY,Health Affected Ability - How Often
+BehavSev_23,"Parent-rated severity of child's current behavioral or conduct problems, age 3-17 years"
+K4Q22_R,Mental Health Professional Treatment
+MentHCare_23,"Indicator 4.4: Children who received needed treatment or counseling from a mental health professional during the past 12 months, age 3-17 years"
+SC_K2Q13,Child Needs or Uses More Medical Care than Others
+cntdiff,Number of functional difficulties reported from list of 12 different difficulties asked in the survey
+Diff2more_23,Indicator 1.10: Number of functional difficulties reported from a list of 12 difficulties
+serve_23,Children qualifying on the CSHCN Screener for elevated use of services criteria
+TOTCSHCN,Count of Children with Special Health Care Needs in Household
+AnxietSev_23,"Parent-rated severity of child's current anxiety, age 3-17 years"
+bullied_23,"Bullied, Picked On, or Excluded by Others"
+BULLIED_R,"Bullied, Picked On, or Excluded by Others"
+K8Q30,How Well Handling Demands of Raising Children
+ParCoping_23,Indicator 6.16: Coping with day-to-day demands of raising children
+anxiety_23,"Children who currently have anxiety problems, age 3-17 years"
+MedEmotion_23,"Indicator 2.9: Children who are taking medication for ADD/ADHD, ASD, difficulties with emotions, concentration, or behavior, age 3-17 years"
+K2Q33A,Anxiety
+K4Q23,Emotions Concentration Behavior Medication
+A1_MENTHEALTH,Adult 1 - Mental or Emotional Health
+K2Q01,General Health
+ParAggrav_23,Indicator 6.14: Children whose parents who felt stress from parenting during the past month
+RelHlthRiskct_23,Number of relational health risks- among children who have at least 2 valid responses from 4 items
+RelHlthRisk2more_23,"Children who experience 2 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items"
+LearnSev_23,"Parent-rated severity of child's current learning disability, age 3-17 years"
+learning_23,"Children who currently have a learning disability, age 3-17 years"
+K2Q30A,Learning Disability
+C4Q04,Frustrated In Efforts to Get Service
+frustrated_23,Indicator 4.20: Family often frustrated in efforts to get services for their children during the past 12 months
+K2Q01_D,Teeth Description
+K6Q15,Special Education Plan
+HOPEFUL,Facing Problems - How Often Stay Hopeful
+hopeful_23,Family members stay hopeful even in difficult times when the family faces problems
+SpEdAge_23,"Indicator 5.1a: Age started special education or early intervention plan, age 1-17 years"
+DevDelay_23,"Children who currently have developmental delay, age 3-17 years"
+SpEducPln_23,"Indicator 5.1: Children currently receive a special education or early intervention plan, age 1-17 years"
+STRENGTHS,Facing Problems - How Often Draw on Strengths
+strengths_23,Family members know we have strengths to draw on when the family faces problems
+MotherMH_23,Indicator 6.2: Mental health status of child's mother
+BULLY,"Bullies Others, Picks on Them, or Excludes Them"
+bully_23,"Bullies Others, Picks on Them, or Excludes Them"
+TOTNONSHCN,Count of Children without Special Health Care Needs in Household
+K2Q36A,Developmental Delay
+therapy_23,Children qualifying on the CSHCN Screener specialized therapy criteria
+ACEct_23,"Number of adverse childhood experiences, of 10 asked about"
+DevDelSev_23,"Parent-rated severity of child's developmental delay, age 3-17 years"
+A2_MENTHEALTH,Adult 2 - Mental or Emotional Health
+K4Q36,Received Special Services
+SC_K2Q16,Child Limited Ability
+func_23,Children qualifying on the CSHCN Screener functional limitations criteria
+SpSerAge_23,"Indicator 4.11a: Age start receiving special services to meet child's developmental needs such as speech, occupational or behavioral therapy"
+rxmeds_23,Children qualifying on the CSHCN Screener prescription medication criteria
+WKTOSOLVE,Facing Problems - How Often Work Together
+WrkToSolve_23,Family members work together to solve the problem when the family faces problems
+MotherHSt_23,Indicator 6.3: Overall physical and mental health status of children's mothers
+SpecServ_23,"Indicator 4.11: Children currently receive special services to meet child's developmental needs such as speech, occupational or behavioral therapy"
+ACE2more_23,"Indicator 6.13: Children experienced two or more adverse childhood experiences, of 10 items asked about"
+ENGAGE_PICKY,Eating Engagement - Picky
+PickyEat_23,Eating Engagement - Picky
+depress_23,"Children who currently have depression, age 3-17 years"
+ARRANGEHC,Hours Spent Arranging Health Medical Care
+K2Q32A,Depression
+SC_K2Q10,Child Needs or Uses Medication Currently
+DepresSev_23,"Parent-rated severity of child's current depression, age 3-17 years"
+CtFamRes_23,Count of all of time and most of time responses
+SC_K2Q19,Child Special Therapy
+TALKABOUT,Facing Problems - How Often Talk Together
+TalkAbout_23,Family members talk together about what to do when the family faces problems
+FamResilience_23,Indicator 6.12: Family flourishing composite measure
+TeethCond_23,"Indicator 1.2: Overall condition of children's teeth, age 1-17 years"
+RelHlthRisk1more_23,"Children who experience 1 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items"
+FatherMH_23,Indicator 6.2a: Mental health status of child's father
+ASDSevInd_23,"Indicator 2.8a: Parent-rated severity of current autism or autism spectrum disorder, age 3-17 years"
+AutismSev_23,"Parent-rated severity of child's current Autism/ASD, age 3-17 years"
+nomACE2more_23,"NOM: Percent of children, ages 0 through 17, who have experienced 2 or more Adverse Childhood Experiences"
+SocRiskct_23,"Count of social health risks - 4 components, - at least 2 valid responses from 4 items"
+ASDBehTreat_23,"Indicator 2.8c: Received behavioral treatment for autism, ASD, Asperger's Disorder or PDD, age 3-17 years"
+ScreenTime_23,"How Much Time Spent with TV, Cellphone, Computer"
+SCREENTIME,"How Much Time Spent with TV, Cellphone, Computer"
+ASDMed_23,"Indicator 2.8b: Children currently taking medication for autism, ASD, Asperger's Disorder or PDD, age 3-17 years"
+ENGAGE_INTEREST,Eating Engagement - No Interest
+LowInterest_23,Eating Engagement - No Interest
+AutismInd_23,"Indicator 2.8: Children who currently have autism or autism spectrum disorder including Asperger's Disorder, pervasive developmental disorder, age 3-17 years"
+autism_23,"Children who currently have autism or autism spectrum disorder including Asperger's Disorder, pervasive developmental disorder, age 3-17 years"
+CareCoor_23,"Indicator 4.12e: Medical Home Component: Effective care coordination, all children"
+npmCareCoorR_23,"NPM: Percent of children, ages 0 through 17, who receive needed care coordination"
+CareCoorR_23,"Indicator 4.12e: Medical Home Component: Effective care coordination, among who needed"
+BEDTIME,How Often - Go to Bed at Same Time
+BedTime_23,Indicator 6.24: Go to bed at the same time on weeknights
+SocRisk2more_23,"Children who experience 2 or more social health risks from 4 risk components, among children who have at least 2 valid responses from 4 items"
+ChHlthSt_23,Indicator 1.1: Children's overall health status
+ASDDrType_23,"Indicator 2.8e: Type of doctor or other health care provider who was the first to tell that this child had autism, ASD, Asperger's Disorder or PDD, age 3-17 years"
+nomChHlthSt_23,"NOM: Percent of children, ages 0 through 17, in excellent or very good health"
+A1_PHYSHEALTH,Adult 1 - Physical Health
+ATHOMEHC,Hours Spent Providing Home Health Care
+ACE6ctHH_23,Number of household-based adverse childhood experiences based on 6 household items
+RaiseConc_23,Doctors made it easy for parents to raise concerns or disagree with recommendations
+BestChoice_23,Doctors worked with parents to decide together health care/treatment options
+DiscussOpt_23,Doctors discussed range of health care/treatment options
+FatherHSt_23,Indicator 6.3a: Overall physical and mental health status of children's fathers
+SchlMiss_23,Days Child Missed School - Illness or Injury
+K7Q02R_R,Days Child Missed School - Illness or Injury
+ACE2more6HH_23,Children experienced one or more household-based adverse childhood experiences
+ACE1,Hard to Cover Basics Like Food or Housing
+ACEincome_23,Hard to Cover Basics Like Food or Housing
+DrCommR_23,Satisfaction with communication among child's doctor and other health care providers
+SocRisk1more_23,"Children who experience 1 or more social health risks from 4 risk components, among children who have at least 2 valid responses from 4 items"

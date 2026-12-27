@@ -1,0 +1,87 @@
+rank,block,feature,label_en,cramers_v,code,answer,correct,error,comparison
+1,19,MEDB10ScrQ5_23,"Indicator 2.10: Children with mental, emotional, developmental or behavioral problems, age 3-17 years",0.5497525414751048,1.0,"Child has 1 or more MEDB problems, and/or qualifies on CSHCN Screener emotional, behavioral or developmental criteria",75.08101851851852,16.827154549831487,false_positive
+1,19,MEDB10ScrQ5_23,"Indicator 2.10: Children with mental, emotional, developmental or behavioral problems, age 3-17 years",0.5497525414751048,2.0,"Child does not currently have mental, emotional, developmental, or behavioral problems",24.91898148148148,83.17284545016851,false_positive
+2,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.5477011186928962,-1.0,No answer or not applicable,0.8101851851851851,0.8425613866153105,false_positive
+2,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.5477011186928962,1.0,Never,21.006944444444446,74.41020702936927,false_positive
+2,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.5477011186928962,2.0,Rarely,27.71990740740741,20.414058738565238,false_positive
+2,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.5477011186928962,3.0,Sometimes,32.916666666666664,4.0202214732787676,false_positive
+2,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.5477011186928962,4.0,Usually,11.898148148148149,0.21665864227250844,false_positive
+2,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.5477011186928962,5.0,Always,5.648148148148148,0.09629272989889263,false_positive
+3,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5236292869749782,-1.0,No answer or not applicable,1.0300925925925926,1.1555127587867116,false_positive
+3,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5236292869749782,1.0,Not qualifying for all 3 risk domains,7.581018518518519,42.89841116995667,false_positive
+3,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5236292869749782,2.0,Medical Health Risk (MHR) domain only,19.618055555555554,15.792007703418392,false_positive
+3,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5236292869749782,3.0,Social Health Risk (SHR) domain only,2.025462962962963,6.668271545498315,false_positive
+3,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5236292869749782,4.0,Relational Health Risk (RHR) domain only,6.689814814814815,13.914299470389984,false_positive
+3,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5236292869749782,5.0,"MHR and SHR, not RHR",8.842592592592592,4.0442946557534905,false_positive
+3,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5236292869749782,6.0,"MHR and RHR, not SHR",21.805555555555557,5.079441502166587,false_positive
+3,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5236292869749782,7.0,"SHR and RHR, not MHR",4.976851851851852,5.9942224362060665,false_positive
+3,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.5236292869749782,8.0,All 3 risk domains,27.430555555555557,4.453538757823784,false_positive
+4,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.4414041590295016,-1.0,No answer or not applicable,0.20833333333333334,0.2888781896966779,false_positive
+4,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.4414041590295016,1.0,No difficulty,38.298611111111114,84.35243139142995,false_positive
+4,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.4414041590295016,2.0,A little difficulty,41.932870370370374,14.684641309581126,false_positive
+4,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.4414041590295016,3.0,A lot of difficulty,19.560185185185187,0.6740491092922485,false_positive
+5,5,K8Q21,Share Ideas or Talk About Things That Matter,0.4095772485317004,-1.0,No answer or not applicable,0.47453703703703703,0.7462686567164178,false_positive
+5,5,K8Q21,Share Ideas or Talk About Things That Matter,0.4095772485317004,1.0,Very well,27.766203703703702,68.65671641791045,false_positive
+5,5,K8Q21,Share Ideas or Talk About Things That Matter,0.4095772485317004,2.0,Somewhat well,54.7337962962963,29.754453538757826,false_positive
+5,5,K8Q21,Share Ideas or Talk About Things That Matter,0.4095772485317004,3.0,Not very well,13.00925925925926,0.7221954742416947,false_positive
+5,5,K8Q21,Share Ideas or Talk About Things That Matter,0.4095772485317004,4.0,Not well at all,4.016203703703704,0.1203659123736158,false_positive
+6,25,GRADES,Grades Received in School,0.3919198901112588,-1.0,No answer or not applicable,0.6134259259259259,0.4333172845450169,false_positive
+6,25,GRADES,Grades Received in School,0.3919198901112588,1.0,Mostly A's,12.12962962962963,37.16899374097255,false_positive
+6,25,GRADES,Grades Received in School,0.3919198901112588,2.0,Mostly A's and B's,29.212962962962962,42.05584978334136,false_positive
+6,25,GRADES,Grades Received in School,0.3919198901112588,3.0,Mostly B's and C's,23.564814814814813,10.255175734232065,false_positive
+6,25,GRADES,Grades Received in School,0.3919198901112588,4.0,Mostly C's and D's,10.50925925925926,0.9870004814636495,false_positive
+6,25,GRADES,Grades Received in School,0.3919198901112588,5.0,Mostly D's or lower,4.212962962962963,0.26480500722195477,false_positive
+6,25,GRADES,Grades Received in School,0.3919198901112588,6.0,This child's school does not give these grades,19.756944444444443,8.8348579682234,false_positive
+7,21,K7Q04R_R,Times School Contacted Household About Problems,0.382485322758464,-1.0,No answer or not applicable,0.3587962962962963,0.38517091959557054,false_positive
+7,21,K7Q04R_R,Times School Contacted Household About Problems,0.382485322758464,1.0,None,46.655092592592595,85.3394318728936,false_positive
+7,21,K7Q04R_R,Times School Contacted Household About Problems,0.382485322758464,2.0,1 time,17.939814814814813,9.749638902262879,false_positive
+7,21,K7Q04R_R,Times School Contacted Household About Problems,0.382485322758464,3.0,2 or more times,35.0462962962963,4.525758305247954,false_positive
+8,10,BULLIED_R,"Bullied, Picked On, or Excluded by Others",0.3423936309225999,-1.0,No answer or not applicable,0.3819444444444444,0.2888781896966779,false_positive
+8,10,BULLIED_R,"Bullied, Picked On, or Excluded by Others",0.3423936309225999,1.0,Never (in the past 12 months),30.520833333333336,62.710640346653825,false_positive
+8,10,BULLIED_R,"Bullied, Picked On, or Excluded by Others",0.3423936309225999,2.0,1-2 times (in the past 12 months),36.40046296296296,29.682233991333657,false_positive
+8,10,BULLIED_R,"Bullied, Picked On, or Excluded by Others",0.3423936309225999,3.0,1-2 times per month,16.516203703703702,4.95907558979297,false_positive
+8,10,BULLIED_R,"Bullied, Picked On, or Excluded by Others",0.3423936309225999,4.0,1-2 times per week,10.104166666666666,1.685122773230621,false_positive
+8,10,BULLIED_R,"Bullied, Picked On, or Excluded by Others",0.3423936309225999,5.0,Almost every day,6.076388888888888,0.6740491092922485,false_positive
+1,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.4644432391866763,-1.0,No answer or not applicable,1.0097185409567082,0.19138755980861244,false_negative
+1,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.4644432391866763,1.0,Never,84.23576927931339,34.25837320574163,false_negative
+1,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.4644432391866763,2.0,Rarely,12.75400732045942,36.985645933014354,false_negative
+1,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.4644432391866763,3.0,Sometimes,1.729143001388363,24.593301435406698,false_negative
+1,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.4644432391866763,4.0,Usually,0.12621481761958853,2.77511961722488,false_negative
+1,6,K8Q31,How Often Have You Felt - Child Hard to Care For,0.4644432391866763,5.0,Always,0.14514704026252684,1.1961722488038278,false_negative
+2,19,MEDB10ScrQ5_23,"Indicator 2.10: Children with mental, emotional, developmental or behavioral problems, age 3-17 years",0.3899835017374571,1.0,"Child has 1 or more MEDB problems, and/or qualifies on CSHCN Screener emotional, behavioral or developmental criteria",10.658841347974251,55.02392344497608,false_negative
+2,19,MEDB10ScrQ5_23,"Indicator 2.10: Children with mental, emotional, developmental or behavioral problems, age 3-17 years",0.3899835017374571,2.0,"Child does not currently have mental, emotional, developmental, or behavioral problems",89.34115865202574,44.97607655502392,false_negative
+3,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.3784445189752365,-1.0,No answer or not applicable,0.3912659346207245,0.4784688995215311,false_negative
+3,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.3784445189752365,1.0,No difficulty,90.95670831755648,53.25358851674641,false_negative
+3,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.3784445189752365,2.0,A little difficulty,8.399596112583616,39.42583732057416,false_negative
+3,20,MAKEFRIEND,Difficulty Making or Keeping Friends,0.3784445189752365,3.0,A lot of difficulty,0.25242963523917705,6.842105263157896,false_negative
+4,5,K8Q21,Share Ideas or Talk About Things That Matter,0.36011111666573054,-1.0,No answer or not applicable,0.782531869241449,0.23923444976076555,false_negative
+4,5,K8Q21,Share Ideas or Talk About Things That Matter,0.36011111666573054,1.0,Very well,80.43039252808279,37.32057416267943,false_negative
+4,5,K8Q21,Share Ideas or Talk About Things That Matter,0.36011111666573054,2.0,Somewhat well,18.566199671841474,56.26794258373206,false_negative
+4,5,K8Q21,Share Ideas or Talk About Things That Matter,0.36011111666573054,3.0,Not very well,0.2145651899533005,5.358851674641149,false_negative
+4,5,K8Q21,Share Ideas or Talk About Things That Matter,0.36011111666573054,4.0,Not well at all,0.006310740880979428,0.8133971291866028,false_negative
+5,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.3542768997092601,-1.0,No answer or not applicable,1.2432159535529472,0.43062200956937796,false_negative
+5,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.3542768997092601,1.0,Not qualifying for all 3 risk domains,49.77912406916572,14.784688995215312,false_negative
+5,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.3542768997092601,2.0,Medical Health Risk (MHR) domain only,12.817114729269216,23.732057416267942,false_negative
+5,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.3542768997092601,3.0,Social Health Risk (SHR) domain only,6.796667928814842,4.019138755980861,false_negative
+5,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.3542768997092601,4.0,Relational Health Risk (RHR) domain only,15.360343304303925,10.334928229665072,false_negative
+5,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.3542768997092601,5.0,"MHR and SHR, not RHR",2.745172283226051,8.421052631578947,false_negative
+5,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.3542768997092601,6.0,"MHR and RHR, not SHR",3.7422693424208,15.119617224880383,false_negative
+5,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.3542768997092601,7.0,"SHR and RHR, not MHR",4.9854852959737475,6.507177033492822,false_negative
+5,22,RiskCombo_23,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",0.3542768997092601,8.0,All 3 risk domains,2.5306070932727502,16.650717703349283,false_negative
+6,21,K7Q04R_R,Times School Contacted Household About Problems,0.3158053792896639,-1.0,No answer or not applicable,0.34078000757288907,0.5741626794258373,false_negative
+6,21,K7Q04R_R,Times School Contacted Household About Problems,0.3158053792896639,1.0,None,90.60961756910261,60.717703349282296,false_negative
+6,21,K7Q04R_R,Times School Contacted Household About Problems,0.3158053792896639,2.0,1 time,6.50006310740881,18.325358851674643,false_negative
+6,21,K7Q04R_R,Times School Contacted Household About Problems,0.3158053792896639,3.0,2 or more times,2.5495393159156885,20.382775119617225,false_negative
+7,10,BULLIED_R,"Bullied, Picked On, or Excluded by Others",0.2817180113661705,-1.0,No answer or not applicable,0.4038874163826834,0.43062200956937796,false_negative
+7,10,BULLIED_R,"Bullied, Picked On, or Excluded by Others",0.2817180113661705,1.0,Never (in the past 12 months),70.22592452353906,37.60765550239235,false_negative
+7,10,BULLIED_R,"Bullied, Picked On, or Excluded by Others",0.2817180113661705,2.0,1-2 times (in the past 12 months),25.261895746560647,40.717703349282296,false_negative
+7,10,BULLIED_R,"Bullied, Picked On, or Excluded by Others",0.2817180113661705,3.0,1-2 times per month,2.9912911775842486,12.105263157894736,false_negative
+7,10,BULLIED_R,"Bullied, Picked On, or Excluded by Others",0.2817180113661705,4.0,1-2 times per week,0.8771929824561403,6.4593301435406705,false_negative
+7,10,BULLIED_R,"Bullied, Picked On, or Excluded by Others",0.2817180113661705,5.0,Almost every day,0.2398081534772182,2.6794258373205744,false_negative
+8,25,GRADES,Grades Received in School,0.27189345939416487,-1.0,No answer or not applicable,0.3597122302158274,0.3349282296650718,false_negative
+8,25,GRADES,Grades Received in School,0.27189345939416487,1.0,Mostly A's,50.523791493121294,19.569377990430624,false_negative
+8,25,GRADES,Grades Received in School,0.27189345939416487,2.0,Mostly A's and B's,35.283352265555976,41.81818181818181,false_negative
+8,25,GRADES,Grades Received in School,0.27189345939416487,3.0,Mostly B's and C's,5.155875299760192,18.373205741626794,false_negative
+8,25,GRADES,Grades Received in School,0.27189345939416487,4.0,Mostly C's and D's,0.3470907484538685,3.7799043062200957,false_negative
+8,25,GRADES,Grades Received in School,0.27189345939416487,5.0,Mostly D's or lower,0.05679666792881485,0.6220095693779905,false_negative
+8,25,GRADES,Grades Received in School,0.27189345939416487,6.0,This child's school does not give these grades,8.273381294964029,15.502392344497606,false_negative

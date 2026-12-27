@@ -1,0 +1,139 @@
+column,description,description_source,source_variable,questionnaire_form
+child_id,,Definition not verified,,
+flourishing_all4,,Definition not verified,,
+FWC,,Definition not verified,,
+STRATUM,,Definition not verified,,
+FIPSST,,Definition not verified,,
+K8Q31,How Often Have You Felt - Child Hard to Care For,Census topical,K8Q31,T1 T2 T3
+DiffCare_23,,Definition not verified,,
+K8Q32,How Often Have You Felt - Child Really Bothers You,Census topical,K8Q32,T1 T2 T3
+bother_23,,Definition not verified,,
+MedRiskct_23,,Definition not verified,,
+MEDB10ScrQ5_23,,Definition not verified,,
+CondCnt_23,,Definition not verified,,
+MedRisk2more_23,,Definition not verified,,
+mhneeds_23,,Definition not verified,,
+RiskCombo_23,Whole Child Risk Index - domain,Provided variable directory (short label),,
+CSHCNComplexExp_23,,Definition not verified,,
+SC_K2Q22,Child Needs Treatment for Emotion Develop Behave,Census screener,C_K2Q22,S1
+qualnum4_23,,Definition not verified,,
+CSHCNtype_23,,Definition not verified,,
+MAKEFRIEND,Difficulty Making or Keeping Friends,Census topical,MAKEFRIEND,T2 T3
+mhealth_23,,Definition not verified,,
+CSHCNComplex_23,,Definition not verified,,
+GRADES,Grades Received in School,Census topical,GRADES,T2 T3
+K8Q21,Share Ideas or Talk About Things That Matter,Census topical,K8Q21,T2 T3
+ShareIdeas_23,,Definition not verified,,
+MEMORYCOND,"Serious Difficulty Concentrating, Remembering, or Making Decisions",Census topical,MEMORYCOND,T2 T3
+Cond2more_23,Indicator 1.9: One or more health,Provided variable directory (short label),,
+WCRIdomains_23,Whole Child Risk Index - domain,Provided variable directory (short label),,
+MedRisk1more_23,,Definition not verified,,
+behavior_23,,Definition not verified,,
+K2Q34A,Behavior Problems,Census topical,K2Q34A,T1 T2 T3
+ADHDSev_23,,Definition not verified,,
+CSHCNExpanded_23,Indicator 1.11a: Children who meet,Provided variable directory (short label),,
+ADHDBehTreat_23,,Definition not verified,,
+ADHD_23,,Definition not verified,,
+SC_CSHCN,Special Health Care Needs Status of Child,Census screener,C_CSHCN,S1
+K2Q31A,ADD/ADHD,Census topical,K2Q31A,T1 T2 T3
+K7Q04R_R,Times School Contacted Household About Problems,Census topical,K7Q04R_R,T2 T3
+ADHDMed_23,,Definition not verified,,
+K8Q34,How Often Have You Felt - Angry with Child,Census topical,K8Q34,T1 T2 T3
+angry_23,,Definition not verified,,
+K7Q70_R,Argues Too Much,Census topical,K7Q70_R,T2 T3
+DailyAct_23,Indicator 1.12: Effect of conditions on,Provided variable directory (short label),,
+HCABILITY,Health Affected Ability - How Often,Census topical,HCABILITY,T1 T2 T3
+BehavSev_23,,Definition not verified,,
+K4Q22_R,Mental Health Professional Treatment,Census topical,K4Q22_R,T1 T2 T3
+MentHCare_23,Indicator 4.4: Received mental health,Provided variable directory (short label),,
+SC_K2Q13,Child Needs or Uses More Medical Care than Others,Census screener,C_K2Q13,S1
+cntdiff,,Definition not verified,,
+Diff2more_23,Indicator 1.10: One or more functional,Provided variable directory (short label),,
+serve_23,,Definition not verified,,
+TOTCSHCN,,Definition not verified,,
+AnxietSev_23,,Definition not verified,,
+BULLIED_R,"Bullied, Picked On, or Excluded by Others",Census topical,BULLIED_R,T2 T3
+K8Q30,How Well Handling Demands of Raising Children,Census topical,K8Q30,T1 T2 T3
+ParCoping_23,Indicator 6.16: Coping with daily,Provided variable directory (short label),,
+anxiety_23,,Definition not verified,,
+MedEmotion_23,,Definition not verified,,
+K2Q33A,Anxiety,Census topical,K2Q33A,T1 T2 T3
+K4Q23,Emotions Concentration Behavior Medication,Census topical,K4Q23,T1 T2 T3
+A1_MENTHEALTH,Adult 1 - Mental or Emotional Health,Census topical,A1_MENTHEALTH,T1 T2 T3
+K2Q01,General Health,Census topical,K2Q01,T1 T2 T3
+ParAggrav_23,Indicator 6.14: Parental aggravation,Provided variable directory (short label),,
+RelHlthRiskct_23,,Definition not verified,,
+RelHlthRisk2more_23,,Definition not verified,,
+LearnSev_23,,Definition not verified,,
+learning_23,,Definition not verified,,
+K2Q30A,Learning Disability,Census topical,K2Q30A,T1 T2 T3
+C4Q04,Frustrated In Efforts to Get Service,Census topical,C4Q04,T1 T2 T3
+frustrated_23,Indicator 4.20: Frustrated in efforts to,Provided variable directory (short label),,
+K2Q01_D,Teeth Description,Census topical,K2Q01_D,T1 T2 T3
+K6Q15,Special Education Plan,Census topical,K6Q15,T1 T2 T3
+HOPEFUL,Facing Problems - How Often Stay Hopeful,Census topical,HOPEFUL,T1 T2 T3
+hopeful_23,,Definition not verified,,
+SpEdAge_23,Indicator 5.1a: Age started special,Provided variable directory (short label),,
+DevDelay_23,,Definition not verified,,
+SpEducPln_23,Indicator 5.1: Special education plan,Provided variable directory (short label),,
+STRENGTHS,Facing Problems - How Often Draw on Strengths,Census topical,STRENGTHS,T1 T2 T3
+strengths_23,,Definition not verified,,
+MotherMH_23,,Definition not verified,,
+BULLY,"Bullies Others, Picks on Them, or Excludes Them",Census topical,BULLY,T2 T3
+TOTNONSHCN,,Definition not verified,,
+K2Q36A,Developmental Delay,Census topical,K2Q36A,T1 T2 T3
+therapy_23,,Definition not verified,,
+ACEct_23,,Definition not verified,,
+DevDelSev_23,,Definition not verified,,
+A2_MENTHEALTH,Adult 2 - Mental or Emotional Health,Census topical,A2_MENTHEALTH,T1 T2 T3
+K4Q36,Received Special Services,Census topical,K4Q36,T1 T2 T3
+SC_K2Q16,Child Limited Ability,Census screener,C_K2Q16,S1
+func_23,,Definition not verified,,
+SpSerAge_23,Indicator 4.11a: Age started receiving,Provided variable directory (short label),,
+rxmeds_23,,Definition not verified,,
+WKTOSOLVE,Facing Problems - How Often Work Together,Census topical,WKTOSOLVE,T1 T2 T3
+WrkToSolve_23,,Definition not verified,,
+MotherHSt_23,,Definition not verified,,
+SpecServ_23,Indicator 4.11: Special services for,Provided variable directory (short label),,
+ACE2more_23,Indicator 6.13: Adverse childhood,Provided variable directory (short label),,
+ENGAGE_PICKY,Eating Engagement - Picky,Census topical,ENGAGE_PICKY,T2 T3
+depress_23,,Definition not verified,,
+ARRANGEHC,Hours Spent Arranging Health Medical Care,Census topical,ARRANGEHC,T1 T2 T3
+K2Q32A,Depression,Census topical,K2Q32A,T1 T2 T3
+SC_K2Q10,Child Needs or Uses Medication Currently,Census screener,C_K2Q10,S1
+DepresSev_23,,Definition not verified,,
+CtFamRes_23,,Definition not verified,,
+SC_K2Q19,Child Special Therapy,Census screener,C_K2Q19,S1
+TALKABOUT,Facing Problems - How Often Talk Together,Census topical,TALKABOUT,T1 T2 T3
+TalkAbout_23,,Definition not verified,,
+FamResilience_23,Indicator 6.12: Family resilience,Provided variable directory (short label),,
+TeethCond_23,"Indicator 1.2: Condition of teeth, age",Provided variable directory (short label),,
+RelHlthRisk1more_23,,Definition not verified,,
+FatherMH_23,,Definition not verified,,
+AutismSev_23,,Definition not verified,,
+nomACE2more_23,NOM: Adverse childhood experiences,Provided variable directory (short label),,
+SocRiskct_23,,Definition not verified,,
+ASDBehTreat_23,,Definition not verified,,
+SCREENTIME,"How Much Time Spent with TV, Cellphone, Computer",Census topical,SCREENTIME,T1 T2 T3
+ASDMed_23,,Definition not verified,,
+ENGAGE_INTEREST,Eating Engagement - No Interest,Census topical,ENGAGE_INTEREST,T2 T3
+autism_23,,Definition not verified,,
+CareCoor_23,Indicator 4.12e: Effective care,Provided variable directory (short label),,
+BEDTIME,How Often - Go to Bed at Same Time,Census topical,BEDTIME,T1 T2 T3
+BedTime_23,Indicator 6.24: Child goes to bed at,Provided variable directory (short label),,
+SocRisk2more_23,,Definition not verified,,
+ChHlthSt_23,Indicator 1.1: Health status,Provided variable directory (short label),,
+ASDDrType_23,,Definition not verified,,
+nomChHlthSt_23,NOM: Children's health status,Provided variable directory (short label),,
+A1_PHYSHEALTH,Adult 1 - Physical Health,Census topical,A1_PHYSHEALTH,T1 T2 T3
+ATHOMEHC,Hours Spent Providing Home Health Care,Census topical,ATHOMEHC,T1 T2 T3
+ACE6ctHH_23,,Definition not verified,,
+RaiseConc_23,,Definition not verified,,
+BestChoice_23,,Definition not verified,,
+DiscussOpt_23,,Definition not verified,,
+FatherHSt_23,,Definition not verified,,
+K7Q02R_R,Days Child Missed School - Illness or Injury,Census topical,K7Q02R_R,T2 T3
+ACE2more6HH_23,Household-based adverse childhood,Provided variable directory (short label),,
+ACE1,Hard to Cover Basics Like Food or Housing,Census topical,ACE1,T1 T2 T3
+DrCommR_23,,Definition not verified,,
+SocRisk1more_23,,Definition not verified,,

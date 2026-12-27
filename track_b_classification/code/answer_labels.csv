@@ -1,0 +1,47 @@
+name,code,answer
+GRADES,1,Mostly A's
+GRADES,2,Mostly A's and B's
+GRADES,3,Mostly B's and C's
+GRADES,4,Mostly C's and D's
+GRADES,5,Mostly D's or lower
+GRADES,6,This child's school does not give these grades
+K7Q70_R,1,Always
+K7Q70_R,2,Usually
+K7Q70_R,3,Sometimes
+K7Q70_R,4,Never
+MAKEFRIEND,1,No difficulty
+MAKEFRIEND,2,A little difficulty
+MAKEFRIEND,3,A lot of difficulty
+SCREENTIME,1,Less than 1 hour
+SCREENTIME,2,1 hour
+SCREENTIME,3,2 hours
+SCREENTIME,4,3 hours
+SCREENTIME,5,4 or more hours
+ShareIdeas_23,1,Very well
+ShareIdeas_23,2,Somewhat well
+ShareIdeas_23,3,Not very well or Not very well at all
+MEMORYCOND,1,Yes
+MEMORYCOND,2,No
+RiskCombo_23,1,Not qualifying for all 3 risk domains
+RiskCombo_23,2,Medical Health Risk (MHR) domain only
+RiskCombo_23,3,Social Health Risk (SHR) domain only
+RiskCombo_23,4,Relational Health Risk (RHR) domain only
+RiskCombo_23,5,"MHR and SHR, not RHR"
+RiskCombo_23,6,"MHR and RHR, not SHR"
+RiskCombo_23,7,"SHR and RHR, not MHR"
+RiskCombo_23,8,All 3 risk domains
+K8Q21,1,Very well
+K8Q21,2,Somewhat well
+K8Q21,3,Not very well
+K8Q21,4,Not well at all
+MedRiskct_23,0,No risk
+MedRiskct_23,1,Met 1 risk criteria
+MedRiskct_23,2,Met 2 risk criteria
+MedRiskct_23,3,Met 3 risk criteria
+MedRiskct_23,4,Met 4 risk criteria
+MotherHSt_23,1,Physical & mental health BOTH excellent or very good
+MotherHSt_23,2,One or both of physical & mental health are NOT excellent/very good
+bother_23,1,Never
+bother_23,2,Rarely
+bother_23,3,Sometimes
+bother_23,4,Usually or always

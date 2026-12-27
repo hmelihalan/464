@@ -1,0 +1,81 @@
+strategy,component,rank,feature,label_en,share
+S0,1,1,MedRiskct_23,"Count of medical health risks - 4 components, age 0-17 years",0.0221812877438572
+S0,1,2,CondCnt_23,Number of current health conditions reported from a list of 24,0.0208083689505438
+S0,1,3,mhneeds_23,"Children with special health care needs who have ongoing emotional, behavioral or developmental issues for which treatment or counseling is needed",0.020202558677656534
+S0,1,4,CSHCNComplexExp_23,Complexity of special health care needs (expanded CSHCN criteria),0.01964762204735928
+S0,1,5,MedRisk2more_23,Children who met 2 or more medical health risks from 4 risk components,0.019552416563981417
+S0,1,6,CSHCNComplex_23,Complexity of health care needs,0.019389455438557607
+S0,1,7,qualnum4_23,Number of CSHCN Screener criteria CSHCN met,0.019262408240522874
+S0,1,8,SC_CSHCN,Special Health Care Needs Status of Child,0.01705153885177327
+S0,1,9,mhealth_23,"Children qualifying on the CSHCN Screener ongoing emotional, developmental or behavioral criteria for which treatment or counseling is needed",0.016768708621408796
+S0,1,10,SC_K2Q22,Child Needs Treatment for Emotion Develop Behave,0.016469551089356257
+S0,2,1,WKTOSOLVE,Facing Problems - How Often Work Together,0.04421760609596419
+S0,2,2,STRENGTHS,Facing Problems - How Often Draw on Strengths,0.04400176490388811
+S0,2,3,WrkToSolve_23,Family members work together to solve the problem when the family faces problems,0.04381146909045924
+S0,2,4,strengths_23,Family members know we have strengths to draw on when the family faces problems,0.043548356462076505
+S0,2,5,TALKABOUT,Facing Problems - How Often Talk Together,0.041026144727909226
+S0,2,6,TalkAbout_23,Family members talk together about what to do when the family faces problems,0.04059455062132166
+S0,2,7,HOPEFUL,Facing Problems - How Often Stay Hopeful,0.035409532491207096
+S0,2,8,hopeful_23,Family members stay hopeful even in difficult times when the family faces problems,0.0351904796308262
+S0,2,9,CtFamRes_23,Count of all of time and most of time responses,0.034681463054301254
+S0,2,10,FamResilience_23,Indicator 6.12: Family flourishing composite measure,0.034416925501689635
+S1,1,1,MedRiskct_23,"Count of medical health risks - 4 components, age 0-17 years",0.06633728727494616
+S1,1,2,CondCnt_23,Number of current health conditions reported from a list of 24,0.056260642967886375
+S1,1,3,WCRIdomains_23,"Whole Child Risk Index: number of risk domains - 3 domains: medical, social health and relational health risks",0.05074991982920396
+S1,1,4,TOTCSHCN,Count of Children with Special Health Care Needs in Household,0.03857202366411993
+S1,1,5,cntdiff,Number of functional difficulties reported from list of 12 different difficulties asked in the survey,0.038546537015590285
+S1,1,6,CSHCNExpanded_23,Children who meet the expanded criteria for special health care needs,0.024462391678133744
+S1,1,7,MedRisk1more_23,Children who met 1 or more medical health risks from 4 risk components,0.023873585167091628
+S1,1,8,TOTNONSHCN,Count of Children without Special Health Care Needs in Household,0.023461831779426328
+S1,1,9,ACEct_23,"Number of adverse childhood experiences, of 10 asked about",0.02256225082766976
+S1,1,10,SC_CSHCN,Special Health Care Needs Status of Child,0.022399818314249628
+S1,2,1,ACEct_23,"Number of adverse childhood experiences, of 10 asked about",0.07998768290725536
+S1,2,2,RelHlthRiskct_23,Number of relational health risks- among children who have at least 2 valid responses from 4 items,0.07199658127647611
+S1,2,3,ACE6ctHH_23,Number of household-based adverse childhood experiences based on 6 household items,0.07050214338969259
+S1,2,4,SocRiskct_23,"Count of social health risks - 4 components, - at least 2 valid responses from 4 items",0.047281868549627445
+S1,2,5,CtFamRes_23,Count of all of time and most of time responses,0.036632967222614374
+S1,2,6,RelHlthRisk1more_23,"Children who experience 1 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",0.03223044056092216
+S1,2,7,WCRIdomains_23,"Whole Child Risk Index: number of risk domains - 3 domains: medical, social health and relational health risks",0.026682747800620576
+S1,2,8,ACE2more_23,"Indicator 6.13: Children experienced two or more adverse childhood experiences, of 10 items asked about",0.02431147138268002
+S1,2,9,RelHlthRisk2more_23,"Children who experience 2 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",0.024294735645168167
+S1,2,10,nomACE2more_23,"NOM: Percent of children, ages 0 through 17, who have experienced 2 or more Adverse Childhood Experiences",0.022332006525760232
+S2,1,1,MedRiskct_23,"Count of medical health risks - 4 components, age 0-17 years",0.06488444637799641
+S2,1,2,CondCnt_23,Number of current health conditions reported from a list of 24,0.054910716797220066
+S2,1,3,WCRIdomains_23,"Whole Child Risk Index: number of risk domains - 3 domains: medical, social health and relational health risks",0.049198070885260174
+S2,1,4,TOTCSHCN,Count of Children with Special Health Care Needs in Household,0.03822215351492261
+S2,1,5,cntdiff,Number of functional difficulties reported from list of 12 different difficulties asked in the survey,0.03737869119274031
+S2,1,6,CSHCNExpanded_23,Children who meet the expanded criteria for special health care needs,0.02431008307493628
+S2,1,7,MedRisk1more_23,Children who met 1 or more medical health risks from 4 risk components,0.02354370937542702
+S2,1,8,TOTNONSHCN,Count of Children without Special Health Care Needs in Household,0.02338244612724754
+S2,1,9,SC_CSHCN,Special Health Care Needs Status of Child,0.022311697024484916
+S2,1,10,MedRisk2more_23,Children who met 2 or more medical health risks from 4 risk components,0.021958212407871235
+S2,2,1,ACEct_23,"Number of adverse childhood experiences, of 10 asked about",0.08829289203607124
+S2,2,2,ACE6ctHH_23,Number of household-based adverse childhood experiences based on 6 household items,0.07799035153735305
+S2,2,3,RelHlthRiskct_23,Number of relational health risks- among children who have at least 2 valid responses from 4 items,0.07573786294510988
+S2,2,4,SocRiskct_23,"Count of social health risks - 4 components, - at least 2 valid responses from 4 items",0.052130404395765655
+S2,2,5,RelHlthRisk1more_23,"Children who experience 1 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",0.034083367940000414
+S2,2,6,CtFamRes_23,Count of all of time and most of time responses,0.031876133767608165
+S2,2,7,WCRIdomains_23,"Whole Child Risk Index: number of risk domains - 3 domains: medical, social health and relational health risks",0.031243969913998346
+S2,2,8,ACE2more_23,"Indicator 6.13: Children experienced two or more adverse childhood experiences, of 10 items asked about",0.027047140398337506
+S2,2,9,RelHlthRisk2more_23,"Children who experience 2 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",0.025760195694656728
+S2,2,10,nomACE2more_23,"NOM: Percent of children, ages 0 through 17, who have experienced 2 or more Adverse Childhood Experiences",0.02472774621122843
+S3,1,1,MedRiskct_23,"Count of medical health risks - 4 components, age 0-17 years",0.06753077035113231
+S3,1,2,CondCnt_23,Number of current health conditions reported from a list of 24,0.057356455096867126
+S3,1,3,WCRIdomains_23,"Whole Child Risk Index: number of risk domains - 3 domains: medical, social health and relational health risks",0.052731728670489
+S3,1,4,cntdiff,Number of functional difficulties reported from list of 12 different difficulties asked in the survey,0.03941358821737466
+S3,1,5,TOTCSHCN,Count of Children with Special Health Care Needs in Household,0.03926036559003194
+S3,1,6,CSHCNExpanded_23,Children who meet the expanded criteria for special health care needs,0.0248898602989434
+S3,1,7,MedRisk1more_23,Children who met 1 or more medical health risks from 4 risk components,0.024374170448482432
+S3,1,8,TOTNONSHCN,Count of Children without Special Health Care Needs in Household,0.023941533341434573
+S3,1,9,ACEct_23,"Number of adverse childhood experiences, of 10 asked about",0.023759792529345312
+S3,1,10,MedRisk2more_23,Children who met 2 or more medical health risks from 4 risk components,0.022769960245988152
+S3,2,1,ACEct_23,"Number of adverse childhood experiences, of 10 asked about",0.08208972841935658
+S3,2,2,RelHlthRiskct_23,Number of relational health risks- among children who have at least 2 valid responses from 4 items,0.07348723842490677
+S3,2,3,ACE6ctHH_23,Number of household-based adverse childhood experiences based on 6 household items,0.07233294206724832
+S3,2,4,SocRiskct_23,"Count of social health risks - 4 components, - at least 2 valid responses from 4 items",0.04871109065885055
+S3,2,5,CtFamRes_23,Count of all of time and most of time responses,0.03605993325560636
+S3,2,6,RelHlthRisk1more_23,"Children who experience 1 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",0.032810845576178166
+S3,2,7,WCRIdomains_23,"Whole Child Risk Index: number of risk domains - 3 domains: medical, social health and relational health risks",0.02727358169443117
+S3,2,8,RelHlthRisk2more_23,"Children who experience 2 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",0.02467712933733462
+S3,2,9,ACE2more_23,"Indicator 6.13: Children experienced two or more adverse childhood experiences, of 10 items asked about",0.024638530913370645
+S3,2,10,nomACE2more_23,"NOM: Percent of children, ages 0 through 17, who have experienced 2 or more Adverse Childhood Experiences",0.022822202197729683

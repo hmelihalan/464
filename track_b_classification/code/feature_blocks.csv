@@ -1,0 +1,132 @@
+block,block_name,column
+1,Bedtime routine,BEDTIME
+1,Bedtime routine,BedTime_23
+2,Screen time,SCREENTIME
+3,Parents' health,A1_MENTHEALTH
+3,Parents' health,MotherMH_23
+3,Parents' health,A2_MENTHEALTH
+3,Parents' health,MotherHSt_23
+3,Parents' health,FatherMH_23
+3,Parents' health,A1_PHYSHEALTH
+3,Parents' health,FatherHSt_23
+4,Family resilience,HOPEFUL
+4,Family resilience,hopeful_23
+4,Family resilience,STRENGTHS
+4,Family resilience,strengths_23
+4,Family resilience,WKTOSOLVE
+4,Family resilience,WrkToSolve_23
+4,Family resilience,CtFamRes_23
+4,Family resilience,TALKABOUT
+4,Family resilience,TalkAbout_23
+4,Family resilience,FamResilience_23
+5,Sharing ideas and parental coping,K8Q21
+5,Sharing ideas and parental coping,ShareIdeas_23
+5,Sharing ideas and parental coping,K8Q30
+5,Sharing ideas and parental coping,ParCoping_23
+6,Parenting strain and arguing,K8Q31
+6,Parenting strain and arguing,DiffCare_23
+6,Parenting strain and arguing,K8Q32
+6,Parenting strain and arguing,bother_23
+6,Parenting strain and arguing,K8Q34
+6,Parenting strain and arguing,angry_23
+6,Parenting strain and arguing,K7Q70_R
+7,Parenting stress (composite),ParAggrav_23
+8,Picky eating,ENGAGE_PICKY
+9,Low interest in eating,ENGAGE_INTEREST
+10,Bullying,BULLIED_R
+10,Bullying,BULLY
+11,Frustration getting services,C4Q04
+11,Frustration getting services,frustrated_23
+12,Shared decisions with doctors,RaiseConc_23
+12,Shared decisions with doctors,BestChoice_23
+12,Shared decisions with doctors,DiscussOpt_23
+13,Care coordination,CareCoor_23
+13,Care coordination,DrCommR_23
+14,"Learning, delay and special services",LearnSev_23
+14,"Learning, delay and special services",learning_23
+14,"Learning, delay and special services",K2Q30A
+14,"Learning, delay and special services",K6Q15
+14,"Learning, delay and special services",SpEdAge_23
+14,"Learning, delay and special services",DevDelay_23
+14,"Learning, delay and special services",SpEducPln_23
+14,"Learning, delay and special services",K2Q36A
+14,"Learning, delay and special services",therapy_23
+14,"Learning, delay and special services",DevDelSev_23
+14,"Learning, delay and special services",K4Q36
+14,"Learning, delay and special services",SC_K2Q16
+14,"Learning, delay and special services",func_23
+14,"Learning, delay and special services",SpSerAge_23
+14,"Learning, delay and special services",SpecServ_23
+14,"Learning, delay and special services",SC_K2Q19
+15,Autism,ASDSevInd_23
+15,Autism,ASDBehTreat_23
+15,Autism,ASDMed_23
+15,Autism,AutismInd_23
+17,Weekly hours of health care,ARRANGEHC
+17,Weekly hours of health care,ATHOMEHC
+18,Depression,depress_23
+18,Depression,K2Q32A
+18,Depression,DepresSev_23
+19,Health conditions and care needs,MedRiskct_23
+19,Health conditions and care needs,MEDB10ScrQ5_23
+19,Health conditions and care needs,CondCnt_23
+19,Health conditions and care needs,MedRisk2more_23
+19,Health conditions and care needs,mhneeds_23
+19,Health conditions and care needs,CSHCNComplexExp_23
+19,Health conditions and care needs,SC_K2Q22
+19,Health conditions and care needs,qualnum4_23
+19,Health conditions and care needs,CSHCNtype_23
+19,Health conditions and care needs,mhealth_23
+19,Health conditions and care needs,CSHCNComplex_23
+19,Health conditions and care needs,MEMORYCOND
+19,Health conditions and care needs,Cond2more_23
+19,Health conditions and care needs,MedRisk1more_23
+19,Health conditions and care needs,behavior_23
+19,Health conditions and care needs,K2Q34A
+19,Health conditions and care needs,ADHDSev_23
+19,Health conditions and care needs,CSHCNExpanded_23
+19,Health conditions and care needs,ADHDBehTreat_23
+19,Health conditions and care needs,ADHDind_23
+19,Health conditions and care needs,SC_CSHCN
+19,Health conditions and care needs,K2Q31A
+19,Health conditions and care needs,ADHDMed_23
+19,Health conditions and care needs,DailyAct_23
+19,Health conditions and care needs,HCABILITY
+19,Health conditions and care needs,BehavSev_23
+19,Health conditions and care needs,K4Q22_R
+19,Health conditions and care needs,SC_K2Q13
+19,Health conditions and care needs,cntdiff
+19,Health conditions and care needs,Diff2more_23
+19,Health conditions and care needs,serve_23
+19,Health conditions and care needs,TOTCSHCN
+19,Health conditions and care needs,AnxietSev_23
+19,Health conditions and care needs,anxiety_23
+19,Health conditions and care needs,MedEmotion_23
+19,Health conditions and care needs,K2Q33A
+19,Health conditions and care needs,K4Q23
+19,Health conditions and care needs,TOTNONSHCN
+19,Health conditions and care needs,rxmeds_23
+19,Health conditions and care needs,SC_K2Q10
+20,Difficulty making friends,MAKEFRIEND
+21,School contacts about problems,K7Q04R_R
+22,"Social and relational risks, ACEs",RiskCombo_23
+22,"Social and relational risks, ACEs",WCRIdomains_23
+22,"Social and relational risks, ACEs",RelHlthRiskct_23
+22,"Social and relational risks, ACEs",RelHlthRisk2more_23
+22,"Social and relational risks, ACEs",ACEct_23
+22,"Social and relational risks, ACEs",ACE2more_23
+22,"Social and relational risks, ACEs",RelHlthRisk1more_23
+22,"Social and relational risks, ACEs",nomACE2more_23
+22,"Social and relational risks, ACEs",SocRiskct_23
+22,"Social and relational risks, ACEs",SocRisk2more_23
+22,"Social and relational risks, ACEs",ACE6ctHH_23
+22,"Social and relational risks, ACEs",ACE2more6HH_23
+22,"Social and relational risks, ACEs",ACE1
+22,"Social and relational risks, ACEs",SocRisk1more_23
+23,Teeth condition,K2Q01_D
+23,Teeth condition,TeethCond_23
+24,General health,K2Q01
+24,General health,ChHlthSt_23
+24,General health,nomChHlthSt_23
+25,School grades,GRADES
+26,Missed school days,K7Q02R_R
