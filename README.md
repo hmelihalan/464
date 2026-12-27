@@ -1,10 +1,11 @@
 # CENG 464: Melih's deliverables
 
-This branch holds the report and the work on classification (Track B) and on clustering and extension E3 (Track C). It was taken from `main` at `ffa3b4f`. The presentation, `Data.xlsx` and Track A are not on this branch.
+This branch holds the report and the work on classification (Track B) and on clustering and extension E3 (Track C). It was taken from `main` at `ffa3b4f`. `Data.xlsx` and Track A are not on this branch.
 
 | Folder | Content |
 | --- | --- |
 | `report/` | The group's report as Word and PDF. The yellow lines in the AI Usage Declaration are still to be filled in by the team |
+| `presentation/` | The 25 slides of the group as PowerPoint and PDF, updated to the results on `main` |
 | `track_b_classification/` | Classification: code, results, figures and report sections |
 | `track_c_clustering/` | Clustering and E3: code, results, figures and report sections |
 
